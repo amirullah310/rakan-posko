@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutDashboard } from 'lucide-react';
+import { LayoutDashboard, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useCurrentUrl } from '@/hooks/use-current-url';
@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { dashboard, home, login } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { index as pledgesIndex } from '@/routes/pledges';
+import { edit as profileEdit } from '@/routes/profile';
 
 interface NavItem {
     label: string;
@@ -27,7 +28,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     const items: NavItem[] = [
         { label: 'Peta', href: home().url },
         { label: 'Kebutuhan', href: needsIndex().url },
-        ...(auth.user
+        ...(auth.can.claim
             ? [
                   {
                       label: 'Klaim saya',
@@ -84,15 +85,12 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     </nav>
 
                     {auth.user ? (
-                        <Link
-                            href={dashboard()}
-                            className="flex shrink-0 items-center gap-1.5 rounded-md border p-2 text-sm font-medium hover:bg-accent sm:px-3"
-                        >
-                            <LayoutDashboard aria-hidden className="size-4" />
-                            <span className="sr-only sm:not-sr-only">
-                                Dasbor
-                            </span>
-                        </Link>
+                        <AccountLink
+                            // relawan tidak punya dasbor sendiri → ke pengaturan akun (ada tombol keluar)
+                            hasDashboard={
+                                auth.can.coordinate || auth.can.usePoskoApp
+                            }
+                        />
                     ) : (
                         <Link
                             href={login()}
@@ -106,5 +104,20 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
             <main className="flex flex-1 flex-col">{children}</main>
         </div>
+    );
+}
+
+function AccountLink({ hasDashboard }: { hasDashboard: boolean }) {
+    const Icon = hasDashboard ? LayoutDashboard : UserRound;
+    const label = hasDashboard ? 'Dasbor' : 'Akun';
+
+    return (
+        <Link
+            href={hasDashboard ? dashboard() : profileEdit()}
+            className="flex shrink-0 items-center gap-1.5 rounded-md border p-2 text-sm font-medium hover:bg-accent sm:px-3"
+        >
+            <Icon aria-hidden className="size-4" />
+            <span className="sr-only sm:not-sr-only">{label}</span>
+        </Link>
     );
 }

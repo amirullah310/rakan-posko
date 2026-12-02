@@ -21,12 +21,16 @@ class CreateNewUser implements CreatesNewUsers
     {
         Validator::make($input, [
             ...$this->profileRules(),
+            'phone' => $this->phoneRules(),
             'password' => $this->passwordRules(),
+        ], [
+            'phone.regex' => 'Nomor HP tidak valid. Contoh: 081234567890.',
         ])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            'phone' => filled($input['phone'] ?? null) ? $input['phone'] : null,
             'password' => $input['password'],
         ]);
     }

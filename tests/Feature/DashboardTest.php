@@ -1,27 +1,43 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 
-class DashboardTest extends TestCase
-{
-    use RefreshDatabase;
+it('redirects guests to the login page', function () {
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
+});
 
-    public function test_guests_are_redirected_to_the_login_page()
-    {
-        $response = $this->get(route('dashboard'));
-        $response->assertRedirect(route('login'));
-    }
+it('sends each role to its own home page after login', function () {
+    $this->actingAs(User::factory()->koordinator()->create())
+        ->get(route('dashboard'))
+        ->assertRedirect(route('coordinator.dashboard'));
 
-    public function test_authenticated_users_can_visit_the_dashboard()
-    {
-        $user = User::factory()->create();
-        $this->actingAs($user);
+    $this->actingAs(User::factory()->create())
+        ->get(route('dashboard'))
+        ->assertRedirect(route('needs.index'));
 
-        $response = $this->get(route('dashboard'));
-        $response->assertOk();
-    }
-}
+    $this->actingAs(User::factory()->petugas()->create())
+        ->get(route('dashboard'))
+        ->assertRedirect(route('posko-app'));
+});
+
+it('uses a full page visit for the posko app because it is not an Inertia page', function () {
+    // versi aset harus cocok, kalau tidak Inertia meminta reload halaman yang sama
+    $version = (string) app(HandleInertiaRequests::class)->version(request());
+
+    $this->actingAs(User::factory()->petugas()->create())
+        ->get(route('dashboard'), ['X-Inertia' => 'true', 'X-Inertia-Version' => $version])
+        ->assertStatus(409)
+        ->assertHeader('X-Inertia-Location', route('posko-app'));
+});
+
+it('still honours the page a user wanted before logging in', function () {
+    $user = User::factory()->create();
+
+    $this->get(route('pledges.index'))->assertRedirect(route('login'));
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect(route('pledges.index'));
+});

@@ -43,7 +43,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T2.5** (A3) Halaman `/kebutuhan` (filter kabupaten & item) + form klaim + halaman `/relawan/klaim` dengan stepper status. *(PRD §5 F4.1, F4.3 AC4)*
 - [x] **T2.6** (A1) Middleware/Gate koordinator, `Coordinator\DashboardController`, verifikasi/tolak posko + `CoordinatorTest`. *(PRD §5 F5)*
 - [x] **T2.7** (A3) Halaman dashboard koordinator + halaman verifikasi. *(PRD §15.3)*
-- [ ] **T2.8** (A1+A3) Alur "Daftarkan Posko" (`/poskos/create`, pilih titik di peta mini / geolokasi) + `PoskoRegistrationTest`. Redirect setelah login berdasarkan role. *(PRD §5 F0, §14)*
+- [x] **T2.8** (A1+A3) Alur "Daftarkan Posko" (`/poskos/create`, pilih titik di peta mini / geolokasi) + `PoskoRegistrationTest`. Redirect setelah login berdasarkan role. *(PRD §5 F0, §14)*
 - [ ] **T2.9** (A3) Halaman Tentang (`/tentang`): masalah, solusi, arti nama.
 - [ ] **T2.10** (Semua) Uji di HP Android sungguhan + lebar 360 px semua halaman; perbaiki.
 

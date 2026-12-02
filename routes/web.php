@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Coordinator\DashboardController;
 use App\Http\Controllers\Coordinator\VerificationController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NeedsController;
 use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\PoskoAppController;
@@ -25,7 +26,12 @@ Route::get('/sw.js', [ServiceWorkerController::class, 'serviceWorker'])->name('s
 Route::get('/manifest.webmanifest', [ServiceWorkerController::class, 'manifest'])->name('pwa.manifest');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    // Fortify "home": diarahkan ke halaman utama sesuai hak akses
+    Route::get('dashboard', HomeController::class)->name('dashboard');
+
+    // Daftarkan Posko (PRD §5 F0) — relawan menjadi petugas posko baru
+    Route::get('poskos/create', [PoskoController::class, 'create'])->name('poskos.create');
+    Route::post('poskos', [PoskoController::class, 'store'])->name('poskos.store');
 
     // Klaim bantuan (PRD F4.2–F4.4); otorisasi di Form Request + PledgePolicy
     Route::get('relawan/klaim', [PledgeController::class, 'index'])->name('pledges.index');

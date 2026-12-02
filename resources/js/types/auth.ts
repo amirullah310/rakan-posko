@@ -15,6 +15,7 @@ export type AuthCan = {
     coordinate: boolean;
     claim: boolean;
     usePoskoApp: boolean;
+    registerPosko: boolean;
 };
 
 export type Auth = {

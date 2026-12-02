@@ -23,6 +23,16 @@ trait ProfileValidationRules
     }
 
     /**
+     * Nomor HP Indonesia (08xx / 628xx / +628xx) untuk dihubungi koordinator.
+     *
+     * @return list<string>
+     */
+    protected function phoneRules(bool $required = false): array
+    {
+        return [$required ? 'required' : 'nullable', 'string', 'max:20', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'];
+    }
+
+    /**
      * Get the validation rules used to validate user names.
      *
      * @return array<int, Unique|ValidationRule|array<mixed>|string>

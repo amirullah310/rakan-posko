@@ -5,6 +5,7 @@ import {
     LayoutGrid,
     ListChecks,
     Map,
+    MapPinPlus,
     Smartphone,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -27,6 +28,7 @@ import {
 } from '@/routes/coordinator';
 import { index as needsIndex } from '@/routes/needs';
 import { index as pledgesIndex } from '@/routes/pledges';
+import { create as poskoCreate } from '@/routes/poskos';
 import type { NavItem } from '@/types';
 
 /**
@@ -55,6 +57,15 @@ export function AppSidebar() {
         { title: 'Kebutuhan', href: needsIndex(), icon: ListChecks },
         ...(can.claim
             ? [{ title: 'Klaim saya', href: pledgesIndex(), icon: HandHeart }]
+            : []),
+        ...(can.registerPosko
+            ? [
+                  {
+                      title: 'Daftarkan posko',
+                      href: poskoCreate(),
+                      icon: MapPinPlus,
+                  },
+              ]
             : []),
     ];
 

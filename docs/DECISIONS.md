@@ -147,3 +147,13 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Verifikasi/tolak hanya untuk posko yang masih menunggu**; verifikasi langsung menghitung ulang status (dari "belum terverifikasi" ke merah/kuning/hijau) sehingga peta berubah seketika. Tolak = hapus lunak `rejected_at`.
 - **Riwayat laporan (10) & stok (20)** dikirim ke detail posko hanya bila pengguna lolos `PoskoPolicy::verify` (F5.3).
 - **Angka dashboard** memakai warna teks; status (kritis/tidak melapor) ditandai ikon + label + garis tepi, bukan warna angka.
+
+## 2026-12-02 — Daftarkan Posko & redirect setelah login
+- **Hanya relawan tanpa posko yang boleh mendaftarkan posko** (`PoskoPolicy::create`): satu petugas = satu posko; koordinator tidak mendaftar agar perannya tidak berubah.
+- **Jumlah awal pengungsi disimpan sebagai laporan pertama** (`posko_reports`, append-only), bukan kolom di `poskos`. Kebutuhan langsung dihitung `NeedCalculator`, sehingga posko punya status merah/kuning/hijau begitu diverifikasi.
+- **Satu transaksi di `RegisterPosko`**: buat posko → laporan pertama → role menjadi `petugas` (+ nomor HP) → hitung ulang. Tidak ada posko tanpa petugas atau sebaliknya.
+- **Nomor HP wajib saat mendaftarkan posko bila akun belum punya** (koordinator perlu menghubungi pengaju); saat registrasi relawan hanya opsional. Format Indonesia `08…`/`628…`/`+628…`.
+- **Titik lokasi dibatasi kotak wilayah Indonesia** (lat −11…6,5; lng 94…141,5) untuk menangkap salah ketuk; koordinator tetap memeriksa titik lewat tautan OpenStreetMap.
+- **`/dashboard` (Fortify `home`) menjadi pengalih berdasarkan hak akses**: koordinator → `/koordinator`, petugas → `/posko-app` (lewat `Inertia::location` karena PWA bukan halaman Inertia), relawan → `/kebutuhan`. Redirect "intended" Fortify tetap diutamakan. Halaman dasbor kosong bawaan starter kit dihapus.
+- **Relawan tidak punya dasbor**: tombol di header publik menjadi "Akun" (pengaturan + keluar).
+- **Pesan validasi Bahasa Indonesia** ditulis sendiri di `lang/id/*.php` (bukan paket tambahan); `APP_LOCALE=id` sudah diset sejak awal tetapi berkas terjemahannya belum ada.

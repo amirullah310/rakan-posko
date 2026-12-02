@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Pledge;
+use App\Models\Posko;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -46,6 +47,7 @@ class HandleInertiaRequests extends Middleware
                     'coordinate' => $request->user()?->can('coordinate') ?? false,
                     'claim' => $request->user()?->can('create', Pledge::class) ?? false,
                     'usePoskoApp' => $request->user()?->can('use-posko-app') ?? false,
+                    'registerPosko' => $request->user()?->can('create', Posko::class) ?? false,
                 ],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',

@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\Poskos\RegisterPosko;
+use App\Http\Requests\StorePoskoRequest;
 use App\Http\Resources\PoskoDetailResource;
 use App\Http\Resources\PoskoReportResource;
 use App\Http\Resources\StockMovementResource;
 use App\Models\Pledge;
 use App\Models\Posko;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -21,6 +25,33 @@ final class PoskoController extends Controller
     private const HISTORY_REPORTS = 10;
 
     private const HISTORY_STOCK = 20;
+
+    /**
+     * Form "Daftarkan Posko" (PRD §5 F0). Nomor HP hanya diminta jika akun belum punya.
+     */
+    public function create(Request $request): Response
+    {
+        Gate::authorize('create', Posko::class);
+
+        return Inertia::render('poskos/create', [
+            'needsPhone' => blank($request->user()?->phone),
+        ]);
+    }
+
+    public function store(StorePoskoRequest $request, RegisterPosko $register): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $posko = $register->handle($user, $request->location(), $request->refugeeCounts(), $request->phone());
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Posko terdaftar. Menunggu verifikasi koordinator sebelum tampil di peta.',
+        ]);
+
+        return to_route('poskos.show', $posko);
+    }
 
     /**
      * Detail posko (PRD F3.3). Publik untuk posko terverifikasi;

@@ -17,6 +17,15 @@ final class PoskoPolicy
      * Detail posko: publik untuk posko terverifikasi; koordinator & petugasnya
      * sendiri boleh melihat posko yang belum terverifikasi.
      */
+    /**
+     * "Daftarkan Posko": relawan yang belum mengelola posko (satu petugas = satu posko).
+     * Koordinator tidak mendaftar posko agar perannya tidak berubah.
+     */
+    public function create(User $user): bool
+    {
+        return $user->role === UserRole::Relawan && ! $user->posko()->exists();
+    }
+
     public function view(?User $user, Posko $posko): bool
     {
         if ($posko->isVerified()) {

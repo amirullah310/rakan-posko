@@ -1,5 +1,5 @@
-import { Head } from '@inertiajs/react';
-import { ChevronUp } from 'lucide-react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { ChevronUp, MapPinPlus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { PoskoList } from '@/components/map/posko-list';
@@ -8,6 +8,7 @@ import { StatusLegend } from '@/components/map/status-legend';
 import { usePolling } from '@/hooks/use-polling';
 import { formatClock, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { create as poskoCreate } from '@/routes/poskos';
 import type { MapResponse, MapSummary } from '@/types/domain';
 
 /** PRD F3.2 AC1: polling tiap 10 detik. */
@@ -164,7 +165,39 @@ function ListBody({
         );
     }
 
-    return <PoskoList {...props} />;
+    return (
+        <>
+            <PoskoList {...props} />
+            <RegisterPoskoCta />
+        </>
+    );
+}
+
+/**
+ * Ajakan mendaftarkan posko yang belum ada di peta (PRD §5 F0). Tamu tetap
+ * melihatnya: setelah login mereka langsung kembali ke form ini.
+ */
+function RegisterPoskoCta() {
+    const { auth } = usePage().props;
+
+    if (auth.user && !auth.can.registerPosko) {
+        return null;
+    }
+
+    return (
+        <div className="border-t p-4 text-sm">
+            <p className="text-muted-foreground">
+                Posko Anda belum ada di peta?
+            </p>
+            <Link
+                href={poskoCreate()}
+                className="mt-1 inline-flex items-center gap-1.5 font-medium text-primary underline-offset-2 hover:underline"
+            >
+                <MapPinPlus aria-hidden className="size-4" />
+                Daftarkan posko
+            </Link>
+        </div>
+    );
 }
 
 const NEXT_UP: Record<SheetState, SheetState> = {

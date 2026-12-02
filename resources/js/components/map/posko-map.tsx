@@ -6,8 +6,11 @@ import type { MapPosko } from '@/types/domain';
 import { PoskoMarker } from './posko-marker';
 
 /** Pusat awal: Lhokseumawe (PRD F3.1 AC1). */
-const CENTER: [number, number] = [5.18, 97.14];
-const ZOOM = 11;
+export const MAP_CENTER: [number, number] = [5.18, 97.14];
+export const MAP_ZOOM = 11;
+export const OSM_ATTRIBUTION =
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+export const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 interface PoskoMapProps {
     poskos: MapPosko[];
@@ -18,15 +21,12 @@ interface PoskoMapProps {
 export function PoskoMap({ poskos, selectedId, onSelect }: PoskoMapProps) {
     return (
         <MapContainer
-            center={CENTER}
-            zoom={ZOOM}
+            center={MAP_CENTER}
+            zoom={MAP_ZOOM}
             className="size-full"
             scrollWheelZoom
         >
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+            <TileLayer attribution={OSM_ATTRIBUTION} url={OSM_TILES} />
             <FitOnFirstLoad poskos={poskos} />
             {poskos.map((posko) => (
                 <PoskoMarker

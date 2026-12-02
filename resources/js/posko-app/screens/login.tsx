@@ -110,6 +110,16 @@ export function LoginScreen({
             <p className="text-center text-sm text-gray-600">
                 Setelah masuk sekali, aplikasi tetap bisa dipakai tanpa sinyal.
             </p>
+            {/* tautan biasa ke situs web (Inertia), bukan bagian SPA ini */}
+            <p className="text-center text-sm text-gray-600">
+                Belum punya akun posko?{' '}
+                <a
+                    href="/poskos/create"
+                    className="font-semibold text-primary underline underline-offset-2"
+                >
+                    Daftarkan posko
+                </a>
+            </p>
         </section>
     );
 }
