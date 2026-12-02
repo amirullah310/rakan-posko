@@ -59,3 +59,8 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 
 ## Hosting
 - (diisi saat T0.6)
+
+## 2026-12-02 — Transisi `diklaim → diterima` diizinkan
+- **Konteks:** diagram PRD F4.3 hanya menggambar `dikirim → diterima`, tetapi PRD F1.7 dan §12.5 langkah 4 mengizinkan petugas mengonfirmasi klaim berstatus `diklaim` maupun `dikirim`.
+- **Keputusan:** `PledgeStatus::canTransitionTo()` mengizinkan `diklaim → diterima`.
+- **Alasan:** di lapangan relawan sering lupa menandai "dikirim"; bantuan yang sudah tiba tetap harus bisa dikonfirmasi petugas.

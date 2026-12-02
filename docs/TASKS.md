@@ -11,7 +11,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 
 - [x] **T0.1** (A1) Scaffold: `laravel new rakan-posko` (React starter kit, Pest, SQLite), `php artisan install:api`, install paket npm sesuai PRD §7.3. Pastikan `php artisan test` dan `npm run build` lulus. Catat versi aktual semua paket utama di `docs/DECISIONS.md`. *(PRD §7)*
 - [x] **T0.2** (A1) Salin `AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/` dari kit ke root repo. Buat repo GitHub **publik**, push. Tambah `.env.example` lengkap (termasuk `DEMO_PASSWORD`, `APP_TIMEZONE=UTC`, `APP_DISPLAY_TIMEZONE=Asia/Jakarta`).
-- [ ] **T0.3** (A1) Enum di `app/Enums`: `UserRole`, `PoskoStatus`, `PledgeStatus` (dengan `canTransitionTo()`), `StockMovementType`, `RefugeeCategory`, `ItemBasis`, `ItemConsumption`, `ItemPriority`. Test unit untuk `PledgeStatus::canTransitionTo()`. *(PRD §8, §5 F4.3)*
+- [x] **T0.3** (A1) Enum di `app/Enums`: `UserRole`, `PoskoStatus`, `PledgeStatus` (dengan `canTransitionTo()`), `StockMovementType`, `RefugeeCategory`, `ItemBasis`, `ItemConsumption`, `ItemPriority`. Test unit untuk `PledgeStatus::canTransitionTo()`. *(PRD §8, §5 F4.3)*
 - [ ] **T0.4** (A1) Migrasi semua tabel PRD §10 + model + cast + relasi + factory. Tambah kolom `phone`, `role` ke users. *(PRD §10)*
 - [ ] **T0.5** (A1) `ItemSeeder` sesuai tabel PRD §11.6 (dengan `source_note`). `DemoUserSeeder` (3 akun utama + petugas lain). *(PRD §16.1)*
 - [ ] **T0.6** (A1) Deploy "hello world" ke hosting pilihan dengan HTTPS. Catat pilihan & alasannya di `docs/DECISIONS.md`. *(PRD §18)*
