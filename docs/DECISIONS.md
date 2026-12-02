@@ -98,3 +98,10 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Konteks:** PRD §13.4 meminta validasi request, tetapi satu record salah tidak boleh membuat seluruh antrean HP tertahan.
 - **Keputusan:** `SyncRequest` hanya memvalidasi bentuk batch (device_id, uuid valid, total ≤ 100) → 422 bila rusak. Isi tiap record divalidasi di `SyncService`; record salah masuk `rejected` (`validation`/`forbidden`/`clock_skew`) sementara record lain tetap diterima.
 - **Konsekuensi:** PWA menandai record `rejected` sebagai "perlu diperbaiki" dan sisanya `synced`.
+
+## 2026-12-02 — Halaman peta publik
+- **Nama rute `/` tetap `home`** (PRD §14 menyebut `map`): starter kit memakai `route('home')` untuk logo halaman auth serta redirect setelah logout/hapus akun. Halaman `welcome` bawaan dihapus; `/` kini merender `map/index`.
+- **Tanpa controller:** `Route::inertia('/', 'map/index')` cukup karena data diambil klien dari `GET /api/v1/map/poskos` (satu sumber data untuk load awal dan polling).
+- **`CircleMarker` alih-alih ikon gambar Leaflet:** warna berubah langsung tanpa aset PNG marker (yang sering rusak di bundler) dan tetap ringan.
+- **Bottom sheet sederhana** (3 posisi: intip/setengah/penuh; ketuk atau tarik pada pegangan) — tanpa paket tambahan.
+- **Layout publik** `layouts/public-layout.tsx` untuk halaman pengunjung (`map/*`, nanti detail posko, kebutuhan, tentang).

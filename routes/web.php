@@ -4,7 +4,9 @@ use App\Http\Controllers\PoskoAppController;
 use App\Http\Controllers\ServiceWorkerController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+// Peta kebutuhan publik (PRD F3.1). Nama rute tetap "home" karena dipakai
+// starter kit (logo halaman auth, redirect setelah logout/hapus akun).
+Route::inertia('/', 'map/index')->name('home');
 
 // PWA petugas posko (React SPA mandiri, bukan Inertia) — PRD §12.1
 Route::get('/posko-app', PoskoAppController::class)->name('posko-app');

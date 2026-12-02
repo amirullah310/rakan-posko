@@ -52,6 +52,18 @@ export function formatDateTime(iso: string | null): string {
     return `${formatted} WIB`;
 }
 
+/** Jam saja: "10.42.13 WIB" (untuk penanda "diperbarui terakhir"). */
+export function formatClock(date: Date): string {
+    const formatted = new Intl.DateTimeFormat('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZone: DISPLAY_TIMEZONE,
+    }).format(date);
+
+    return `${formatted} WIB`;
+}
+
 /** Hari cakupan: 0.4 → "0,4 hari"; null → "-" */
 export function formatDays(days: number | null): string {
     return days === null ? '-' : `${formatNumber(days)} hari`;

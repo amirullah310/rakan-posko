@@ -30,7 +30,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T1.7** (A2) PWA: layar Home (banner koneksi, badge pending via `useLiveQuery`, 3 tombol besar), Lapor Pengungsi (input −/+ besar, zod), Catat Stok. *(PRD §5 F1.3–F1.5, §15.3)*
 - [x] **T1.8** (A2) `sync.ts`: outbox processor (trigger: online event, interval 30 s, buka app, tombol manual), lock, batch 100, backoff, tandai synced/failed, layar "Perlu diperbaiki". *(PRD §5 F1.6)*
 - [x] **T1.9** (A1) `GET /api/v1/map/poskos` + `MapPoskoResource` + `MapApiTest`. *(PRD §13.6)*
-- [ ] **T1.10** (A3) Halaman peta `/`: Leaflet, marker berwarna + legenda, daftar posko terurut, ringkasan 3 angka, polling 10 s (`use-polling.ts`, pause saat tab tersembunyi, tanpa re-fit setelah load pertama). Responsif mobile (bottom sheet). *(PRD §5 F3.1–F3.2)*
+- [x] **T1.10** (A3) Halaman peta `/`: Leaflet, marker berwarna + legenda, daftar posko terurut, ringkasan 3 angka, polling 10 s (`use-polling.ts`, pause saat tab tersembunyi, tanpa re-fit setelah load pertama). Responsif mobile (bottom sheet). *(PRD §5 F3.1–F3.2)*
 - [ ] **T1.11** (A3) Halaman detail posko `/poskos/{posko}`. *(PRD §5 F3.3)*
 - [ ] **T1.12** (Semua) **Uji end-to-end di server live**: HP offline → lapor → online → marker berubah di laptop ≤ 10 s. Catat hasil di `docs/LEARNING.md`.
 
