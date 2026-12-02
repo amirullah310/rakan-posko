@@ -13,7 +13,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T0.2** (A1) Salin `AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/` dari kit ke root repo. Buat repo GitHub **publik**, push. Tambah `.env.example` lengkap (termasuk `DEMO_PASSWORD`, `APP_TIMEZONE=UTC`, `APP_DISPLAY_TIMEZONE=Asia/Jakarta`).
 - [x] **T0.3** (A1) Enum di `app/Enums`: `UserRole`, `PoskoStatus`, `PledgeStatus` (dengan `canTransitionTo()`), `StockMovementType`, `RefugeeCategory`, `ItemBasis`, `ItemConsumption`, `ItemPriority`. Test unit untuk `PledgeStatus::canTransitionTo()`. *(PRD §8, §5 F4.3)*
 - [x] **T0.4** (A1) Migrasi semua tabel PRD §10 + model + cast + relasi + factory. Tambah kolom `phone`, `role` ke users. *(PRD §10)*
-- [ ] **T0.5** (A1) `ItemSeeder` sesuai tabel PRD §11.6 (dengan `source_note`). `DemoUserSeeder` (3 akun utama + petugas lain). *(PRD §16.1)*
+- [x] **T0.5** (A1) `ItemSeeder` sesuai tabel PRD §11.6 (dengan `source_note`). `DemoUserSeeder` (3 akun utama + petugas lain). *(PRD §16.1)*
 - [ ] **T0.6** (A1) Deploy "hello world" ke hosting pilihan dengan HTTPS. Catat pilihan & alasannya di `docs/DECISIONS.md`. *(PRD §18)*
 - [ ] **T0.7** (A2) **Spike PWA**: entry `resources/js/posko-app/main.tsx`, Blade shell `/posko-app`, route `/sw.js` (header `Service-Worker-Allowed: /`), konfigurasi vite-plugin-pwa PRD §12.2, form dummy yang menyimpan ke Dexie. Bukti: setelah `npm run build` + `php artisan serve`, `/posko-app` tetap terbuka saat DevTools → Offline. Jika gagal, coba `injectManifest` dan catat di DECISIONS. *(PRD §12.1–12.3)*
 - [ ] **T0.8** (A3) `resources/js/lib/status.ts`, `resources/js/lib/format.ts`, `resources/js/types/domain.ts`; token warna status di CSS Tailwind. Komponen `StatusBadge`. *(PRD §15.2)*
