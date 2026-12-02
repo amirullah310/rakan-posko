@@ -27,8 +27,8 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T1.4** (A1) API: `POST/DELETE /api/v1/auth/token`, `GET /api/v1/ping`, `GET /api/v1/bootstrap` + `AuthTokenTest`. Rate limit login. *(PRD §13.1–13.3, §13.5)*
 - [x] **T1.5** (A1) `SyncRequest` + `SyncService` + `POST /api/v1/sync` (reports & stock_movements dulu; pledge_confirmations di M2). `SyncTest`: accept, **idempoten 2×**, forbidden, clock skew, >100 ditolak. *(PRD §12.5, §13.4)*
 - [x] **T1.6** (A2) PWA: `db.ts` (skema PRD §12.3), `api.ts` (timeout 15 s, bearer), layar login → bootstrap → simpan meta/items/stock ke Dexie. *(PRD §5 F1.2)*
-- [ ] **T1.7** (A2) PWA: layar Home (banner koneksi, badge pending via `useLiveQuery`, 3 tombol besar), Lapor Pengungsi (input −/+ besar, zod), Catat Stok. *(PRD §5 F1.3–F1.5, §15.3)*
-- [ ] **T1.8** (A2) `sync.ts`: outbox processor (trigger: online event, interval 30 s, buka app, tombol manual), lock, batch 100, backoff, tandai synced/failed, layar "Perlu diperbaiki". *(PRD §5 F1.6)*
+- [x] **T1.7** (A2) PWA: layar Home (banner koneksi, badge pending via `useLiveQuery`, 3 tombol besar), Lapor Pengungsi (input −/+ besar, zod), Catat Stok. *(PRD §5 F1.3–F1.5, §15.3)*
+- [x] **T1.8** (A2) `sync.ts`: outbox processor (trigger: online event, interval 30 s, buka app, tombol manual), lock, batch 100, backoff, tandai synced/failed, layar "Perlu diperbaiki". *(PRD §5 F1.6)*
 - [ ] **T1.9** (A1) `GET /api/v1/map/poskos` + `MapPoskoResource` + `MapApiTest`. *(PRD §13.6)*
 - [ ] **T1.10** (A3) Halaman peta `/`: Leaflet, marker berwarna + legenda, daftar posko terurut, ringkasan 3 angka, polling 10 s (`use-polling.ts`, pause saat tab tersembunyi, tanpa re-fit setelah load pertama). Responsif mobile (bottom sheet). *(PRD §5 F3.1–F3.2)*
 - [ ] **T1.11** (A3) Halaman detail posko `/poskos/{posko}`. *(PRD §5 F3.3)*
