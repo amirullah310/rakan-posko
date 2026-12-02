@@ -1,0 +1,61 @@
+# DECISIONS — Rakan Posko
+
+Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di atas. Format singkat: konteks → keputusan → alasan → konsekuensi.
+
+---
+
+## Template
+
+### YYYY-MM-DD — Judul keputusan
+- **Konteks:**
+- **Keputusan:**
+- **Alasan:**
+- **Konsekuensi:**
+
+---
+
+## 2026-12-02 — Versi paket hasil scaffold
+- **Konteks:** PRD menetapkan Laravel 13 + starter kit React; versi minor paket lain mengikuti scaffold.
+- **Keputusan:** versi aktual hasil scaffold (T0.1):
+  - PHP: 8.3.33 lokal (min 8.3; produksi disarankan 8.4)
+  - Laravel: 13.45.0 (starter kit `laravel/react-starter-kit` cabang `main`)
+  - Inertia (laravel / react): 3.8.0 / 3.11.0
+  - Fortify / Sanctum: 1.44.0 / 4.5.0
+  - React: 19.3.1 · TypeScript 5.9.3
+  - Tailwind: 4.3.5
+  - Vite: Vite+ (`@voidzero-dev/vite-plus-core` 8.3, bawaan starter kit; perintah `vp build` / `vp check`)
+  - vite-plugin-pwa: **2.0.0** (PRD menyebut 1.x; 2.x adalah rilis terbaru yang terpasang, lihat entri di bawah)
+  - dexie / dexie-react-hooks: 4.4.7 / 4.4.0
+  - leaflet / react-leaflet: 1.9.4 / 5.0.0
+  - zod: 4.6.7 · date-fns: 4.4.0
+  - Pest: 4.7.8 (+ pest-plugin-laravel 4.1.0)
+- **Alasan:** juri dan anggota tim perlu tahu versi pasti; agen tidak boleh mengubah versi tanpa catatan.
+
+## 2026-12-02 — Scaffold memakai `composer create-project`, bukan `laravel new`
+- **Konteks:** Laravel installer di mesin lokal versi 4.5.1, belum mengenal starter kit Laravel 13.
+- **Keputusan:** `composer create-project laravel/react-starter-kit rakan-posko dev-main`, lalu `php artisan install:features` dengan semua fitur auth bawaan (registrasi, verifikasi email, 2FA, passkey, konfirmasi password). Starter kit `main` memakai PHPUnit, jadi Pest dipasang manual (`pestphp/pest`, `pestphp/pest-plugin-laravel`) — test bawaan berbentuk kelas tetap jalan di Pest.
+- **Alasan:** mencoba membuang 2FA/passkey lewat installer meninggalkan file setengah terhapus; fitur bawaan lengkap adalah jalur yang diuji pembuat starter kit.
+- **Konsekuensi:** halaman pengaturan keamanan (2FA, passkey) tetap ada. Tidak dipakai di demo, tidak mengganggu.
+
+## 2026-12-02 — vite-plugin-pwa 2.x
+- **Konteks:** PRD §7 menyebut 1.x (Workbox 7); `npm install` memasang 2.0.0.
+- **Keputusan:** pakai 2.0.0 selama konfigurasi PRD §12.2 tetap berjalan (diuji di T0.7). Jika gagal, turunkan ke 1.x dan catat di sini.
+
+## 2026-12-02 — Polling 10 detik, bukan WebSocket
+- **Konteks:** peta harus berubah tanpa reload saat demo.
+- **Keputusan:** polling `GET /api/v1/map/poskos` tiap 10 detik.
+- **Alasan:** lebih sedikit komponen yang bisa gagal saat live demo; tidak butuh proses long-running di hosting.
+- **Konsekuensi:** latensi maks ±10 detik; Reverb dipertimbangkan sebagai P1.
+
+## 2026-12-02 — PWA petugas terpisah dari Inertia
+- **Konteks:** halaman Inertia butuh server untuk setiap navigasi sehingga tidak bisa offline.
+- **Keputusan:** aplikasi petugas posko = React SPA mandiri (`resources/js/posko-app/`) + API JSON + service worker.
+- **Konsekuensi:** dua entry Vite; autentikasi PWA memakai token Sanctum, bukan sesi.
+
+## 2026-12-02 — Laporan & stok append-only
+- **Konteks:** beberapa perangkat bisa offline bersamaan.
+- **Keputusan:** `posko_reports` dan `stock_movements` tidak pernah di-update/delete; stok = jumlah pergerakan; kondisi terkini = laporan dengan `recorded_at` terbesar.
+- **Alasan:** menghilangkan konflik sinkronisasi tanpa algoritma merge.
+
+## Hosting
+- (diisi saat T0.6)
