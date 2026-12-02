@@ -21,7 +21,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 
 ## M1 — Alur utama end-to-end (target 14 Des)
 
-- [ ] **T1.1** (A1) DTO `RefugeeCounts`, `ItemData`, `ItemNeed`, `PoskoNeedsResult` + `NeedCalculator` murni. **Tulis test dulu** — minimal 14 skenario PRD §17.2. *(PRD §11)*
+- [x] **T1.1** (A1) DTO `RefugeeCounts`, `ItemData`, `ItemNeed`, `PoskoNeedsResult` + `NeedCalculator` murni. **Tulis test dulu** — minimal 14 skenario PRD §17.2. *(PRD §11)*
 - [ ] **T1.2** (A1) `PoskoNeedsRepository` (ambil data → hitung → simpan `posko_needs` + cache kolom `poskos`), job `RecalculatePoskoNeeds`, command `posko:recalculate {--posko=}`, jadwal tiap 15 menit. *(PRD §5 F2)*
 - [ ] **T1.3** (A1) `DemoPoskoSeeder` sesuai PRD §16.2–16.3 (koordinat perkiraan + TODO) lalu panggil recalculation di akhir `DatabaseSeeder`. Verifikasi distribusi status 3/1/3/5.
 - [ ] **T1.4** (A1) API: `POST/DELETE /api/v1/auth/token`, `GET /api/v1/ping`, `GET /api/v1/bootstrap` + `AuthTokenTest`. Rate limit login. *(PRD §13.1–13.3, §13.5)*

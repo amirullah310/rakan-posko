@@ -79,3 +79,11 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Konteks:** PRD §15.2 memberi warna status; NF5 mensyaratkan kontras teks ≥ 4.5:1. Teks putih di atas `#d97706` (kuning) dan `#16a34a` (hijau) hanya ±3:1.
 - **Keputusan:** badge memakai latar lembut (mis. `bg-amber-50`) + teks gelap (`text-amber-900`) + garis tepi warna status. Warna hex PRD tetap dipakai untuk marker peta dan garis tepi. Semua di `resources/js/lib/status.ts`.
 - **Alasan:** lolos aksesibilitas tanpa mengubah identitas warna status.
+
+## 2026-12-02 — Detail aturan NeedCalculator
+- **Unit bulat:** daftar PRD §11.3 ditambah `pack` (pembalut), karena satu pack tidak bisa dipecah.
+- **Pembulatan:** `ceil(round(qty, 6))` untuk unit bulat agar galat floating point (10 × 0,2 = 2,0000000000000004) tidak membulatkan ke 3.
+- **Batas 24 jam:** laporan tepat 24 jam masih dianggap segar; `tidak_melapor` hanya jika lebih dari 24 jam (PRD: "> 24 jam").
+- **Alasan kuning untuk item sekali:** "{nama} kurang {qty} {unit}" (PRD hanya memberi contoh untuk item harian).
+- **Alasan merah/kuning:** memakai item harian dengan cakupan terendah.
+- **Kebutuhan tetap dihitung** walau posko belum terverifikasi atau belum pernah lapor (kebutuhan 0), agar tabel `posko_needs` selalu lengkap.
