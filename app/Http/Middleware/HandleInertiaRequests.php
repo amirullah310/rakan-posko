@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Pledge;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,6 +41,12 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                // Hak akses untuk menampilkan menu; frontend tidak memeriksa role sendiri.
+                'can' => [
+                    'coordinate' => $request->user()?->can('coordinate') ?? false,
+                    'claim' => $request->user()?->can('create', Pledge::class) ?? false,
+                    'usePoskoApp' => $request->user()?->can('use-posko-app') ?? false,
+                ],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

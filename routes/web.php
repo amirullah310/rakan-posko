@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Coordinator\DashboardController;
+use App\Http\Controllers\Coordinator\VerificationController;
 use App\Http\Controllers\NeedsController;
 use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\PoskoAppController;
@@ -29,6 +31,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('relawan/klaim', [PledgeController::class, 'index'])->name('pledges.index');
     Route::post('pledges', [PledgeController::class, 'store'])->name('pledges.store');
     Route::patch('pledges/{pledge}/status', [PledgeController::class, 'updateStatus'])->name('pledges.status');
+
+    // Koordinator (PRD F5) — Gate "coordinate" dipakai konsisten untuk seluruh grup
+    Route::prefix('koordinator')->name('coordinator.')->middleware('can:coordinate')->group(function () {
+        Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('verifikasi', [VerificationController::class, 'index'])->name('verification');
+        Route::patch('poskos/{posko}/verify', [VerificationController::class, 'verify'])->name('poskos.verify');
+        Route::patch('poskos/{posko}/reject', [VerificationController::class, 'reject'])->name('poskos.reject');
+    });
 });
 
 require __DIR__.'/settings.php';

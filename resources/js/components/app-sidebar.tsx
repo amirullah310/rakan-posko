@@ -1,5 +1,12 @@
-import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import {
+    ClipboardCheck,
+    HandHeart,
+    LayoutGrid,
+    ListChecks,
+    Map,
+    Smartphone,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -13,38 +20,56 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { home, poskoApp } from '@/routes';
+import {
+    dashboard as coordinatorDashboard,
+    verification,
+} from '@/routes/coordinator';
+import { index as needsIndex } from '@/routes/needs';
+import { index as pledgesIndex } from '@/routes/pledges';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
-
+/**
+ * Menu samping untuk pengguna yang login. Item muncul sesuai hak akses dari
+ * server (`auth.can`), bukan dengan memeriksa role di frontend.
+ */
 export function AppSidebar() {
+    const { can } = usePage().props.auth;
+
+    const mainNavItems: NavItem[] = [
+        ...(can.coordinate
+            ? [
+                  {
+                      title: 'Dasbor koordinator',
+                      href: coordinatorDashboard(),
+                      icon: LayoutGrid,
+                  },
+                  {
+                      title: 'Verifikasi posko',
+                      href: verification(),
+                      icon: ClipboardCheck,
+                  },
+              ]
+            : []),
+        { title: 'Peta posko', href: home(), icon: Map },
+        { title: 'Kebutuhan', href: needsIndex(), icon: ListChecks },
+        ...(can.claim
+            ? [{ title: 'Klaim saya', href: pledgesIndex(), icon: HandHeart }]
+            : []),
+    ];
+
+    // PWA bukan halaman Inertia → tautan biasa (NavFooter memakai <a>)
+    const footerNavItems: NavItem[] = can.usePoskoApp
+        ? [{ title: 'Aplikasi posko', href: poskoApp(), icon: Smartphone }]
+        : [];
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
+                            <Link href={home()} prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

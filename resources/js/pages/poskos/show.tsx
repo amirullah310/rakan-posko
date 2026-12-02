@@ -14,7 +14,12 @@ import { REFUGEE_FIELDS } from '@/lib/refugees';
 import { cn } from '@/lib/utils';
 import { home } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
-import type { ItemPriority, PoskoDetail, PoskoNeed } from '@/types/domain';
+import type {
+    ItemPriority,
+    PoskoDetail,
+    PoskoNeed,
+    PoskoReport,
+} from '@/types/domain';
 
 const PRIORITY_LABEL: Record<ItemPriority, string> = {
     tinggi: 'Prioritas tinggi',
@@ -25,9 +30,12 @@ const PRIORITY_LABEL: Record<ItemPriority, string> = {
 export default function PoskoShow({
     posko,
     canClaim,
+    history,
 }: {
     posko: PoskoDetail;
     canClaim: boolean;
+    /** Hanya untuk koordinator (PRD F5.3). */
+    history: PoskoHistory | null;
 }) {
     // Halaman ini juga dibuka saat demo: ikut berubah tanpa reload (sama seperti peta).
     usePoll(10_000, { only: ['posko'] });
@@ -256,6 +264,8 @@ export default function PoskoShow({
                         </table>
                     </div>
                 </section>
+
+                {history && <HistorySection history={history} />}
             </div>
 
             {/* Mobile: tombol "Bantu Penuhi" lengket di bawah (PRD §15.3) */}
@@ -370,5 +380,120 @@ function NeedCard({ need, action }: { need: PoskoNeed; action: ReactNode }) {
             </dl>
             {action}
         </li>
+    );
+}
+
+interface StockRow {
+    uuid: string;
+    type: 'masuk' | 'keluar' | 'koreksi';
+    qty: number;
+    item_name: string;
+    unit: string;
+    note: string | null;
+    from_pledge: boolean;
+    recorded_at: string;
+}
+
+interface PoskoHistory {
+    reports: PoskoReport[];
+    stock: StockRow[];
+}
+
+const STOCK_TYPE_LABEL: Record<StockRow['type'], string> = {
+    masuk: 'Masuk',
+    keluar: 'Keluar',
+    koreksi: 'Koreksi',
+};
+
+/** Riwayat laporan (10) & stok (20) untuk koordinator (PRD F5.3). */
+function HistorySection({ history }: { history: PoskoHistory }) {
+    return (
+        <section aria-labelledby="history" className="flex flex-col gap-4">
+            <h2 id="history" className="text-lg font-semibold">
+                Riwayat (khusus koordinator)
+            </h2>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                    <h3 className="font-semibold">
+                        Laporan pengungsi ({history.reports.length} terakhir)
+                    </h3>
+                    {history.reports.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                            Belum ada laporan.
+                        </p>
+                    ) : (
+                        <ul className="divide-y rounded-md border text-sm">
+                            {history.reports.map((report) => (
+                                <li key={report.uuid} className="px-3 py-2">
+                                    <p className="font-medium">
+                                        {formatNumber(report.total)} jiwa
+                                        <span className="font-normal text-muted-foreground">
+                                            {' '}
+                                            ·{' '}
+                                            {formatDateTime(report.recorded_at)}
+                                        </span>
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                        {REFUGEE_FIELDS.map(
+                                            (f) =>
+                                                `${f.label} ${formatNumber(report[f.key])}`,
+                                        ).join(' · ')}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <h3 className="font-semibold">
+                        Pergerakan stok ({history.stock.length} terakhir)
+                    </h3>
+                    {history.stock.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                            Belum ada pergerakan stok.
+                        </p>
+                    ) : (
+                        <ul className="divide-y rounded-md border text-sm">
+                            {history.stock.map((row) => (
+                                <li
+                                    key={row.uuid}
+                                    className="flex items-start justify-between gap-2 px-3 py-2"
+                                >
+                                    <div>
+                                        <p className="font-medium">
+                                            {row.item_name}
+                                        </p>
+                                        <p className="text-xs text-muted-foreground">
+                                            {formatDateTime(row.recorded_at)}
+                                            {row.from_pledge &&
+                                                ' · dari klaim relawan'}
+                                            {row.note && ` · ${row.note}`}
+                                        </p>
+                                    </div>
+                                    <p className="text-right whitespace-nowrap">
+                                        <span className="text-xs text-muted-foreground">
+                                            {STOCK_TYPE_LABEL[row.type]}
+                                        </span>
+                                        <br />
+                                        <span className="font-semibold">
+                                            {row.type === 'keluar' ||
+                                            row.qty < 0
+                                                ? '−'
+                                                : '+'}
+                                            {formatQty(
+                                                Math.abs(row.qty),
+                                                row.unit,
+                                            )}
+                                        </span>
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
+        </section>
     );
 }

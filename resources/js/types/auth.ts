@@ -10,8 +10,16 @@ export type User = {
     [key: string]: unknown;
 };
 
+/** Hak akses dari server (HandleInertiaRequests) untuk menampilkan menu. */
+export type AuthCan = {
+    coordinate: boolean;
+    claim: boolean;
+    usePoskoApp: boolean;
+};
+
 export type Auth = {
     user: User;
+    can: AuthCan;
 };
 
 export type Passkey = {

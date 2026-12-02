@@ -139,3 +139,11 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Perkiraan tiba dikirim sebagai UTC ISO** (`datetime-local` tidak punya zona waktu; tanpa konversi server salah 7 jam).
 - **Urutan status di SQL memakai binding** (`CASE poskos.status WHEN ? THEN ?`) dari `PoskoStatus::sortOrder()`, bukan string yang disambung.
 - **Header publik di 360 px:** label "Klaim saya" → "Klaim", tombol dasbor hanya ikon (teks tetap ada untuk pembaca layar). Peta diberi `isolate` agar z-index Leaflet tidak bocor, sehingga header cukup `z-40` dan dialog tampil di atasnya.
+
+## 2026-12-02 — Koordinator
+- **Satu mekanisme otorisasi:** grup rute `/koordinator` memakai middleware `can:coordinate` (Gate), verifikasi/tolak memakai `PoskoPolicy::verify` — tidak ada middleware `role:` terpisah (PRD §14: "pilih satu, konsisten").
+- **`auth.can` dibagikan ke semua halaman** (`coordinate`, `claim`, `usePoskoApp`) untuk menampilkan menu samping; frontend tidak memeriksa role.
+- **Halaman koordinator memakai layout sidebar** starter kit (alat kerja, banyak menu); halaman pengunjung/relawan memakai header publik yang ringkas.
+- **Verifikasi/tolak hanya untuk posko yang masih menunggu**; verifikasi langsung menghitung ulang status (dari "belum terverifikasi" ke merah/kuning/hijau) sehingga peta berubah seketika. Tolak = hapus lunak `rejected_at`.
+- **Riwayat laporan (10) & stok (20)** dikirim ke detail posko hanya bila pengguna lolos `PoskoPolicy::verify` (F5.3).
+- **Angka dashboard** memakai warna teks; status (kritis/tidak melapor) ditandai ikon + label + garis tepi, bukan warna angka.
