@@ -74,3 +74,8 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
   - Tetap memakai `generateSW` + vite-plugin-pwa 2.0.0; `injectManifest` tidak diperlukan.
 - **Bukti:** uji headless (Edge + puppeteer-core, di luar repo): setelah `npm run build` + `php artisan serve`, SW aktif dan mengontrol halaman, 43 entri ter-precache, lalu mode offline + reload → `/posko-app` tetap tampil dan data Dexie tetap ada ("2 data menunggu sinyal").
 - **Konsekuensi:** precache memuat semua aset build (±960 KB, termasuk halaman Inertia). Bundle awal PWA sendiri 98 KB gzip (target ≤ 250 KB). Bisa dipersempit nanti bila perlu.
+
+## 2026-12-02 — Gaya badge status: latar lembut + teks gelap
+- **Konteks:** PRD §15.2 memberi warna status; NF5 mensyaratkan kontras teks ≥ 4.5:1. Teks putih di atas `#d97706` (kuning) dan `#16a34a` (hijau) hanya ±3:1.
+- **Keputusan:** badge memakai latar lembut (mis. `bg-amber-50`) + teks gelap (`text-amber-900`) + garis tepi warna status. Warna hex PRD tetap dipakai untuk marker peta dan garis tepi. Semua di `resources/js/lib/status.ts`.
+- **Alasan:** lolos aksesibilitas tanpa mengubah identitas warna status.
