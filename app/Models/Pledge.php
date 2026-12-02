@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\PledgeStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\PledgeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +13,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
 /**
  * Klaim bantuan relawan untuk satu item di satu posko (PRD §10.6).
@@ -25,14 +25,14 @@ use Illuminate\Support\Carbon;
  * @property float $qty
  * @property float|null $received_qty
  * @property PledgeStatus $status
- * @property Carbon|null $eta
+ * @property CarbonImmutable|null $eta
  * @property string|null $note
- * @property Carbon|null $shipped_at
- * @property Carbon|null $received_at
- * @property Carbon|null $cancelled_at
+ * @property CarbonImmutable|null $shipped_at
+ * @property CarbonImmutable|null $received_at
+ * @property CarbonImmutable|null $cancelled_at
  * @property string|null $cancel_reason
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read Posko $posko
  * @property-read Item $item
  * @property-read User $volunteer

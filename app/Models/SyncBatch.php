@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Catatan satu request sinkronisasi dari PWA (PRD §10.9).
@@ -20,8 +20,8 @@ use Illuminate\Support\Carbon;
  * @property int $accepted
  * @property int $duplicates
  * @property int $rejected
- * @property Carbon|null $client_sent_at
- * @property Carbon|null $created_at
+ * @property CarbonImmutable|null $client_sent_at
+ * @property CarbonImmutable|null $created_at
  */
 #[Fillable(['device_id', 'user_id', 'posko_id', 'received', 'accepted', 'duplicates', 'rejected', 'client_sent_at'])]
 final class SyncBatch extends Model

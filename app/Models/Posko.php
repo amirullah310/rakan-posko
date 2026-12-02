@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\PoskoStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\PoskoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,7 +14,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -25,16 +25,16 @@ use Illuminate\Support\Carbon;
  * @property float $lat
  * @property float $lng
  * @property int|null $petugas_id
- * @property Carbon|null $verified_at
- * @property Carbon|null $rejected_at
- * @property Carbon|null $last_report_at
+ * @property CarbonImmutable|null $verified_at
+ * @property CarbonImmutable|null $rejected_at
+ * @property CarbonImmutable|null $last_report_at
  * @property PoskoStatus $status
  * @property string|null $status_reason
  * @property int $needs_score
  * @property int $total_refugees
- * @property Carbon|null $needs_updated_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $needs_updated_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read User|null $petugas
  * @property-read PoskoReport|null $latestReport
  */

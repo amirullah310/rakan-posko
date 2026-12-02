@@ -112,3 +112,11 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Auto-refresh 10 detik dengan `usePoll` Inertia** (hanya prop `posko`), agar detail ikut berubah saat demo seperti peta.
 - **Klik daftar → detail; klik marker → popup + "Lihat detail"** (PRD F3.3 AC1). Tombol "Bantu Penuhi" menunggu form klaim (T2.5).
 - **Label kategori pengungsi** dipindah ke `resources/js/lib/refugees.ts` agar dipakai PWA & web tanpa menarik `zod` ke halaman web.
+
+## 2026-12-02 — PledgeService
+- **Hitung ulang kebutuhan di dalam transaksi klaim** (bukan lewat job setelah commit): klaim kedua yang menunggu `lockForUpdate` langsung membaca kekurangan yang sudah dikurangi klaim pertama. Di SQLite (lokal/test) penulisan memang berurutan; di MySQL lock baris `posko_needs` yang menjaga.
+- **`InvalidPledgeTransition` turunan `ValidationException`**: otomatis 422 di API dan pesan error di form web, tanpa handler khusus. Pesan: "Perubahan status tidak valid".
+- **Penerimaan membuat `stock_movements` tipe `masuk`** dengan `pledge_id` (append-only). `uuid` bisa datang dari HP (konfirmasi offline) agar idempoten.
+- **Alasan batal otomatis:** pemilik klaim → `relawan`, pengguna lain (koordinator) → `koordinator`, sistem → `kedaluwarsa`.
+- **Kedaluwarsa memakai `updated_at`** ("tanpa update > 48 jam", PRD F4.3 AC3), hanya untuk status `diklaim`.
+- **Tanggal model bertipe `CarbonImmutable`** di PHPDoc, sesuai `Date::use(CarbonImmutable::class)`.

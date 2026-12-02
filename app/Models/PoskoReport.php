@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Database\Factories\PoskoReportFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Laporan komposisi pengungsi. Append-only (PRD §10.4).
@@ -26,8 +26,8 @@ use Illuminate\Support\Carbon;
  * @property int $lansia
  * @property int $disabilitas
  * @property string|null $note
- * @property Carbon $recorded_at
- * @property Carbon $synced_at
+ * @property CarbonImmutable $recorded_at
+ * @property CarbonImmutable $synced_at
  * @property int|null $sync_batch_id
  */
 #[Fillable([

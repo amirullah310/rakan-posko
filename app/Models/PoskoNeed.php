@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Cache hasil NeedCalculator per (posko, item) (PRD §10.8).
@@ -20,7 +20,7 @@ use Illuminate\Support\Carbon;
  * @property float $in_transit_qty
  * @property float $shortage_qty
  * @property float|null $coverage_days
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read Posko $posko
  * @property-read Item $item
  */

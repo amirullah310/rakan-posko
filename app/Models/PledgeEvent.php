@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\PledgeStatus;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Riwayat transisi status klaim (PRD §10.7).
@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property PledgeStatus|null $from_status
  * @property PledgeStatus $to_status
  * @property int|null $user_id
- * @property Carbon|null $created_at
+ * @property CarbonImmutable|null $created_at
  */
 #[Fillable(['pledge_id', 'from_status', 'to_status', 'user_id'])]
 final class PledgeEvent extends Model
