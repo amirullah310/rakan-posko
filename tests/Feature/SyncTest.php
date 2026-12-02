@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Enums\PledgeStatus;
 use App\Enums\PoskoStatus;
+use App\Enums\StockMovementType;
 use App\Models\Item;
+use App\Models\Pledge;
 use App\Models\Posko;
 use App\Models\PoskoReport;
 use App\Models\StockMovement;
@@ -59,15 +62,32 @@ function stockPayload(int $poskoId, int $itemId, array $overrides = []): array
 /**
  * @param  list<array<string, mixed>>  $reports
  * @param  list<array<string, mixed>>  $stock
+ * @param  list<array<string, mixed>>  $confirmations
  */
-function sync(array $reports = [], array $stock = []): TestResponse
+function sync(array $reports = [], array $stock = [], array $confirmations = []): TestResponse
 {
     return test()->postJson('/api/v1/sync', [
         'device_id' => 'device-test-1',
         'client_sent_at' => now()->toIso8601ZuluString(),
         'reports' => $reports,
         'stock_movements' => $stock,
+        'pledge_confirmations' => $confirmations,
     ]);
+}
+
+/**
+ * @param  array<string, mixed>  $overrides
+ * @return array<string, mixed>
+ */
+function confirmationPayload(Pledge $pledge, array $overrides = []): array
+{
+    return [
+        'uuid' => (string) Str::uuid(),
+        'pledge_uuid' => $pledge->uuid,
+        'received_qty' => $pledge->qty,
+        'recorded_at' => now()->subMinutes(5)->toIso8601ZuluString(),
+        ...$overrides,
+    ];
 }
 
 it('accepts reports and stock movements and recalculates the posko', function () {
@@ -191,4 +211,104 @@ it('requires a posko-app token', function () {
     Sanctum::actingAs($this->posko->petugas, ['other']);
 
     sync([reportPayload($this->posko->id)])->assertForbidden();
+});
+
+describe('pledge confirmations', function () {
+    beforeEach(function () {
+        $this->pledge = Pledge::factory()->dikirim()->for($this->posko)->for($this->air)->create(['qty' => 500]);
+    });
+
+    it('marks the pledge diterima and adds incoming stock with the phone uuid', function () {
+        $confirmation = confirmationPayload($this->pledge, ['received_qty' => 480]);
+
+        sync(confirmations: [$confirmation])
+            ->assertOk()
+            ->assertJsonPath('accepted', [$confirmation['uuid']]);
+
+        $pledge = $this->pledge->fresh();
+        $movement = StockMovement::where('uuid', $confirmation['uuid'])->sole();
+
+        expect($pledge->status)->toBe(PledgeStatus::Diterima)
+            ->and($pledge->received_qty)->toBe(480.0)
+            // waktu konfirmasi di HP, bukan waktu sinkron
+            ->and($pledge->received_at->toIso8601ZuluString())->toBe($confirmation['recorded_at'])
+            ->and($pledge->events()->latest('id')->first()->user_id)->toBe($this->posko->petugas_id)
+            ->and($movement->type)->toBe(StockMovementType::Masuk)
+            ->and($movement->qty)->toBe(480.0)
+            ->and($movement->pledge_id)->toBe($pledge->id);
+    });
+
+    it('also accepts confirmations for pledges still diklaim', function () {
+        $pledge = Pledge::factory()->for($this->posko)->for($this->air)->create();
+
+        sync(confirmations: [confirmationPayload($pledge)])->assertJsonCount(1, 'accepted');
+
+        expect($pledge->fresh()->status)->toBe(PledgeStatus::Diterima);
+    });
+
+    it('treats a re-sent confirmation as a duplicate', function () {
+        $confirmation = confirmationPayload($this->pledge);
+
+        sync(confirmations: [$confirmation])->assertJsonCount(1, 'accepted');
+        sync(confirmations: [$confirmation])
+            ->assertJsonCount(0, 'accepted')
+            ->assertJsonPath('duplicates', [$confirmation['uuid']]);
+
+        expect(StockMovement::where('pledge_id', $this->pledge->id)->count())->toBe(1);
+    });
+
+    it('rejects confirming a cancelled pledge as invalid_transition', function () {
+        $pledge = Pledge::factory()->batal()->for($this->posko)->for($this->air)->create();
+        $confirmation = confirmationPayload($pledge);
+
+        sync(confirmations: [$confirmation])
+            ->assertOk()
+            ->assertJsonPath('rejected.0.uuid', $confirmation['uuid'])
+            ->assertJsonPath('rejected.0.code', 'invalid_transition');
+
+        expect(StockMovement::count())->toBe(0)
+            ->and($pledge->fresh()->status)->toBe(PledgeStatus::Batal);
+    });
+
+    it('rejects a second confirmation (new uuid) of an already received pledge', function () {
+        sync(confirmations: [confirmationPayload($this->pledge)]);
+
+        sync(confirmations: [confirmationPayload($this->pledge)])
+            ->assertJsonPath('rejected.0.code', 'invalid_transition');
+
+        expect(StockMovement::where('pledge_id', $this->pledge->id)->count())->toBe(1);
+    });
+
+    it('forbids confirming pledges of another posko', function () {
+        $other = Pledge::factory()->dikirim()->for($this->air)->create();
+
+        sync(confirmations: [confirmationPayload($other)])
+            ->assertJsonPath('rejected.0.code', 'forbidden');
+
+        expect($other->fresh()->status)->toBe(PledgeStatus::Dikirim);
+    });
+
+    it('rejects unknown pledges, zero quantities and future timestamps', function () {
+        $unknown = confirmationPayload($this->pledge, ['pledge_uuid' => (string) Str::uuid()]);
+        $zero = confirmationPayload($this->pledge, ['received_qty' => 0]);
+        $future = confirmationPayload($this->pledge, ['recorded_at' => now()->addHour()->toIso8601ZuluString()]);
+
+        $rejected = collect(sync(confirmations: [$unknown, $zero, $future])->json('rejected'))->pluck('code', 'uuid');
+
+        expect($rejected[$unknown['uuid']])->toBe('validation')
+            ->and($rejected[$zero['uuid']])->toBe('validation')
+            ->and($rejected[$future['uuid']])->toBe('clock_skew')
+            ->and($this->pledge->fresh()->status)->toBe(PledgeStatus::Dikirim);
+    });
+
+    it('updates the needs so the pledge no longer counts as in transit', function () {
+        PoskoReport::factory()->for($this->posko)->create(['recorded_at' => now()->subHour()]);
+
+        sync(confirmations: [confirmationPayload($this->pledge)]);
+
+        $need = $this->posko->needs()->where('item_id', $this->air->id)->sole();
+
+        expect($need->in_transit_qty)->toBe(0.0)
+            ->and($need->available_qty)->toBe(500.0);
+    });
 });

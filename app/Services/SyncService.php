@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\PledgeStatus;
 use App\Enums\StockMovementType;
 use App\Enums\SyncRejectionCode;
+use App\Exceptions\InvalidPledgeTransition;
 use App\Jobs\RecalculatePoskoNeeds;
+use App\Models\Pledge;
 use App\Models\Posko;
 use App\Models\PoskoReport;
 use App\Models\StockMovement;
@@ -44,7 +47,10 @@ final class SyncService
     /** @var array<int, Posko|null> */
     private array $poskoCache = [];
 
-    public function __construct(private readonly StockLedger $ledger) {}
+    public function __construct(
+        private readonly StockLedger $ledger,
+        private readonly PledgeService $pledges,
+    ) {}
 
     /**
      * @param  array{device_id: string, client_sent_at?: string|null, reports?: list<array<string, mixed>>, stock_movements?: list<array<string, mixed>>, pledge_confirmations?: list<array<string, mixed>>}  $payload
@@ -70,6 +76,10 @@ final class SyncService
 
             foreach ($payload['stock_movements'] ?? [] as $record) {
                 $this->processStockMovement($user, $record, $batch, $now, $result);
+            }
+
+            foreach ($payload['pledge_confirmations'] ?? [] as $record) {
+                $this->processPledgeConfirmation($user, $record, $now, $result);
             }
 
             $batch->forceFill([
@@ -225,6 +235,75 @@ final class SyncService
         }
 
         $result->accept($uuid, $posko->id);
+    }
+
+    /**
+     * Petugas mengonfirmasi bantuan diterima saat offline (PRD §12.5 langkah 4).
+     * uuid konfirmasi dipakai sebagai uuid stock movement → kiriman ulang
+     * dikenali sebagai duplikat.
+     *
+     * @param  array<string, mixed>  $record
+     */
+    private function processPledgeConfirmation(User $user, array $record, CarbonImmutable $now, SyncResult $result): void
+    {
+        $uuid = (string) $record['uuid'];
+
+        if (StockMovement::where('uuid', $uuid)->exists()) {
+            $result->duplicate($uuid);
+
+            return;
+        }
+
+        $validator = Validator::make($record, [
+            'pledge_uuid' => ['required', 'uuid'],
+            // "tidak ada yang datang" = batalkan klaim, bukan diterima 0
+            'received_qty' => ['required', 'numeric', 'gt:0', 'max:'.self::MAX_STOCK_QTY],
+            'recorded_at' => ['required', 'date'],
+        ]);
+
+        if ($validator->fails()) {
+            $result->reject($uuid, SyncRejectionCode::Validation, $validator->errors()->first());
+
+            return;
+        }
+
+        $pledge = Pledge::with('posko')->where('uuid', (string) $record['pledge_uuid'])->first();
+
+        if ($pledge === null) {
+            $result->reject($uuid, SyncRejectionCode::Validation, 'Klaim bantuan tidak ditemukan.');
+
+            return;
+        }
+
+        if (Gate::forUser($user)->denies('confirmReceived', $pledge)) {
+            $result->reject($uuid, SyncRejectionCode::Forbidden, 'Anda tidak berhak mengonfirmasi bantuan untuk posko ini.');
+
+            return;
+        }
+
+        $recordedAt = $this->recordedAt((string) $record['recorded_at'], $now, $uuid, $result);
+
+        if ($recordedAt === null) {
+            return;
+        }
+
+        try {
+            $this->pledges->transition(
+                $pledge,
+                PledgeStatus::Diterima,
+                $user,
+                receivedQty: (float) $record['received_qty'],
+                stockUuid: $uuid,
+                at: $recordedAt,
+            );
+        } catch (InvalidPledgeTransition $e) {
+            // mis. klaim sudah dibatalkan relawan, atau sudah dikonfirmasi lewat web
+            $result->reject($uuid, SyncRejectionCode::InvalidTransition, $e->getMessage());
+
+            return;
+        }
+
+        $result->accept($uuid, $pledge->posko_id);
     }
 
     private function authorizedPosko(User $user, int $poskoId, string $uuid, SyncResult $result): ?Posko

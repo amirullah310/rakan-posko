@@ -187,8 +187,9 @@ final class PledgeService
                 'pledge_id' => $pledge->id,
                 'recorded_by' => $actor->id,
                 'note' => 'Bantuan diterima dari klaim relawan',
+                // waktu kejadian (bisa dari HP offline) vs waktu tiba di server
                 'recorded_at' => $now,
-                'synced_at' => $now,
+                'synced_at' => CarbonImmutable::now(),
             ]);
         }
     }

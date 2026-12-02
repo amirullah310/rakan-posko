@@ -126,3 +126,9 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Status tujuan tidak dikenal/`diklaim` → 422**, bukan 403: itu kesalahan input, bukan soal hak akses.
 - **qty minimal 1 dengan maksimal 1 desimal** (PRD F4.2 AC1: 1 ≤ qty ≤ kurang).
 - **Halaman "Klaim saya" dibuat sekarang** (bagian T2.5) karena test Inertia mewajibkan halaman ada (`ensure_pages_exist`).
+
+## 2026-12-02 — Konfirmasi bantuan lewat sync
+- **Lewat `PledgeService::transition`**, bukan kode terpisah: aturan state machine, `pledge_events`, stok masuk, dan hitung ulang sama persis dengan konfirmasi di web.
+- **uuid konfirmasi = uuid stock movement** → kiriman ulang = `duplicates`. Konfirmasi kedua dengan uuid baru untuk klaim yang sudah diterima → `invalid_transition` (tidak menambah stok dua kali).
+- **`received_qty` harus > 0** di sync. Barang tidak datang = klaim dibatalkan, bukan "diterima 0".
+- **`received_at` = waktu konfirmasi di HP** (`recorded_at`), `synced_at` stok = waktu tiba di server.
