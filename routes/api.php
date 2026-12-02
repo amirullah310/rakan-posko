@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthTokenController;
 use App\Http\Controllers\Api\V1\BootstrapController;
+use App\Http\Controllers\Api\V1\MapController;
 use App\Http\Controllers\Api\V1\PingController;
 use App\Http\Controllers\Api\V1\SyncController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->name('api.v1.')->group(function () {
     // Publik
     Route::get('ping', PingController::class)->name('ping');
+
+    Route::get('map/poskos', MapController::class)
+        ->middleware('throttle:map')
+        ->name('map.poskos');
 
     Route::post('auth/token', [AuthTokenController::class, 'store'])
         ->middleware('throttle:api-token')
