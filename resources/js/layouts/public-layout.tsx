@@ -4,6 +4,7 @@ import AppLogoIcon from '@/components/app-logo-icon';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import { dashboard, home, login } from '@/routes';
+import { index as pledgesIndex } from '@/routes/pledges';
 
 interface NavItem {
     label: string;
@@ -18,7 +19,12 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     const { auth, name } = usePage().props;
     const { isCurrentUrl } = useCurrentUrl();
 
-    const items: NavItem[] = [{ label: 'Peta', href: home().url }];
+    const items: NavItem[] = [
+        { label: 'Peta', href: home().url },
+        ...(auth.user
+            ? [{ label: 'Klaim saya', href: pledgesIndex().url }]
+            : []),
+    ];
 
     return (
         <div className="flex min-h-svh flex-col bg-background text-foreground">

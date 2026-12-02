@@ -46,6 +46,20 @@ enum PledgeStatus: string
     }
 
     /**
+     * Ability PledgePolicy yang dibutuhkan untuk MEMINDAHKAN klaim ke status ini.
+     * Dipakai Form Request (otorisasi) dan PledgeResource (tombol yang tampil).
+     */
+    public function requiredAbility(): ?string
+    {
+        return match ($this) {
+            self::Dikirim => 'markShipped',
+            self::Diterima => 'confirmReceived',
+            self::Batal => 'cancel',
+            self::Diklaim => null,
+        };
+    }
+
+    /**
      * Klaim yang masih "dalam perjalanan" dan dihitung sebagai inTransit.
      */
     public function isActive(): bool

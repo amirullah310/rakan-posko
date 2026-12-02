@@ -120,3 +120,9 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Alasan batal otomatis:** pemilik klaim → `relawan`, pengguna lain (koordinator) → `koordinator`, sistem → `kedaluwarsa`.
 - **Kedaluwarsa memakai `updated_at`** ("tanpa update > 48 jam", PRD F4.3 AC3), hanya untuk status `diklaim`.
 - **Tanggal model bertipe `CarbonImmutable`** di PHPDoc, sesuai `Date::use(CarbonImmutable::class)`.
+
+## 2026-12-02 — Rute web klaim
+- **Otorisasi per status tujuan:** `PledgeStatus::requiredAbility()` memetakan `dikirim → markShipped`, `diterima → confirmReceived`, `batal → cancel`. Form Request memakainya untuk otorisasi, `PledgeResource` untuk `allowed_transitions` (tombol yang tampil) — satu sumber aturan.
+- **Status tujuan tidak dikenal/`diklaim` → 422**, bukan 403: itu kesalahan input, bukan soal hak akses.
+- **qty minimal 1 dengan maksimal 1 desimal** (PRD F4.2 AC1: 1 ≤ qty ≤ kurang).
+- **Halaman "Klaim saya" dibuat sekarang** (bagian T2.5) karena test Inertia mewajibkan halaman ada (`ensure_pages_exist`).

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\PoskoAppController;
 use App\Http\Controllers\PoskoController;
 use App\Http\Controllers\ServiceWorkerController;
@@ -19,6 +20,11 @@ Route::get('/manifest.webmanifest', [ServiceWorkerController::class, 'manifest']
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+    // Klaim bantuan (PRD F4.2–F4.4); otorisasi di Form Request + PledgePolicy
+    Route::get('relawan/klaim', [PledgeController::class, 'index'])->name('pledges.index');
+    Route::post('pledges', [PledgeController::class, 'store'])->name('pledges.store');
+    Route::patch('pledges/{pledge}/status', [PledgeController::class, 'updateStatus'])->name('pledges.status');
 });
 
 require __DIR__.'/settings.php';
