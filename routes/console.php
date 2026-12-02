@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+| Jadwal (butuh cron "* * * * * php artisan schedule:run" di server).
+*/
+
+// Hitung ulang status semua posko (aturan "tidak melapor > 24 jam") — PRD F2.1 AC2
+Schedule::command('posko:recalculate')->everyFifteenMinutes()->withoutOverlapping();
