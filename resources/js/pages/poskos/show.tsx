@@ -1,0 +1,300 @@
+import { Head, Link, usePoll } from '@inertiajs/react';
+import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from 'lucide-react';
+import { StatusBadge } from '@/components/posko/status-badge';
+import {
+    formatDateTime,
+    formatDays,
+    formatNumber,
+    formatQty,
+    formatRelative,
+} from '@/lib/format';
+import { REFUGEE_FIELDS } from '@/lib/refugees';
+import { cn } from '@/lib/utils';
+import { home } from '@/routes';
+import type { ItemPriority, PoskoDetail, PoskoNeed } from '@/types/domain';
+
+const PRIORITY_LABEL: Record<ItemPriority, string> = {
+    tinggi: 'Prioritas tinggi',
+    sedang: 'Prioritas sedang',
+    rendah: 'Prioritas rendah',
+};
+
+export default function PoskoShow({ posko }: { posko: PoskoDetail }) {
+    // Halaman ini juga dibuka saat demo: ikut berubah tanpa reload (sama seperti peta).
+    usePoll(10_000, { only: ['posko'] });
+
+    const report = posko.latest_report;
+    const shortages = posko.needs.filter((n) => n.shortage_qty > 0).length;
+
+    return (
+        <>
+            <Head title={posko.name} />
+
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-4 sm:py-6">
+                <Link
+                    href={home()}
+                    className="inline-flex w-fit items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+                >
+                    <ArrowLeft aria-hidden className="size-4" />
+                    Kembali ke peta
+                </Link>
+
+                {!posko.verified && (
+                    <p className="rounded-md border border-dashed border-status-abu bg-gray-50 px-4 py-3 text-sm text-gray-800">
+                        Posko ini belum diverifikasi koordinator dan belum
+                        tampil di peta publik.
+                    </p>
+                )}
+
+                {/* Identitas & status */}
+                <header className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                        <h1 className="text-2xl font-bold">{posko.name}</h1>
+                        <StatusBadge status={posko.status} />
+                    </div>
+                    <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
+                        <MapPin
+                            aria-hidden
+                            className="mt-0.5 size-4 shrink-0"
+                        />
+                        <span>
+                            {posko.gampong}, Kec. {posko.kecamatan},{' '}
+                            {posko.kabupaten}
+                            {posko.address_note && (
+                                <>
+                                    <br />
+                                    {posko.address_note}
+                                </>
+                            )}
+                        </span>
+                    </p>
+                    {posko.status_reason && (
+                        <p className="text-base font-medium">
+                            {posko.status_reason}
+                        </p>
+                    )}
+                    <p
+                        className="text-sm text-muted-foreground"
+                        title={formatDateTime(posko.last_report_at)}
+                    >
+                        Laporan terakhir:{' '}
+                        <span className="font-medium text-foreground">
+                            {formatRelative(posko.last_report_at)}
+                        </span>
+                    </p>
+                    {posko.petugas && (
+                        <p className="text-sm">
+                            Petugas: {posko.petugas.name}
+                            {posko.petugas.phone && (
+                                <a
+                                    href={`tel:${posko.petugas.phone}`}
+                                    className="ml-2 inline-flex items-center gap-1 font-medium text-primary underline"
+                                >
+                                    <Phone aria-hidden className="size-3.5" />
+                                    {posko.petugas.phone}
+                                </a>
+                            )}
+                        </p>
+                    )}
+                </header>
+
+                {/* Komposisi pengungsi */}
+                <section
+                    aria-labelledby="refugees"
+                    className="flex flex-col gap-3"
+                >
+                    <h2
+                        id="refugees"
+                        className="flex items-center gap-2 text-lg font-semibold"
+                    >
+                        <Users aria-hidden className="size-5" />
+                        Pengungsi: {formatNumber(posko.total_refugees)} jiwa
+                    </h2>
+                    {report ? (
+                        <dl className="grid grid-cols-3 gap-2 sm:grid-cols-7">
+                            {REFUGEE_FIELDS.map((field) => (
+                                <RefugeeCell
+                                    key={field.key}
+                                    label={field.label}
+                                    value={report[field.key]}
+                                />
+                            ))}
+                            <RefugeeCell
+                                label="Disabilitas*"
+                                value={report.disabilitas}
+                            />
+                        </dl>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">
+                            Belum ada laporan pengungsi.
+                        </p>
+                    )}
+                    {report && (
+                        <p className="text-xs text-muted-foreground">
+                            *Disabilitas sudah termasuk dalam kategori usia.
+                        </p>
+                    )}
+                </section>
+
+                {/* Tabel kebutuhan */}
+                <section
+                    aria-labelledby="needs"
+                    className="flex flex-col gap-3"
+                >
+                    <div>
+                        <h2 id="needs" className="text-lg font-semibold">
+                            Kebutuhan 3 hari
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            {shortages > 0
+                                ? `${shortages} barang masih kurang.`
+                                : 'Semua kebutuhan tercukupi.'}{' '}
+                            Dihitung ulang{' '}
+                            {formatRelative(posko.needs_updated_at)}.
+                        </p>
+                    </div>
+
+                    {/* Mobile: kartu */}
+                    <ul className="flex flex-col gap-2 sm:hidden">
+                        {posko.needs.map((need) => (
+                            <NeedCard key={need.item_id} need={need} />
+                        ))}
+                    </ul>
+
+                    {/* Desktop: tabel */}
+                    <div className="hidden overflow-x-auto rounded-md border sm:block">
+                        <table className="w-full text-sm">
+                            <thead className="bg-muted text-left">
+                                <tr>
+                                    <th className="px-3 py-2 font-semibold">
+                                        Barang
+                                    </th>
+                                    <th className="px-3 py-2 text-right font-semibold">
+                                        Butuh 3 hari
+                                    </th>
+                                    <th className="px-3 py-2 text-right font-semibold">
+                                        Tersedia
+                                    </th>
+                                    <th className="px-3 py-2 text-right font-semibold">
+                                        Sedang dikirim
+                                    </th>
+                                    <th className="px-3 py-2 text-right font-semibold">
+                                        Kurang
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y">
+                                {posko.needs.map((need) => (
+                                    <tr
+                                        key={need.item_id}
+                                        className={cn(
+                                            need.shortage_qty > 0 &&
+                                                'bg-red-50/60 dark:bg-red-950/30',
+                                        )}
+                                    >
+                                        <td className="px-3 py-2">
+                                            <p className="font-medium">
+                                                {need.item_name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {PRIORITY_LABEL[need.priority]}
+                                                {need.coverage_days !== null &&
+                                                    ` · cukup ${formatDays(need.coverage_days)}`}
+                                            </p>
+                                        </td>
+                                        <td className="px-3 py-2 text-right">
+                                            {formatQty(
+                                                need.required_qty,
+                                                need.unit,
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-2 text-right">
+                                            {formatQty(
+                                                need.available_qty,
+                                                need.unit,
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-2 text-right">
+                                            {formatQty(
+                                                need.in_transit_qty,
+                                                need.unit,
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-2 text-right">
+                                            <Shortage need={need} />
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </>
+    );
+}
+
+function RefugeeCell({ label, value }: { label: string; value: number }) {
+    return (
+        <div className="rounded-md border px-2 py-2 text-center">
+            <dt className="text-xs text-muted-foreground">{label}</dt>
+            <dd className="text-lg font-bold">{formatNumber(value)}</dd>
+        </div>
+    );
+}
+
+function Shortage({ need }: { need: PoskoNeed }) {
+    if (need.shortage_qty <= 0) {
+        return (
+            <span className="inline-flex items-center gap-1 font-medium text-green-800 dark:text-green-400">
+                <CheckCircle2 aria-hidden className="size-4" />
+                Cukup
+            </span>
+        );
+    }
+
+    return (
+        <span className="font-bold text-red-800 dark:text-red-400">
+            {formatQty(need.shortage_qty, need.unit)}
+        </span>
+    );
+}
+
+function NeedCard({ need }: { need: PoskoNeed }) {
+    return (
+        <li
+            className={cn(
+                'rounded-md border px-3 py-2',
+                need.shortage_qty > 0 &&
+                    'border-status-merah/40 bg-red-50/60 dark:bg-red-950/30',
+            )}
+        >
+            <div className="flex items-start justify-between gap-2">
+                <div>
+                    <p className="font-medium">{need.item_name}</p>
+                    <p className="text-xs text-muted-foreground">
+                        {PRIORITY_LABEL[need.priority]}
+                    </p>
+                </div>
+                <div className="text-right">
+                    <p className="text-xs text-muted-foreground">Kurang</p>
+                    <Shortage need={need} />
+                </div>
+            </div>
+            <dl className="mt-2 grid grid-cols-3 gap-1 text-xs">
+                <div>
+                    <dt className="text-muted-foreground">Butuh 3 hari</dt>
+                    <dd>{formatQty(need.required_qty, need.unit)}</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground">Tersedia</dt>
+                    <dd>{formatQty(need.available_qty, need.unit)}</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground">Sedang dikirim</dt>
+                    <dd>{formatQty(need.in_transit_qty, need.unit)}</dd>
+                </div>
+            </dl>
+        </li>
+    );
+}

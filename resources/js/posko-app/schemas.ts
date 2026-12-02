@@ -16,16 +16,8 @@ const count = z
         `Maksimal ${MAX_PER_CATEGORY.toLocaleString('id-ID')}`,
     );
 
-export const REFUGEE_FIELDS = [
-    { key: 'dewasa', label: 'Dewasa', hint: '18–59 tahun' },
-    { key: 'anak', label: 'Anak', hint: '5–17 tahun' },
-    { key: 'balita', label: 'Balita', hint: '6 bulan–4 tahun' },
-    { key: 'bayi', label: 'Bayi', hint: '0–6 bulan' },
-    { key: 'ibu_hamil', label: 'Ibu hamil', hint: '' },
-    { key: 'lansia', label: 'Lansia', hint: '60 tahun ke atas' },
-] as const;
-
-export type RefugeeKey = (typeof REFUGEE_FIELDS)[number]['key'];
+export { REFUGEE_FIELDS } from '@/lib/refugees';
+export type { RefugeeKey } from '@/lib/refugees';
 
 export const reportSchema = z
     .object({

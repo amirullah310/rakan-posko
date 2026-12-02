@@ -98,12 +98,13 @@ export interface PoskoNeed {
 }
 
 /** PoskoDetailResource */
-export interface PoskoDetail extends MapPosko {
+export interface PoskoDetail extends Omit<MapPosko, 'top_shortages'> {
     address_note: string | null;
     verified: boolean;
     needs_updated_at: string | null;
     latest_report: PoskoReport | null;
     needs: PoskoNeed[];
+    /** Hanya untuk koordinator. */
     petugas?: { name: string; phone: string | null } | null;
 }
 

@@ -28,7 +28,6 @@ export function PoskoMap({ poskos, selectedId, onSelect }: PoskoMapProps) {
                 url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             <FitOnFirstLoad poskos={poskos} />
-            <FocusSelected poskos={poskos} selectedId={selectedId} />
             {poskos.map((posko) => (
                 <PoskoMarker
                     key={posko.id}
@@ -60,35 +59,6 @@ function FitOnFirstLoad({ poskos }: { poskos: MapPosko[] }) {
             { padding: [32, 32], maxZoom: 14 },
         );
     }, [map, poskos]);
-
-    return null;
-}
-
-/** Saat posko dipilih dari daftar, peta bergeser ke posko itu. */
-function FocusSelected({
-    poskos,
-    selectedId,
-}: {
-    poskos: MapPosko[];
-    selectedId: number | null;
-}) {
-    const map = useMap();
-    const lastFocused = useRef<number | null>(null);
-
-    useEffect(() => {
-        if (selectedId === null || selectedId === lastFocused.current) {
-            return;
-        }
-
-        const posko = poskos.find((p) => p.id === selectedId);
-
-        if (posko) {
-            lastFocused.current = selectedId;
-            map.flyTo([posko.lat, posko.lng], Math.max(map.getZoom(), 13), {
-                duration: 0.6,
-            });
-        }
-    }, [map, poskos, selectedId]);
 
     return null;
 }

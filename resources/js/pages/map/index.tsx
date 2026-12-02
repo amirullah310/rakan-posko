@@ -32,11 +32,6 @@ export default function MapPage() {
 
     const poskos = data?.data ?? [];
 
-    const select = (id: number): void => {
-        setSelectedId(id);
-        setSheet((current) => (current === 'peek' ? 'half' : current));
-    };
-
     return (
         <>
             <Head title="Peta Kebutuhan Posko" />
@@ -54,7 +49,7 @@ export default function MapPage() {
                         <PoskoMap
                             poskos={poskos}
                             selectedId={selectedId}
-                            onSelect={select}
+                            onSelect={setSelectedId}
                         />
                         <StatusLegend className="absolute top-3 right-3 z-[500] max-w-[60%]" />
                     </div>
@@ -67,7 +62,6 @@ export default function MapPage() {
                                 loading={data === null}
                                 poskos={poskos}
                                 selectedId={selectedId}
-                                onSelect={setSelectedId}
                             />
                         </div>
                     </aside>
@@ -83,7 +77,6 @@ export default function MapPage() {
                         loading={data === null}
                         poskos={poskos}
                         selectedId={selectedId}
-                        onSelect={setSelectedId}
                     />
                 </BottomSheet>
             </div>

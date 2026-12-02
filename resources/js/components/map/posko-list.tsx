@@ -1,20 +1,22 @@
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber, formatQty, formatRelative } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { show } from '@/routes/poskos';
 import type { MapPosko } from '@/types/domain';
 
 interface PoskoListProps {
     poskos: MapPosko[];
+    /** Posko yang sedang dipilih lewat marker: disorot & digulir ke tampilan. */
     selectedId: number | null;
-    onSelect: (id: number) => void;
 }
 
 /**
  * Daftar posko. Urutan sudah dari server (merah → tidak_melapor → kuning →
  * hijau, lalu needs_score) sehingga tidak diurutkan ulang di sini.
  */
-export function PoskoList({ poskos, selectedId, onSelect }: PoskoListProps) {
+export function PoskoList({ poskos, selectedId }: PoskoListProps) {
     if (poskos.length === 0) {
         return (
             <p className="p-4 text-sm text-muted-foreground">
@@ -30,7 +32,6 @@ export function PoskoList({ poskos, selectedId, onSelect }: PoskoListProps) {
                     key={posko.id}
                     posko={posko}
                     selected={posko.id === selectedId}
-                    onSelect={onSelect}
                 />
             ))}
         </ul>
@@ -40,11 +41,9 @@ export function PoskoList({ poskos, selectedId, onSelect }: PoskoListProps) {
 function PoskoListItem({
     posko,
     selected,
-    onSelect,
 }: {
     posko: MapPosko;
     selected: boolean;
-    onSelect: (id: number) => void;
 }) {
     const ref = useRef<HTMLLIElement>(null);
 
@@ -59,10 +58,9 @@ function PoskoListItem({
 
     return (
         <li ref={ref}>
-            <button
-                type="button"
-                onClick={() => onSelect(posko.id)}
-                aria-pressed={selected}
+            <Link
+                href={show(posko.id)}
+                aria-current={selected ? 'true' : undefined}
                 className={cn(
                     'flex w-full flex-col gap-1.5 px-4 py-3 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none',
                     selected && 'bg-accent',
@@ -98,7 +96,7 @@ function PoskoListItem({
                     {formatNumber(posko.total_refugees)} jiwa · lapor{' '}
                     {formatRelative(posko.last_report_at)}
                 </p>
-            </button>
+            </Link>
         </li>
     );
 }

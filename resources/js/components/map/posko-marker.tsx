@@ -1,6 +1,8 @@
-import { CircleMarker, Tooltip } from 'react-leaflet';
+import { Link } from '@inertiajs/react';
+import { CircleMarker, Popup } from 'react-leaflet';
 import { formatNumber } from '@/lib/format';
 import { POSKO_STATUS } from '@/lib/status';
+import { show } from '@/routes/poskos';
 import type { MapPosko } from '@/types/domain';
 
 interface PoskoMarkerProps {
@@ -28,11 +30,21 @@ export function PoskoMarker({ posko, selected, onSelect }: PoskoMarkerProps) {
             }}
             eventHandlers={{ click: () => onSelect(posko.id) }}
         >
-            <Tooltip direction="top" offset={[0, -8]}>
-                <strong>{posko.name}</strong>
-                <br />
-                {meta.label} · {formatNumber(posko.total_refugees)} jiwa
-            </Tooltip>
+            <Popup>
+                <p className="!m-0 font-semibold">{posko.name}</p>
+                <p className="!m-0">
+                    {meta.label} · {formatNumber(posko.total_refugees)} jiwa
+                </p>
+                {posko.status_reason && (
+                    <p className="!m-0">{posko.status_reason}</p>
+                )}
+                <Link
+                    href={show(posko.id)}
+                    className="mt-1 inline-block font-semibold"
+                >
+                    Lihat detail →
+                </Link>
+            </Popup>
         </CircleMarker>
     );
 }

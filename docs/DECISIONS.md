@@ -105,3 +105,10 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **`CircleMarker` alih-alih ikon gambar Leaflet:** warna berubah langsung tanpa aset PNG marker (yang sering rusak di bundler) dan tetap ringan.
 - **Bottom sheet sederhana** (3 posisi: intip/setengah/penuh; ketuk atau tarik pada pegangan) — tanpa paket tambahan.
 - **Layout publik** `layouts/public-layout.tsx` untuk halaman pengunjung (`map/*`, nanti detail posko, kebutuhan, tentang).
+
+## 2026-12-02 — Halaman detail posko
+- **Akses lewat `PoskoPolicy::view`:** publik hanya posko terverifikasi (403 untuk yang belum/ditolak); koordinator & petugas pemilik bisa melihat semuanya. Kontak petugas hanya dikirim ke pengguna yang lolos `verify` (koordinator).
+- **Resource dikirim sebagai prop Inertia dengan `->resolve()`**: tanpa itu Inertia membungkus hasilnya dalam `data`.
+- **Auto-refresh 10 detik dengan `usePoll` Inertia** (hanya prop `posko`), agar detail ikut berubah saat demo seperti peta.
+- **Klik daftar → detail; klik marker → popup + "Lihat detail"** (PRD F3.3 AC1). Tombol "Bantu Penuhi" menunggu form klaim (T2.5).
+- **Label kategori pengungsi** dipindah ke `resources/js/lib/refugees.ts` agar dipakai PWA & web tanpa menarik `zod` ke halaman web.
