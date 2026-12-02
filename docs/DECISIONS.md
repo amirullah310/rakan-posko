@@ -64,3 +64,13 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Konteks:** diagram PRD F4.3 hanya menggambar `dikirim → diterima`, tetapi PRD F1.7 dan §12.5 langkah 4 mengizinkan petugas mengonfirmasi klaim berstatus `diklaim` maupun `dikirim`.
 - **Keputusan:** `PledgeStatus::canTransitionTo()` mengizinkan `diklaim → diterima`.
 - **Alasan:** di lapangan relawan sering lupa menandai "dikirim"; bantuan yang sudah tiba tetap harus bisa dikonfirmasi petugas.
+
+## 2026-12-02 — Konfigurasi service worker (hasil spike T0.7)
+- **Konteks:** konfigurasi PRD §12.2 apa adanya menghasilkan `sw.js` yang tidak bisa ter-install: URL precache relatif (`assets/x.js` → `/assets/x.js`, padahal file ada di `/build/assets/`), runtime Workbox dimuat lewat `importScripts('./workbox-*.js')` yang salah alamat, dan plugin otomatis mem-precache `manifest.webmanifest` relatif terhadap `/sw.js` (404 → instalasi gagal).
+- **Keputusan:**
+  - `workbox.modifyURLPrefix: { '': '/build/' }` agar semua aset precache mengarah ke `/build/...`.
+  - `workbox.inlineWorkboxRuntime: true` agar runtime Workbox menyatu di `sw.js`.
+  - Manifest disajikan dari root `/manifest.webmanifest` oleh `ServiceWorkerController::manifest` (pola sama dengan `/sw.js`), dan `posko-app.blade.php` menautkan ke alamat itu (PRD menulis `/build/manifest.webmanifest`).
+  - Tetap memakai `generateSW` + vite-plugin-pwa 2.0.0; `injectManifest` tidak diperlukan.
+- **Bukti:** uji headless (Edge + puppeteer-core, di luar repo): setelah `npm run build` + `php artisan serve`, SW aktif dan mengontrol halaman, 43 entri ter-precache, lalu mode offline + reload → `/posko-app` tetap tampil dan data Dexie tetap ada ("2 data menunggu sinyal").
+- **Konsekuensi:** precache memuat semua aset build (±960 KB, termasuk halaman Inertia). Bundle awal PWA sendiri 98 KB gzip (target ≤ 250 KB). Bisa dipersempit nanti bila perlu.

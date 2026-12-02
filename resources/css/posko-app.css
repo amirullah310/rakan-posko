@@ -1,0 +1,25 @@
+/*
+ * CSS PWA petugas posko. Terpisah dari app.css agar bundle tetap kecil dan
+ * tidak bergantung pada font eksternal (harus bisa dibuka offline).
+ */
+@import 'tailwindcss' source(none);
+
+@source '../js/posko-app';
+@source '../views/posko-app.blade.php';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+    --color-primary: #0f766e;
+    --color-status-merah: #dc2626;
+    --color-status-kuning: #d97706;
+    --color-status-hijau: #16a34a;
+    --color-status-abu: #6b7280;
+}
+
+html,
+body {
+    background-color: #ffffff;
+    color: #111827;
+    -webkit-tap-highlight-color: transparent;
+}
