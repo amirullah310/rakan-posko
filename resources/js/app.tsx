@@ -14,8 +14,8 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             // Halaman publik & relawan (peta, detail posko, klaim, tentang)
-            case ['map/', 'poskos/', 'needs/', 'pledges/'].some((prefix) =>
-                name.startsWith(prefix),
+            case ['map/', 'poskos/', 'needs/', 'pledges/', 'about/'].some(
+                (prefix) => name.startsWith(prefix),
             ):
                 return PublicLayout;
             case name.startsWith('auth/'):

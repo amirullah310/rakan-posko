@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     ClipboardCheck,
     HandHeart,
+    Info,
     LayoutGrid,
     ListChecks,
     Map,
@@ -21,7 +22,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { home, poskoApp } from '@/routes';
+import { about, home, poskoApp } from '@/routes';
 import {
     dashboard as coordinatorDashboard,
     verification,
@@ -67,6 +68,7 @@ export function AppSidebar() {
                   },
               ]
             : []),
+        { title: 'Tentang', href: about(), icon: Info },
     ];
 
     // PWA bukan halaman Inertia → tautan biasa (NavFooter memakai <a>)

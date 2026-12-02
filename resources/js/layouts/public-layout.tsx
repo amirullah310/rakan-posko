@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
-import { dashboard, home, login } from '@/routes';
+import { about, dashboard, home, login } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { index as pledgesIndex } from '@/routes/pledges';
 import { edit as profileEdit } from '@/routes/profile';
@@ -14,6 +14,8 @@ interface NavItem {
     /** Label pendek untuk layar sempit (360 px). */
     short?: string;
     href: string;
+    /** Disembunyikan di layar sempit (tetap bisa dibuka dari bawah daftar posko di peta). */
+    wideOnly?: boolean;
 }
 
 /**
@@ -37,6 +39,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                   },
               ]
             : []),
+        { label: 'Tentang', href: about().url, wideOnly: true },
     ];
 
     return (
@@ -66,6 +69,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                     'rounded-md px-2 py-2 font-medium whitespace-nowrap hover:bg-accent sm:px-3',
                                     isCurrentUrl(item.href) &&
                                         'bg-accent text-accent-foreground',
+                                    item.wideOnly && 'hidden md:inline-block',
                                 )}
                             >
                                 {item.short ? (

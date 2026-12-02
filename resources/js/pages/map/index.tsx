@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ChevronUp, MapPinPlus } from 'lucide-react';
+import { ChevronUp, Info, MapPinPlus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { PoskoList } from '@/components/map/posko-list';
@@ -8,6 +8,7 @@ import { StatusLegend } from '@/components/map/status-legend';
 import { usePolling } from '@/hooks/use-polling';
 import { formatClock, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { about } from '@/routes';
 import { create as poskoCreate } from '@/routes/poskos';
 import type { MapResponse, MapSummary } from '@/types/domain';
 
@@ -168,33 +169,41 @@ function ListBody({
     return (
         <>
             <PoskoList {...props} />
-            <RegisterPoskoCta />
+            <ListFooter />
         </>
     );
 }
 
 /**
- * Ajakan mendaftarkan posko yang belum ada di peta (PRD §5 F0). Tamu tetap
- * melihatnya: setelah login mereka langsung kembali ke form ini.
+ * Di bawah daftar: ajakan mendaftarkan posko (PRD §5 F0) + tautan Tentang
+ * (di HP, menu header tidak memuat "Tentang"). Tamu tetap melihat ajakan:
+ * setelah login mereka langsung kembali ke form.
  */
-function RegisterPoskoCta() {
+function ListFooter() {
     const { auth } = usePage().props;
-
-    if (auth.user && !auth.can.registerPosko) {
-        return null;
-    }
+    const canRegister = !auth.user || auth.can.registerPosko;
+    const linkClass =
+        'inline-flex items-center gap-1.5 font-medium text-primary underline-offset-2 hover:underline';
 
     return (
-        <div className="border-t p-4 text-sm">
-            <p className="text-muted-foreground">
-                Posko Anda belum ada di peta?
-            </p>
-            <Link
-                href={poskoCreate()}
-                className="mt-1 inline-flex items-center gap-1.5 font-medium text-primary underline-offset-2 hover:underline"
-            >
-                <MapPinPlus aria-hidden className="size-4" />
-                Daftarkan posko
+        <div className="flex flex-col gap-3 border-t p-4 text-sm">
+            {canRegister && (
+                <div>
+                    <p className="text-muted-foreground">
+                        Posko Anda belum ada di peta?
+                    </p>
+                    <Link
+                        href={poskoCreate()}
+                        className={cn('mt-1', linkClass)}
+                    >
+                        <MapPinPlus aria-hidden className="size-4" />
+                        Daftarkan posko
+                    </Link>
+                </div>
+            )}
+            <Link href={about()} className={linkClass}>
+                <Info aria-hidden className="size-4" />
+                Tentang Rakan Posko · data contoh
             </Link>
         </div>
     );

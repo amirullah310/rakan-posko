@@ -15,4 +15,17 @@ enum ItemBasis: string
     case BayiBalita = 'bayi_balita';
     case IbuHamil = 'ibu_hamil';
     case Lansia = 'lansia';
+
+    /** Untuk ditampilkan: "per ... orang" di halaman Tentang. */
+    public function label(): string
+    {
+        return match ($this) {
+            self::Semua => 'semua pengungsi',
+            self::NonBayi => 'pengungsi selain bayi',
+            self::Balita => 'balita',
+            self::BayiBalita => 'bayi & balita',
+            self::IbuHamil => 'ibu hamil',
+            self::Lansia => 'lansia',
+        };
+    }
 }

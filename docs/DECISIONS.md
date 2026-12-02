@@ -157,3 +157,8 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **`/dashboard` (Fortify `home`) menjadi pengalih berdasarkan hak akses**: koordinator → `/koordinator`, petugas → `/posko-app` (lewat `Inertia::location` karena PWA bukan halaman Inertia), relawan → `/kebutuhan`. Redirect "intended" Fortify tetap diutamakan. Halaman dasbor kosong bawaan starter kit dihapus.
 - **Relawan tidak punya dasbor**: tombol di header publik menjadi "Akun" (pengaturan + keluar).
 - **Pesan validasi Bahasa Indonesia** ditulis sendiri di `lang/id/*.php` (bukan paket tambahan); `APP_LOCALE=id` sudah diset sejak awal tetapi berkas terjemahannya belum ada.
+
+## 2026-12-02 — Halaman Tentang
+- **Standar kebutuhan diambil langsung dari tabel `items`** (`AboutController` + `ItemStandardResource`), bukan ditulis ulang di frontend: angka yang dijelaskan ke juri selalu sama dengan angka yang dihitung `NeedCalculator`. Item ber-`source_note` "ASUMSI" diberi label "Perkiraan".
+- **Pemberitahuan data contoh wajib tampil di bagian atas**: nama posko/gampong, titik, jumlah pengungsi, stok, klaim, dan akun adalah fiktif; kabupaten/kecamatan memakai nama wilayah sebenarnya dengan titik perkiraan kasar.
+- **Di HP, "Tentang" tidak masuk menu header** (tidak muat di 360 px); tautannya ada di bawah daftar posko pada peta. Di layar lebar & sidebar tetap ada di menu.

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Coordinator\DashboardController;
 use App\Http\Controllers\Coordinator\VerificationController;
 use App\Http\Controllers\HomeController;
@@ -19,6 +20,9 @@ Route::get('/poskos/{posko}', [PoskoController::class, 'show'])
 
 // Kebutuhan lintas posko (PRD F4.1) — publik, klaim butuh login
 Route::get('/kebutuhan', [NeedsController::class, 'index'])->name('needs.index');
+
+// Tentang aplikasi: masalah, solusi, arti nama, standar kebutuhan
+Route::get('/tentang', AboutController::class)->name('about');
 
 // PWA petugas posko (React SPA mandiri, bukan Inertia) — PRD §12.1
 Route::get('/posko-app', PoskoAppController::class)->name('posko-app');
