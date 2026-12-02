@@ -87,3 +87,9 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Alasan kuning untuk item sekali:** "{nama} kurang {qty} {unit}" (PRD hanya memberi contoh untuk item harian).
 - **Alasan merah/kuning:** memakai item harian dengan cakupan terendah.
 - **Kebutuhan tetap dihitung** walau posko belum terverifikasi atau belum pernah lapor (kebutuhan 0), agar tabel `posko_needs` selalu lengkap.
+
+## 2026-12-02 — Data seed posko demo
+- **Petugas tambahan 13, bukan 11:** PRD §16.1 menyebut 11 akun `petugas{n}`, tetapi §16.2 butuh 13 posko selain posko utama (11 terverifikasi + 2 belum). `petugas12`/`petugas13` mengelola 2 posko belum terverifikasi.
+- **Relawan kedua** `relawan2@rakanposko.test` ("Komunitas Relawan Kampus") agar daftar klaim tidak berasal dari satu orang saja.
+- **Data posko di `database/seeders/data/poskos.php`:** nama "Gampong Contoh n" dan koordinat perkiraan di sekitar pusat kecamatan — TODO tim ganti dengan data asli.
+- **Stok deterministik per skenario** (cukup X hari) sehingga distribusi status selalu 3 merah / 1 tidak_melapor / 3 kuning / 5 hijau (dijaga oleh test). Klaim aktif sengaja di item non-prioritas-tinggi agar tidak mengubah status seed.

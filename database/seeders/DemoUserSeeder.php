@@ -14,8 +14,11 @@ use Illuminate\Support\Facades\Hash;
  */
 final class DemoUserSeeder extends Seeder
 {
-    /** Jumlah petugas tambahan untuk posko seed lain. */
-    public const EXTRA_PETUGAS = 11;
+    /**
+     * Petugas tambahan untuk posko seed lain: 11 posko terverifikasi + 2 posko
+     * belum terverifikasi (PRD §16.1 menyebut 11; lihat DECISIONS).
+     */
+    public const EXTRA_PETUGAS = 13;
 
     public function run(): void
     {
@@ -24,6 +27,7 @@ final class DemoUserSeeder extends Seeder
         $this->upsert('koordinator@rakanposko.test', 'Koordinator Demo', UserRole::Koordinator, '081200000001', $password);
         $this->upsert('posko@rakanposko.test', 'Petugas Posko Demo', UserRole::Petugas, '081200000002', $password);
         $this->upsert('relawan@rakanposko.test', 'Relawan Demo', UserRole::Relawan, '081200000003', $password);
+        $this->upsert('relawan2@rakanposko.test', 'Komunitas Relawan Kampus', UserRole::Relawan, '081200000004', $password);
 
         for ($n = 1; $n <= self::EXTRA_PETUGAS; $n++) {
             $this->upsert(
