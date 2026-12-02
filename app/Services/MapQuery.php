@@ -17,6 +17,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 final class MapQuery
 {
+    /** Jumlah kekurangan teratas per posko yang ditampilkan di peta. */
+    public const TOP_SHORTAGES = 3;
+
     /**
      * @return Collection<int, Posko>
      */
@@ -33,6 +36,9 @@ final class MapQuery
                     ->orderByRaw("CASE items.priority WHEN 'tinggi' THEN 0 WHEN 'sedang' THEN 1 ELSE 2 END")
                     ->orderByDesc('posko_needs.shortage_qty')
                     ->select('posko_needs.*')
+                    // hanya 3 teratas per posko (batas per induk, window function)
+                    // agar tidak menghidrasi ribuan baris yang tidak ditampilkan
+                    ->limit(self::TOP_SHORTAGES)
                     ->with('item');
             }])
             ->get();

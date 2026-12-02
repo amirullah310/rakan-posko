@@ -91,6 +91,10 @@ it('responds quickly for 200 poskos (NF1)', function () {
         ])->all());
     });
 
+    // Permintaan pertama ikut menanggung boot rute/middleware sekali jalan di
+    // proses test; yang diukur adalah permintaan berikutnya (kondisi produksi).
+    $this->getJson('/api/v1/map/poskos')->assertOk();
+
     $start = microtime(true);
     $this->getJson('/api/v1/map/poskos')->assertOk()->assertJsonCount(200, 'data');
     $ms = (microtime(true) - $start) * 1000;

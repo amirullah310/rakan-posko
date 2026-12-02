@@ -6,6 +6,7 @@ namespace App\Http\Resources;
 
 use App\Models\Posko;
 use App\Models\PoskoNeed;
+use App\Services\MapQuery;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,8 +17,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 final class MapPoskoResource extends JsonResource
 {
-    public const TOP_SHORTAGES = 3;
-
     /**
      * @return array<string, mixed>
      */
@@ -37,7 +36,7 @@ final class MapPoskoResource extends JsonResource
             'last_report_at' => $this->last_report_at?->toIso8601ZuluString(),
             'needs_score' => $this->needs_score,
             'top_shortages' => $this->whenLoaded('needs', fn () => $this->needs
-                ->take(self::TOP_SHORTAGES)
+                ->take(MapQuery::TOP_SHORTAGES)
                 ->map(fn (PoskoNeed $need): array => [
                     'item_name' => $need->item->name,
                     'unit' => $need->item->unit,
