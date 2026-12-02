@@ -93,3 +93,8 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Relawan kedua** `relawan2@rakanposko.test` ("Komunitas Relawan Kampus") agar daftar klaim tidak berasal dari satu orang saja.
 - **Data posko di `database/seeders/data/poskos.php`:** nama "Gampong Contoh n" dan koordinat perkiraan di sekitar pusat kecamatan — TODO tim ganti dengan data asli.
 - **Stok deterministik per skenario** (cukup X hari) sehingga distribusi status selalu 3 merah / 1 tidak_melapor / 3 kuning / 5 hijau (dijaga oleh test). Klaim aktif sengaja di item non-prioritas-tinggi agar tidak mengubah status seed.
+
+## 2026-12-02 — Validasi sinkronisasi dua lapis
+- **Konteks:** PRD §13.4 meminta validasi request, tetapi satu record salah tidak boleh membuat seluruh antrean HP tertahan.
+- **Keputusan:** `SyncRequest` hanya memvalidasi bentuk batch (device_id, uuid valid, total ≤ 100) → 422 bila rusak. Isi tiap record divalidasi di `SyncService`; record salah masuk `rejected` (`validation`/`forbidden`/`clock_skew`) sementara record lain tetap diterima.
+- **Konsekuensi:** PWA menandai record `rejected` sebagai "perlu diperbaiki" dan sisanya `synced`.
