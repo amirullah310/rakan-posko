@@ -65,6 +65,22 @@ export function makeStockSchema(currentStock: number) {
 
 export type StockInput = z.infer<ReturnType<typeof makeStockSchema>>;
 
+/**
+ * Konfirmasi bantuan diterima (PRD F1.7 AC2): jumlah > 0 dan tidak melebihi
+ * jumlah yang diklaim relawan. Barang tidak datang → jangan dikonfirmasi.
+ */
+export function makeConfirmSchema(claimedQty: number) {
+    return z.object({
+        received_qty: z
+            .number({ error: 'Isi jumlah yang diterima' })
+            .positive('Jumlah harus lebih dari 0')
+            .max(
+                claimedQty,
+                `Maksimal ${claimedQty.toLocaleString('id-ID')} (jumlah yang diklaim)`,
+            ),
+    });
+}
+
 /** Ubah hasil zod menjadi { field: pesan } untuk ditampilkan di form. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
     const errors: Record<string, string> = {};

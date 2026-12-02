@@ -1,8 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { POSKO_STATUS } from '@/lib/status';
 import type { ApiPosko, ApiUser } from '../api';
-import { db, getMeta } from '../db';
+import { getMeta } from '../db';
 import { useFailedCount, useSyncState } from '../hooks';
+import { unconfirmedIncoming } from '../local-data';
 import { syncNow } from '../sync';
 import type { Route } from '../app';
 
@@ -45,7 +46,7 @@ export function HomeScreen({
 }: Props) {
     const posko = useLiveQuery(() => getMeta<ApiPosko | null>('posko'), []);
     const incomingCount =
-        useLiveQuery(() => db.incomingPledges.count(), []) ?? 0;
+        useLiveQuery(async () => (await unconfirmedIncoming()).length, []) ?? 0;
     const failedCount = useFailedCount();
     const sync = useSyncState();
 

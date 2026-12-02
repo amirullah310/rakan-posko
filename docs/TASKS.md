@@ -39,7 +39,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T2.1** (A1) `PledgeService`: klaim dengan transaksi + `lockForUpdate` (qty ≤ shortage), transisi status + `pledge_events`, recalculation setelah perubahan. `PledgePolicy`. *(PRD §5 F4.2–F4.3)*
 - [x] **T2.2** (A1) Rute web pledges (store, status, index) + `PledgeFlowTest`. Command expire klaim `diklaim` > 48 jam (jadwal per jam).
 - [x] **T2.3** (A1) Sync `pledge_confirmations` (PRD §12.5 langkah 4) + test duplikat & transisi invalid. `bootstrap` mengirim `incoming_pledges`.
-- [ ] **T2.4** (A2) PWA: layar "Bantuan Masuk" + konfirmasi diterima (offline-capable). *(PRD §5 F1.7)*
+- [x] **T2.4** (A2) PWA: layar "Bantuan Masuk" + konfirmasi diterima (offline-capable). *(PRD §5 F1.7)*
 - [ ] **T2.5** (A3) Halaman `/kebutuhan` (filter kabupaten & item) + form klaim + halaman `/relawan/klaim` dengan stepper status. *(PRD §5 F4.1, F4.3 AC4)* — _Halaman `/relawan/klaim` + stepper sudah dibuat di T2.2._
 - [ ] **T2.6** (A1) Middleware/Gate koordinator, `Coordinator\DashboardController`, verifikasi/tolak posko + `CoordinatorTest`. *(PRD §5 F5)*
 - [ ] **T2.7** (A3) Halaman dashboard koordinator + halaman verifikasi. *(PRD §15.3)*
