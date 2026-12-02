@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Enums\StockMovementType;
 use App\Models\Item;
-use App\Models\Pledge;
 use App\Models\Posko;
 use App\Models\PoskoNeed;
 use App\Models\PoskoReport;
-use App\Models\StockMovement;
 use App\Services\Needs\ItemData;
 use App\Services\Needs\PoskoNeedsResult;
 use App\Services\Needs\RefugeeCounts;
@@ -23,7 +20,10 @@ use Illuminate\Support\Facades\DB;
  */
 final class PoskoNeedsRepository
 {
-    public function __construct(private readonly NeedCalculator $calculator) {}
+    public function __construct(
+        private readonly NeedCalculator $calculator,
+        private readonly StockLedger $ledger,
+    ) {}
 
     public function recalculate(Posko $posko, ?CarbonImmutable $now = null): PoskoNeedsResult
     {
@@ -35,8 +35,8 @@ final class PoskoNeedsRepository
         $result = $this->calculator->calculate(
             counts: $latest === null ? null : $this->countsFrom($latest),
             items: array_values($items->map(fn (Item $item): ItemData => ItemData::fromModel($item))->all()),
-            available: $this->availableStock($posko),
-            inTransit: $this->inTransit($posko),
+            available: $this->ledger->available($posko),
+            inTransit: $this->ledger->inTransit($posko),
             lastReportAt: $latest?->recorded_at?->toImmutable(),
             now: $now,
             verified: $posko->isVerified(),
@@ -95,40 +95,5 @@ final class PoskoNeedsRepository
             lansia: $report->lansia,
             disabilitas: $report->disabilitas,
         );
-    }
-
-    /**
-     * Stok per item = Σ masuk − Σ keluar + Σ koreksi (PRD §10.5).
-     *
-     * @return array<int, float>
-     */
-    private function availableStock(Posko $posko): array
-    {
-        $keluar = StockMovementType::Keluar->value;
-
-        return StockMovement::query()
-            ->where('posko_id', $posko->id)
-            ->groupBy('item_id')
-            ->selectRaw('item_id, SUM(CASE WHEN type = ? THEN -qty ELSE qty END) AS stock', [$keluar])
-            ->pluck('stock', 'item_id')
-            ->map(fn ($value): float => (float) $value)
-            ->all();
-    }
-
-    /**
-     * Total klaim yang masih berjalan (diklaim/dikirim) per item.
-     *
-     * @return array<int, float>
-     */
-    private function inTransit(Posko $posko): array
-    {
-        return Pledge::query()
-            ->where('posko_id', $posko->id)
-            ->active()
-            ->groupBy('item_id')
-            ->selectRaw('item_id, SUM(qty) AS qty')
-            ->pluck('qty', 'item_id')
-            ->map(fn ($value): float => (float) $value)
-            ->all();
     }
 }

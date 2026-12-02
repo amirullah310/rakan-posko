@@ -1,8 +1,27 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\V1\AuthTokenController;
+use App\Http\Controllers\Api\V1\BootstrapController;
+use App\Http\Controllers\Api\V1\PingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+/*
+|--------------------------------------------------------------------------
+| API v1 (PRD §13) — prefix /api/v1, JSON, Bearer token Sanctum
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('v1')->name('api.v1.')->group(function () {
+    // Publik
+    Route::get('ping', PingController::class)->name('ping');
+
+    Route::post('auth/token', [AuthTokenController::class, 'store'])
+        ->middleware('throttle:api-token')
+        ->name('auth.token.store');
+
+    // PWA petugas posko (token ber-ability "posko-app")
+    Route::middleware(['auth:sanctum', 'abilities:posko-app'])->group(function () {
+        Route::delete('auth/token', [AuthTokenController::class, 'destroy'])->name('auth.token.destroy');
+        Route::get('bootstrap', BootstrapController::class)->name('bootstrap');
+    });
+});
