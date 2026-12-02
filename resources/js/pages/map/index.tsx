@@ -45,7 +45,7 @@ export default function MapPage() {
 
                 <div className="relative flex min-h-0 flex-1">
                     {/* Peta: penuh di mobile, 2/3 kiri di desktop */}
-                    <div className="relative min-h-0 flex-1 pb-[76px] lg:basis-2/3 lg:pb-0">
+                    <div className="relative isolate min-h-0 flex-1 pb-[76px] lg:basis-2/3 lg:pb-0">
                         <PoskoMap
                             poskos={poskos}
                             selectedId={selectedId}

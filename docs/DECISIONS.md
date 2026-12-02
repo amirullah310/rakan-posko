@@ -132,3 +132,10 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **uuid konfirmasi = uuid stock movement** → kiriman ulang = `duplicates`. Konfirmasi kedua dengan uuid baru untuk klaim yang sudah diterima → `invalid_transition` (tidak menambah stok dua kali).
 - **`received_qty` harus > 0** di sync. Barang tidak datang = klaim dibatalkan, bukan "diterima 0".
 - **`received_at` = waktu konfirmasi di HP** (`recorded_at`), `synced_at` stok = waktu tiba di server.
+
+## 2026-12-02 — Halaman kebutuhan & form klaim
+- **`canClaim` dikirim server** (hasil `PledgePolicy::create`) ke `/kebutuhan` dan detail posko; frontend tidak memeriksa role. Tamu melihat "Masuk untuk klaim".
+- **Satu komponen `ClaimDialog`** dipakai di `/kebutuhan` dan detail posko (tombol "Bantu" per barang). Di HP, detail posko punya tombol lengket "Bantu Penuhi" → `/kebutuhan?posko={id}`.
+- **Perkiraan tiba dikirim sebagai UTC ISO** (`datetime-local` tidak punya zona waktu; tanpa konversi server salah 7 jam).
+- **Urutan status di SQL memakai binding** (`CASE poskos.status WHEN ? THEN ?`) dari `PoskoStatus::sortOrder()`, bukan string yang disambung.
+- **Header publik di 360 px:** label "Klaim saya" → "Klaim", tombol dasbor hanya ikon (teks tetap ada untuk pembaca layar). Peta diberi `isolate` agar z-index Leaflet tidak bocor, sehingga header cukup `z-40` dan dialog tampil di atasnya.

@@ -127,3 +127,27 @@ export interface Pledge {
     volunteer_name?: string;
     allowed_transitions: PledgeStatus[];
 }
+
+/** NeedRowResource — satu baris /kebutuhan (posko × barang yang kurang) */
+export interface NeedRow {
+    id: number;
+    shortage_qty: number;
+    required_qty: number;
+    in_transit_qty: number;
+    coverage_days: number | null;
+    posko: {
+        id: number;
+        name: string;
+        kecamatan: string;
+        kabupaten: string;
+        status: PoskoStatus;
+    };
+    item: { id: number; name: string; unit: string; priority: ItemPriority };
+}
+
+/** Target klaim: cukup informasi untuk form klaim. */
+export interface ClaimTarget {
+    posko: { id: number; name: string };
+    item: { id: number; name: string; unit: string };
+    shortage_qty: number;
+}

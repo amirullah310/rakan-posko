@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NeedsController;
 use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\PoskoAppController;
 use App\Http\Controllers\PoskoController;
@@ -12,6 +13,9 @@ Route::inertia('/', 'map/index')->name('home');
 Route::get('/poskos/{posko}', [PoskoController::class, 'show'])
     ->whereNumber('posko')
     ->name('poskos.show');
+
+// Kebutuhan lintas posko (PRD F4.1) — publik, klaim butuh login
+Route::get('/kebutuhan', [NeedsController::class, 'index'])->name('needs.index');
 
 // PWA petugas posko (React SPA mandiri, bukan Inertia) — PRD §12.1
 Route::get('/posko-app', PoskoAppController::class)->name('posko-app');

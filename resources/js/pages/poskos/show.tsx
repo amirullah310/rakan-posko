@@ -1,5 +1,7 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
+import type { ReactNode } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from 'lucide-react';
+import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import {
     formatDateTime,
@@ -11,6 +13,7 @@ import {
 import { REFUGEE_FIELDS } from '@/lib/refugees';
 import { cn } from '@/lib/utils';
 import { home } from '@/routes';
+import { index as needsIndex } from '@/routes/needs';
 import type { ItemPriority, PoskoDetail, PoskoNeed } from '@/types/domain';
 
 const PRIORITY_LABEL: Record<ItemPriority, string> = {
@@ -19,7 +22,13 @@ const PRIORITY_LABEL: Record<ItemPriority, string> = {
     rendah: 'Prioritas rendah',
 };
 
-export default function PoskoShow({ posko }: { posko: PoskoDetail }) {
+export default function PoskoShow({
+    posko,
+    canClaim,
+}: {
+    posko: PoskoDetail;
+    canClaim: boolean;
+}) {
     // Halaman ini juga dibuka saat demo: ikut berubah tanpa reload (sama seperti peta).
     usePoll(10_000, { only: ['posko'] });
 
@@ -157,7 +166,17 @@ export default function PoskoShow({ posko }: { posko: PoskoDetail }) {
                     {/* Mobile: kartu */}
                     <ul className="flex flex-col gap-2 sm:hidden">
                         {posko.needs.map((need) => (
-                            <NeedCard key={need.item_id} need={need} />
+                            <NeedCard
+                                key={need.item_id}
+                                need={need}
+                                action={
+                                    <HelpButton
+                                        posko={posko}
+                                        need={need}
+                                        canClaim={canClaim}
+                                    />
+                                }
+                            />
                         ))}
                     </ul>
 
@@ -221,7 +240,15 @@ export default function PoskoShow({ posko }: { posko: PoskoDetail }) {
                                             )}
                                         </td>
                                         <td className="px-3 py-2 text-right">
-                                            <Shortage need={need} />
+                                            <div className="flex flex-col items-end gap-1">
+                                                <Shortage need={need} />
+                                                <HelpButton
+                                                    posko={posko}
+                                                    need={need}
+                                                    canClaim={canClaim}
+                                                    size="sm"
+                                                />
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}
@@ -230,6 +257,18 @@ export default function PoskoShow({ posko }: { posko: PoskoDetail }) {
                     </div>
                 </section>
             </div>
+
+            {/* Mobile: tombol "Bantu Penuhi" lengket di bawah (PRD §15.3) */}
+            {posko.verified && shortages > 0 && (
+                <div className="sticky bottom-0 z-10 border-t bg-background/95 p-3 backdrop-blur sm:hidden">
+                    <Link
+                        href={needsIndex({ query: { posko: posko.id } })}
+                        className="flex h-12 w-full items-center justify-center rounded-md bg-primary text-base font-semibold text-primary-foreground"
+                    >
+                        Bantu Penuhi ({shortages} barang kurang)
+                    </Link>
+                </div>
+            )}
         </>
     );
 }
@@ -260,7 +299,41 @@ function Shortage({ need }: { need: PoskoNeed }) {
     );
 }
 
-function NeedCard({ need }: { need: PoskoNeed }) {
+/** Tombol "Bantu" per barang yang masih kurang (form klaim, PRD F3.3). */
+function HelpButton({
+    posko,
+    need,
+    canClaim,
+    size,
+}: {
+    posko: PoskoDetail;
+    need: PoskoNeed;
+    canClaim: boolean;
+    size?: 'sm';
+}) {
+    if (need.shortage_qty <= 0 || !posko.verified) {
+        return null;
+    }
+
+    return (
+        <ClaimDialog
+            label="Bantu"
+            canClaim={canClaim}
+            className={size === 'sm' ? 'h-8 px-3 text-xs' : 'mt-2 w-full'}
+            target={{
+                posko: { id: posko.id, name: posko.name },
+                item: {
+                    id: need.item_id,
+                    name: need.item_name,
+                    unit: need.unit,
+                },
+                shortage_qty: need.shortage_qty,
+            }}
+        />
+    );
+}
+
+function NeedCard({ need, action }: { need: PoskoNeed; action: ReactNode }) {
     return (
         <li
             className={cn(
@@ -295,6 +368,7 @@ function NeedCard({ need }: { need: PoskoNeed }) {
                     <dd>{formatQty(need.in_transit_qty, need.unit)}</dd>
                 </div>
             </dl>
+            {action}
         </li>
     );
 }

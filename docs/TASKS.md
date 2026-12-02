@@ -31,7 +31,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T1.8** (A2) `sync.ts`: outbox processor (trigger: online event, interval 30 s, buka app, tombol manual), lock, batch 100, backoff, tandai synced/failed, layar "Perlu diperbaiki". *(PRD §5 F1.6)*
 - [x] **T1.9** (A1) `GET /api/v1/map/poskos` + `MapPoskoResource` + `MapApiTest`. *(PRD §13.6)*
 - [x] **T1.10** (A3) Halaman peta `/`: Leaflet, marker berwarna + legenda, daftar posko terurut, ringkasan 3 angka, polling 10 s (`use-polling.ts`, pause saat tab tersembunyi, tanpa re-fit setelah load pertama). Responsif mobile (bottom sheet). *(PRD §5 F3.1–F3.2)*
-- [x] **T1.11** (A3) Halaman detail posko `/poskos/{posko}`. *(PRD §5 F3.3)* — tombol "Bantu Penuhi" ditambahkan bersama form klaim di T2.5.
+- [x] **T1.11** (A3) Halaman detail posko `/poskos/{posko}`. *(PRD §5 F3.3)*
 - [ ] **T1.12** (Semua) **Uji end-to-end di server live**: HP offline → lapor → online → marker berubah di laptop ≤ 10 s. Catat hasil di `docs/LEARNING.md`. — _Gladi lokal LULUS 2 Des (7,2 s); uji di server live + HP sungguhan menunggu T0.6._
 
 ## M2 — Klaim bantuan & dashboard (target 21 Des)
@@ -40,7 +40,7 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T2.2** (A1) Rute web pledges (store, status, index) + `PledgeFlowTest`. Command expire klaim `diklaim` > 48 jam (jadwal per jam).
 - [x] **T2.3** (A1) Sync `pledge_confirmations` (PRD §12.5 langkah 4) + test duplikat & transisi invalid. `bootstrap` mengirim `incoming_pledges`.
 - [x] **T2.4** (A2) PWA: layar "Bantuan Masuk" + konfirmasi diterima (offline-capable). *(PRD §5 F1.7)*
-- [ ] **T2.5** (A3) Halaman `/kebutuhan` (filter kabupaten & item) + form klaim + halaman `/relawan/klaim` dengan stepper status. *(PRD §5 F4.1, F4.3 AC4)* — _Halaman `/relawan/klaim` + stepper sudah dibuat di T2.2._
+- [x] **T2.5** (A3) Halaman `/kebutuhan` (filter kabupaten & item) + form klaim + halaman `/relawan/klaim` dengan stepper status. *(PRD §5 F4.1, F4.3 AC4)*
 - [ ] **T2.6** (A1) Middleware/Gate koordinator, `Coordinator\DashboardController`, verifikasi/tolak posko + `CoordinatorTest`. *(PRD §5 F5)*
 - [ ] **T2.7** (A3) Halaman dashboard koordinator + halaman verifikasi. *(PRD §15.3)*
 - [ ] **T2.8** (A1+A3) Alur "Daftarkan Posko" (`/poskos/create`, pilih titik di peta mini / geolokasi) + `PoskoRegistrationTest`. Redirect setelah login berdasarkan role. *(PRD §5 F0, §14)*
