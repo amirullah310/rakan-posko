@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Coordinator\DashboardController;
 use App\Http\Controllers\Coordinator\RecapExportController;
 use App\Http\Controllers\Coordinator\VerificationController;
+use App\Http\Controllers\CurrentAccountController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\NeedsController;
@@ -33,6 +34,9 @@ Route::get('/tentang', AboutController::class)->name('about');
 Route::get('/posko-app', PoskoAppController::class)->name('posko-app');
 Route::get('/sw.js', [ServiceWorkerController::class, 'serviceWorker'])->name('sw');
 Route::get('/manifest.webmanifest', [ServiceWorkerController::class, 'manifest'])->name('pwa.manifest');
+
+// Akun yang sedang aktif: tujuan bila pengguna yang sudah masuk membuka /login
+Route::get('akun', CurrentAccountController::class)->middleware('auth')->name('account.current');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Fortify "home": diarahkan ke halaman utama sesuai hak akses

@@ -106,6 +106,34 @@ export async function markSessionExpired(): Promise<void> {
 }
 
 /**
+ * Akhiri juga sesi login web (cookie) di browser yang sama. Tanpa ini, petugas
+ * yang pernah masuk lewat /login tetap tercatat masuk di web, sehingga membuka
+ * /login lagi tidak menampilkan form masuk. Token CSRF diambil dari cookie
+ * XSRF-TOKEN yang dipasang Laravel; gagal (offline/belum ada cookie) diabaikan.
+ */
+async function endWebSession(): Promise<void> {
+    const xsrf = document.cookie
+        .split('; ')
+        .find((c) => c.startsWith('XSRF-TOKEN='))
+        ?.slice('XSRF-TOKEN='.length);
+
+    if (!xsrf) {
+        return;
+    }
+
+    try {
+        await fetch('/logout', {
+            method: 'POST',
+            credentials: 'same-origin',
+            redirect: 'manual',
+            headers: { 'X-XSRF-TOKEN': decodeURIComponent(xsrf) },
+        });
+    } catch {
+        // Offline: sesi web akan berakhir sendiri.
+    }
+}
+
+/**
  * Keluar dari PWA. Data yang belum terkirim TIDAK dihapus, agar tidak hilang.
  */
 export async function logout(): Promise<void> {
@@ -126,6 +154,8 @@ export async function logout(): Promise<void> {
             'auth_expired',
         ]);
     });
+
+    await endWebSession();
 }
 
 export async function latestServerReport(): Promise<ApiReport | null> {
