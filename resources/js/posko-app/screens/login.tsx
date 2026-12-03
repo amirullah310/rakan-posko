@@ -11,6 +11,18 @@ interface Props {
     onLoggedIn: () => void;
 }
 
+/** Akun demo dari shell HTML (hanya ada bila DEMO_MODE=true). */
+function demoAccount(): { email: string; password: string } | null {
+    const read = (name: string): string | null =>
+        document
+            .querySelector<HTMLMetaElement>(`meta[name="${name}"]`)
+            ?.getAttribute('content') ?? null;
+    const email = read('rakan-demo-email');
+    const password = read('rakan-demo-password');
+
+    return email && password ? { email, password } : null;
+}
+
 export function LoginScreen({
     defaultEmail = '',
     expired = false,
@@ -21,6 +33,7 @@ export function LoginScreen({
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const demo = expired ? null : demoAccount();
 
     async function submit(event: FormEvent): Promise<void> {
         event.preventDefault();
@@ -107,6 +120,18 @@ export function LoginScreen({
                     {busy ? 'Masuk…' : 'Masuk'}
                 </button>
             </form>
+            {demo ? (
+                <button
+                    type="button"
+                    onClick={() => {
+                        setEmail(demo.email);
+                        setPassword(demo.password);
+                    }}
+                    className="rounded-xl border-2 border-dashed border-gray-300 p-3 text-sm font-semibold text-gray-700"
+                >
+                    Isi akun petugas demo (data fiktif)
+                </button>
+            ) : null}
             <p className="text-center text-sm text-gray-600">
                 Setelah masuk sekali, aplikasi tetap bisa dipakai tanpa sinyal.
             </p>

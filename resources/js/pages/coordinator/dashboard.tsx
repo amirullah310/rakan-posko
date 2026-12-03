@@ -261,9 +261,6 @@ function CriticalList({ critical }: { critical: CriticalPosko[] }) {
                         <tr>
                             <th className="px-3 py-2 font-semibold">Posko</th>
                             <th className="px-3 py-2 font-semibold">
-                                Kecamatan
-                            </th>
-                            <th className="px-3 py-2 font-semibold">
                                 Alasan status
                             </th>
                             <th className="px-3 py-2 font-semibold">
@@ -282,6 +279,9 @@ function CriticalList({ critical }: { critical: CriticalPosko[] }) {
                                     >
                                         {posko.name}
                                     </Link>
+                                    <p className="text-xs text-muted-foreground">
+                                        Kec. {posko.kecamatan}
+                                    </p>
                                     <div className="mt-1">
                                         <StatusBadge
                                             status={posko.status}
@@ -289,7 +289,6 @@ function CriticalList({ critical }: { critical: CriticalPosko[] }) {
                                         />
                                     </div>
                                 </td>
-                                <td className="px-3 py-2">{posko.kecamatan}</td>
                                 <td className="min-w-48 px-3 py-2">
                                     {posko.status_reason ?? '-'}
                                 </td>

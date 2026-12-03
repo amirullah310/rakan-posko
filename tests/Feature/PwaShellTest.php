@@ -33,3 +33,12 @@ it('returns 404 for the service worker before assets are built', function () {
 
     $this->get('/sw.js')->assertNotFound();
 });
+
+it('exposes the fictional petugas demo account only in demo mode', function () {
+    config(['app.demo_mode' => true]);
+    $this->get(route('posko-app'))
+        ->assertSee('<meta name="rakan-demo-email" content="posko@rakanposko.test">', false);
+
+    config(['app.demo_mode' => false]);
+    $this->get(route('posko-app'))->assertDontSee('rakan-demo-email');
+});

@@ -1,6 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ChevronUp, Info, MapPinPlus } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ChevronUp, Info, MapPinPlus, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { PoskoList } from '@/components/map/posko-list';
 import { PoskoMap } from '@/components/map/posko-map';
@@ -9,6 +9,7 @@ import { usePolling } from '@/hooks/use-polling';
 import { formatClock, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { about } from '@/routes';
+import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
 import type { MapResponse, MapSummary } from '@/types/domain';
 
@@ -39,6 +40,7 @@ export default function MapPage() {
             <Head title="Peta Kebutuhan Posko" />
 
             <div className="relative flex h-[calc(100svh-3.5rem)] flex-col">
+                <MapIntro />
                 <SummaryBar
                     summary={data?.summary ?? null}
                     failed={failed}
@@ -83,6 +85,70 @@ export default function MapPage() {
                 </BottomSheet>
             </div>
         </>
+    );
+}
+
+const INTRO_DISMISSED_KEY = 'rakan-posko:intro-ditutup';
+
+/**
+ * Pengantar satu baris untuk pengunjung yang belum masuk: apa peta ini dan
+ * apa yang bisa dilakukan. Bisa ditutup; pilihan disimpan di browser.
+ */
+function MapIntro() {
+    const { auth } = usePage().props;
+    const [visible, setVisible] = useState(false);
+
+    // baca localStorage setelah render pertama (tidak tersedia saat SSR/hidrasi)
+    useEffect(() => {
+        setVisible(localStorage.getItem(INTRO_DISMISSED_KEY) === null);
+    }, []);
+
+    if (auth.user || !visible) {
+        return null;
+    }
+
+    const dismiss = (): void => {
+        localStorage.setItem(INTRO_DISMISSED_KEY, '1');
+        setVisible(false);
+    };
+
+    return (
+        <section
+            aria-label="Pengantar"
+            className="relative border-b bg-primary px-4 py-3 pr-12 text-primary-foreground"
+        >
+            <div className="mx-auto flex max-w-7xl flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+                <p className="text-sm leading-snug">
+                    <strong>Peta kebutuhan posko pengungsian.</strong>{' '}
+                    <span className="opacity-90">
+                        Warna menunjukkan posko yang paling kekurangan. Pilih
+                        posko, lalu bantu penuhi barang yang kurang.
+                    </span>
+                </p>
+                <div className="flex shrink-0 gap-2 text-sm font-medium">
+                    <Link
+                        href={needsIndex()}
+                        className="rounded-md bg-primary-foreground px-3 py-1.5 text-primary hover:bg-primary-foreground/90"
+                    >
+                        Lihat yang dibutuhkan
+                    </Link>
+                    <Link
+                        href={about()}
+                        className="rounded-md border border-primary-foreground/40 px-3 py-1.5 hover:bg-primary-foreground/10"
+                    >
+                        Cara kerja
+                    </Link>
+                </div>
+            </div>
+            <button
+                type="button"
+                onClick={dismiss}
+                aria-label="Tutup pengantar"
+                className="absolute top-2 right-2 rounded-md p-1.5 hover:bg-primary-foreground/10"
+            >
+                <X aria-hidden className="size-4" />
+            </button>
+        </section>
     );
 }
 

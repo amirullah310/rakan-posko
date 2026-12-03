@@ -41,6 +41,43 @@ export default function Login({ status, demo }: Props) {
         <>
             <Head title="Masuk" />
 
+            {demo && (
+                <section
+                    aria-labelledby="demo-title"
+                    className="flex flex-col gap-3 rounded-lg border border-dashed p-4"
+                >
+                    <div>
+                        <h2 id="demo-title" className="text-sm font-semibold">
+                            Coba dengan akun demo
+                        </h2>
+                        <p className="text-xs text-muted-foreground">
+                            Data dan akun ini fiktif. Kata sandi semua akun:{' '}
+                            <code className="rounded bg-muted px-1 font-mono">
+                                {demo.password}
+                            </code>
+                        </p>
+                    </div>
+                    <ul className="flex flex-col gap-2">
+                        {demo.accounts.map((account) => (
+                            <li key={account.email}>
+                                <button
+                                    type="button"
+                                    onClick={() => fillDemo(account.email)}
+                                    className="flex w-full flex-col rounded-md border px-3 py-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                >
+                                    <span className="text-sm font-medium">
+                                        Masuk sebagai {account.label}
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                        {account.hint}
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
             <PasskeyVerify />
 
             {status && (
@@ -116,43 +153,6 @@ export default function Login({ status, demo }: Props) {
                     </>
                 )}
             </Form>
-
-            {demo && (
-                <section
-                    aria-labelledby="demo-title"
-                    className="flex flex-col gap-3 rounded-lg border border-dashed p-4"
-                >
-                    <div>
-                        <h2 id="demo-title" className="text-sm font-semibold">
-                            Coba dengan akun demo
-                        </h2>
-                        <p className="text-xs text-muted-foreground">
-                            Data dan akun ini fiktif. Kata sandi semua akun:{' '}
-                            <code className="rounded bg-muted px-1 font-mono">
-                                {demo.password}
-                            </code>
-                        </p>
-                    </div>
-                    <ul className="flex flex-col gap-2">
-                        {demo.accounts.map((account) => (
-                            <li key={account.email}>
-                                <button
-                                    type="button"
-                                    onClick={() => fillDemo(account.email)}
-                                    className="flex w-full flex-col rounded-md border px-3 py-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                                >
-                                    <span className="text-sm font-medium">
-                                        Masuk sebagai {account.label}
-                                    </span>
-                                    <span className="text-xs text-muted-foreground">
-                                        {account.hint}
-                                    </span>
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
         </>
     );
 }
