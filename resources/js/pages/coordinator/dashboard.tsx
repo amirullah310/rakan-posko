@@ -1,5 +1,5 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
-import { AlertTriangle, ClipboardCheck, Download, Phone } from 'lucide-react';
+import { AlertTriangle, ClipboardCheck, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { PoskoMap } from '@/components/map/posko-map';
 import { MARKER_IMAGES } from '@/components/map/marker-icons';
@@ -21,6 +21,8 @@ import diklaimIcon from '../../../images/ikon/operasional/diklaim.svg';
 import diterimaIcon from '../../../images/ikon/operasional/diterima.svg';
 import komposisiPengungsi from '../../../images/ikon/operasional/komposisi-pengungsi.svg';
 import poskoIcon from '../../../images/ikon/operasional/posko.svg';
+import dokumenRekap from '../../../images/ikon/operasional/dokumen-rekap.svg';
+import konturBukit from '../../../images/pola/kontur-bukit.svg';
 
 interface Summary {
     poskos: number;
@@ -70,7 +72,12 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
             <Head title="Dasbor koordinator" />
 
             <div className="flex flex-1 flex-col gap-6 p-4">
-                <header className="flex flex-wrap items-end justify-between gap-2">
+                <header className="relative isolate flex flex-wrap items-end justify-between gap-3 overflow-hidden rounded-2xl border bg-[#eef6f2] p-5 sm:p-6 dark:bg-[#10293a]">
+                    <div
+                        aria-hidden
+                        className="absolute inset-0 -z-10 opacity-45 dark:opacity-15"
+                        style={{ backgroundImage: `url(${konturBukit})` }}
+                    />
                     <div>
                         <h1 className="font-display text-4xl leading-tight sm:text-5xl">
                             Dasbor koordinator
@@ -100,7 +107,14 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
                             download
                             className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-accent"
                         >
-                            <Download aria-hidden className="size-4" />
+                            <img
+                                src={dokumenRekap}
+                                alt=""
+                                aria-hidden
+                                width={20}
+                                height={20}
+                                className="size-5"
+                            />
                             Unduh rekap (CSV)
                         </a>
                     </div>

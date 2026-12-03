@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ChevronUp, Info, MapPinPlus, SlidersHorizontal } from 'lucide-react';
+import { ChevronUp, Info, MapPinPlus } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { PoskoList } from '@/components/map/posko-list';
@@ -17,6 +17,7 @@ import type {
     MapSummary,
     PoskoStatus,
 } from '@/types/domain';
+import saringPeta from '../../../images/ikon/operasional/saring-peta.svg';
 
 /** PRD F3.2 AC1: polling tiap 10 detik. */
 const POLL_INTERVAL_MS = 10_000;
@@ -169,9 +170,13 @@ function FilterBar({
                 aria-label="Saring status posko"
                 className="-mx-2 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto px-2"
             >
-                <SlidersHorizontal
+                <img
+                    src={saringPeta}
+                    alt=""
                     aria-hidden
-                    className="size-4 shrink-0 text-muted-foreground"
+                    width={20}
+                    height={20}
+                    className="size-5 shrink-0"
                 />
                 <button
                     type="button"

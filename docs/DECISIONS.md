@@ -201,3 +201,9 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Bagikan ke WhatsApp:** memakai `navigator.share` bila ada, selain itu `wa.me/?text=`. Hanya data publik (tanpa kontak petugas). Relawan di Aceh berkoordinasi lewat grup WhatsApp.
 - **Rekap CSV koordinator:** pemisah `;` + BOM UTF-8 karena Excel berbahasa Indonesia memakai koma sebagai desimal. Sel berawalan `= + - @` diberi `'` untuk mencegah *CSV injection* (nama posko diisi pengguna). Tanpa paket tambahan (`fputcsv` bawaan PHP).
 - **Latar `gampong-pagi` & `posko-senja` kini dipakai** (hero & bagian mode offline).
+
+## 2026-12-03 — Latar & aset visual lebih banyak
+- **Hero tanpa lapisan putih:** judul dipindah ke kiri atas, di area langit pagi yang terang pada lukisan, sehingga gambar tampil jernih dan teks navy tetap kontras. Pita ajakan memakai `bukit-seusai-hujan` dengan teks di area awan.
+- **Pola dari paket aset** (`bulir-padi`, `arus-sungai`, `jalur-relawan`, `perkemahan`, `kontur-bukit`, `anyam-geometris`) dipakai sebagai latar pita lewat komponen `PatternBand`: kepala halaman Kebutuhan, Klaim saya, detail posko, dasbor koordinator, bagian "cara kerja", dan footer. SVG kecil diulang dengan CSS, jadi ringan.
+- **Ikon tambahan:** ikon lapangan (jembatan, radio) untuk tiga masalah, ikon peran (petugas, relawan, koordinator), ringkasan wilayah, saring peta, dokumen rekap.
+- **Tetap tidak dipakai:** ilustrasi `dapur-bersama` (gaya gambarnya berbeda dari ilustrasi lain) dan ikon yang belum punya fitur.

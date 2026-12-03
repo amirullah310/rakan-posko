@@ -1,6 +1,5 @@
 import { Link, router } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
-import AppLogoIcon from '@/components/app-logo-icon';
 import { ItemIcon } from '@/components/item-icon';
 import { PoskoMap } from '@/components/map/posko-map';
 import { StatusBadge } from '@/components/posko/status-badge';
@@ -9,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { map } from '@/routes';
 import { show as poskoShow } from '@/routes/poskos';
 import type { MapPosko } from '@/types/domain';
+import ringkasanWilayah from '../../../images/ikon/operasional/ringkasan-wilayah.svg';
 
 export interface LandingStats {
     poskos: number;
@@ -41,9 +41,14 @@ export function LivePreview({
             className="overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-[0_40px_80px_-40px_rgb(16_54_74/0.45)]"
         >
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-3 sm:px-6">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                    <AppLogoIcon className="size-5 fill-current" />
-                </span>
+                <img
+                    src={ringkasanWilayah}
+                    alt=""
+                    aria-hidden
+                    width={40}
+                    height={40}
+                    className="size-10 rounded-xl bg-[#e2f3f0] p-1.5"
+                />
                 <div className="min-w-[11rem] flex-1">
                     <h2 id="preview-title" className="font-semibold">
                         Ringkasan wilayah hari ini

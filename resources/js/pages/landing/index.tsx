@@ -6,7 +6,9 @@ import { LivePreview } from '@/components/landing/live-preview';
 import type { LandingStats } from '@/components/landing/live-preview';
 import { OfflineBand } from '@/components/landing/offline-band';
 import { Em, SectionHeading } from '@/components/landing/section-heading';
+import { JoinBand } from '@/components/landing/join-band';
 import { SiteFooter } from '@/components/landing/site-footer';
+import { PatternBand } from '@/components/pattern-band';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber, formatQty } from '@/lib/format';
@@ -17,12 +19,21 @@ import type { MapPosko, NeedRow } from '@/types/domain';
 import diklaim from '../../../images/ikon/operasional/diklaim.svg';
 import diterima from '../../../images/ikon/operasional/diterima.svg';
 import kebutuhan from '../../../images/ikon/operasional/kebutuhan.svg';
+import jembatan from '../../../images/ikon/lapangan/jembatan.svg';
+import radio from '../../../images/ikon/lapangan/radio.svg';
+import komposisiPengungsi from '../../../images/ikon/operasional/komposisi-pengungsi.svg';
+import koordinator from '../../../images/ikon/operasional/koordinator.svg';
 import laporanHarian from '../../../images/ikon/operasional/laporan-harian.svg';
+import petugas from '../../../images/ikon/operasional/petugas.svg';
+import relawan from '../../../images/ikon/operasional/relawan.svg';
 import koordinasiPeta from '../../../images/ilustrasi/koordinasi-peta.webp';
 import laporanTanpaSinyal from '../../../images/ilustrasi/laporan-tanpa-sinyal.webp';
+import layananInklusif from '../../../images/ilustrasi/layanan-inklusif.webp';
+import poskoKeliling from '../../../images/ilustrasi/posko-keliling.webp';
 import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
 import gampongPagi from '../../../images/latar/gampong-pagi.webp';
 import garisPerjalanan from '../../../images/ornamen/garis-perjalanan.svg';
+import bulirPadi from '../../../images/pola/bulir-padi.svg';
 
 interface Props {
     stats: LandingStats;
@@ -34,14 +45,17 @@ interface Props {
 
 const PROBLEMS = [
     {
+        icon: jembatan,
         title: 'Bantuan menumpuk di tempat yang mudah dijangkau',
         text: 'Posko di tepi jalan besar kebanjiran kiriman, posko di ujung gampong kekurangan. Peta Rakan Posko menampilkan kekurangan setiap posko, dan barang yang sudah diklaim relawan langsung dikurangkan.',
     },
     {
+        icon: komposisiPengungsi,
         title: 'Kebutuhan kelompok rentan tidak terhitung',
         text: 'Pendataan per kepala keluarga tidak memperlihatkan berapa bayi, balita, ibu hamil, dan lansia. Di sini petugas melapor per kelompok, sehingga popok dan MPASI dihitung, bukan ditebak.',
     },
     {
+        icon: radio,
         title: 'Formulir online berhenti saat sinyal mati',
         text: 'Aplikasi petugas posko menyimpan laporan di HP dan mengirimnya otomatis begitu sinyal kembali, tanpa data ganda.',
     },
@@ -90,46 +104,68 @@ export default function Landing({
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 py-28 sm:px-6">
+            <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <ProblemSection />
+            </div>
+
+            <PatternBand pattern={bulirPadi}>
                 <HowItWorks />
+            </PatternBand>
+
+            <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <RolesSection canRegisterPosko={canRegisterPosko} />
             </div>
 
             <OfflineBand />
 
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 py-28 sm:px-6">
+            <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <UrgentNeeds
                     urgent={urgent}
                     canClaim={canClaim}
                     activePledges={stats.active_pledges}
                     received={stats.received_last_24h}
                 />
+            </div>
+
+            <JoinBand canRegisterPosko={canRegisterPosko} />
+
+            <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <section
                     aria-labelledby="faq-title"
                     className="grid gap-10 lg:grid-cols-[1fr_1.4fr]"
                 >
-                    <SectionHeading
-                        id="faq-title"
-                        title={
-                            <>
-                                Yang sering <Em>ditanyakan</Em>
-                            </>
-                        }
-                        description={
-                            <>
-                                Penjelasan lengkap tentang cara hitung dan
-                                sumber angka ada di{' '}
-                                <Link
-                                    href={about()}
-                                    className="font-medium text-primary underline underline-offset-4"
-                                >
-                                    halaman Tentang
-                                </Link>
-                                .
-                            </>
-                        }
-                    />
+                    <div className="flex flex-col gap-8">
+                        <SectionHeading
+                            id="faq-title"
+                            title={
+                                <>
+                                    Yang sering <Em>ditanyakan</Em>
+                                </>
+                            }
+                            description={
+                                <>
+                                    Penjelasan lengkap tentang cara hitung dan
+                                    sumber angka ada di{' '}
+                                    <Link
+                                        href={about()}
+                                        className="font-medium text-primary underline underline-offset-4"
+                                    >
+                                        halaman Tentang
+                                    </Link>
+                                    .
+                                </>
+                            }
+                        />
+                        <img
+                            src={layananInklusif}
+                            alt=""
+                            aria-hidden
+                            width={960}
+                            height={960}
+                            loading="lazy"
+                            className="hidden w-full max-w-xs lg:block"
+                        />
+                    </div>
                     <Faq />
                 </section>
             </div>
@@ -151,23 +187,20 @@ function Hero() {
                 width={1774}
                 height={887}
                 fetchPriority="high"
-                className="absolute inset-0 -z-10 size-full object-cover object-[70%_center]"
-            />
-            {/* langit dibuat lebih terang agar judul navy tetap kontras */}
-            <div
-                aria-hidden
-                className="absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/65 via-55% to-transparent"
+                className="absolute inset-0 -z-10 size-full object-cover object-[22%_center] sm:object-[30%_center] lg:object-center"
             />
 
-            <div className="mx-auto flex min-h-[38rem] max-w-4xl flex-col items-center px-5 pt-32 pb-44 text-center text-[#10364a] sm:min-h-[48rem] sm:pt-44 sm:pb-56">
+            {/* Tanpa lapisan putih: teks diletakkan di langit pagi yang terang
+                di kiri atas lukisan, sehingga gambar tetap jernih. */}
+            <div className="mx-auto flex min-h-[42rem] max-w-6xl flex-col items-start px-5 pt-28 pb-52 text-[#10364a] sm:min-h-[50rem] sm:px-6 sm:pt-40 sm:pb-64">
                 <h1
                     id="hero-title"
-                    className="font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"
+                    className="max-w-3xl font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"
                 >
                     Setiap posko terlihat, setiap bantuan{' '}
                     <em className="text-[#0f766e] italic">sampai.</em>
                 </h1>
-                <p className="mt-6 max-w-2xl text-base text-pretty text-[#10364a]/80 sm:text-lg">
+                <p className="mt-6 max-w-xl text-base font-medium text-pretty text-[#10364a] sm:text-lg">
                     Rakan Posko menghubungkan petugas posko pengungsian,
                     relawan, dan koordinator dalam satu peta kebutuhan, dan
                     tetap bekerja saat sinyal putus.
@@ -182,7 +215,7 @@ function Hero() {
                     </Link>
                     <Link
                         href={needsIndex()}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#10364a]/15 bg-white/80 px-6 py-3.5 font-semibold backdrop-blur transition-colors hover:bg-white"
+                        className="inline-flex items-center justify-center rounded-xl border border-[#10364a]/15 bg-white px-6 py-3.5 font-semibold transition-colors hover:bg-[#eef6f2]"
                     >
                         Bantu penuhi kebutuhan
                     </Link>
@@ -209,16 +242,30 @@ function ProblemSection() {
                     }
                     description="Tiga masalah yang terlihat di lapangan, dan jawaban Rakan Posko untuk masing-masing."
                 />
+                <img
+                    src={poskoKeliling}
+                    alt=""
+                    aria-hidden
+                    width={960}
+                    height={960}
+                    loading="lazy"
+                    className="mt-8 hidden w-full max-w-sm lg:block"
+                />
             </div>
             <ol className="flex flex-col">
-                {PROBLEMS.map((p, i) => (
+                {PROBLEMS.map((p) => (
                     <li
                         key={p.title}
                         className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t py-8 first:border-t-0 first:pt-0"
                     >
-                        <span className="row-span-2 w-14 font-display text-5xl leading-none text-primary/70 tabular-nums">
-                            0{i + 1}
-                        </span>
+                        <img
+                            src={p.icon}
+                            alt=""
+                            aria-hidden
+                            width={56}
+                            height={56}
+                            className="row-span-2 size-14 rounded-2xl bg-[#e2f3f0] p-2"
+                        />
                         <h3 className="text-xl font-semibold text-balance">
                             {p.title}
                         </h3>
@@ -289,6 +336,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
     const roles = [
         {
             image: laporanTanpaSinyal,
+            icon: petugas,
             who: 'Petugas posko',
             text: 'Lapor jumlah pengungsi, catat stok, dan konfirmasi bantuan yang datang, dari satu aplikasi di HP.',
             cta: 'Buka aplikasi posko',
@@ -296,6 +344,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
         },
         {
             image: serahTerima,
+            icon: relawan,
             who: 'Relawan & donatur',
             text: 'Lihat barang yang benar-benar kurang, klaim yang bisa Anda kirim, lalu pantau sampai posko menerimanya.',
             cta: 'Lihat kebutuhan',
@@ -303,6 +352,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
         },
         {
             image: koordinasiPeta,
+            icon: koordinator,
             who: 'Koordinator wilayah',
             text: 'Pantau posko kritis dan yang lama tidak melapor, hubungi petugasnya, dan verifikasi posko baru.',
             cta: 'Masuk sebagai koordinator',
@@ -349,7 +399,15 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                             />
                         </div>
                         <div className="flex flex-1 flex-col gap-3 p-6">
-                            <h3 className="font-display text-3xl">
+                            <h3 className="flex items-center gap-3 font-display text-3xl">
+                                <img
+                                    src={role.icon}
+                                    alt=""
+                                    aria-hidden
+                                    width={40}
+                                    height={40}
+                                    className="size-10 rounded-xl bg-[#e2f3f0] p-1.5"
+                                />
                                 {role.who}
                             </h3>
                             <p className="flex-1 text-muted-foreground">

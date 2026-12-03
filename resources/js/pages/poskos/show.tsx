@@ -1,5 +1,7 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
 import riwayatIcon from '../../../images/ikon/operasional/riwayat.svg';
+import perkemahan from '../../../images/pola/perkemahan.svg';
+import { PatternBand } from '@/components/pattern-band';
 import type { ReactNode } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from 'lucide-react';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
@@ -50,7 +52,11 @@ export default function PoskoShow({
         <>
             <Head title={posko.name} />
 
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-4 sm:py-6">
+            <PatternBand
+                pattern={perkemahan}
+                underHeader
+                innerClassName="flex max-w-5xl flex-col gap-6"
+            >
                 <Link
                     href={map()}
                     className="inline-flex w-fit items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -120,7 +126,9 @@ export default function PoskoShow({
                         </p>
                     )}
                 </header>
+            </PatternBand>
 
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:py-8">
                 {/* Komposisi pengungsi */}
                 <section
                     aria-labelledby="refugees"

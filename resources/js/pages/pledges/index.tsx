@@ -1,5 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import pengirimanRelawan from '../../../images/ilustrasi/pengiriman-relawan.webp';
+import jalurRelawan from '../../../images/pola/jalur-relawan.svg';
+import { PatternBand } from '@/components/pattern-band';
 import { ItemIcon } from '@/components/item-icon';
 import { useState } from 'react';
 import { PledgeStepper } from '@/components/pledge/pledge-stepper';
@@ -26,18 +28,34 @@ export default function PledgesIndex({ pledges }: { pledges: Pledge[] }) {
         <>
             <Head title="Klaim saya" />
 
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
-                <header>
-                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">
-                        Klaim saya
-                    </h1>
-                    <p className="text-sm text-muted-foreground">
-                        {active > 0
-                            ? `${active} klaim masih berjalan. Tandai "sudah dikirim" saat barang berangkat.`
-                            : 'Riwayat bantuan yang Anda janjikan ke posko.'}
-                    </p>
+            <PatternBand
+                pattern={jalurRelawan}
+                underHeader
+                innerClassName="max-w-3xl"
+            >
+                <header className="flex items-center gap-4">
+                    <div>
+                        <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                            Klaim saya
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            {active > 0
+                                ? `${active} klaim masih berjalan. Tandai "sudah dikirim" saat barang berangkat.`
+                                : 'Riwayat bantuan yang Anda janjikan ke posko.'}
+                        </p>
+                    </div>
+                    <img
+                        src={pengirimanRelawan}
+                        alt=""
+                        aria-hidden
+                        width={960}
+                        height={720}
+                        className="ml-auto hidden h-28 w-auto shrink-0 sm:block"
+                    />
                 </header>
+            </PatternBand>
 
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
                 {pledges.length === 0 ? (
                     <EmptyState />
                 ) : (

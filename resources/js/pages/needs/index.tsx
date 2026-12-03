@@ -1,8 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
 import inventarisLogistik from '../../../images/ilustrasi/inventaris-logistik.webp';
+import arusSungai from '../../../images/pola/arus-sungai.svg';
 import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
 import { ItemIcon } from '@/components/item-icon';
 import { X } from 'lucide-react';
+import { PatternBand } from '@/components/pattern-band';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatQty } from '@/lib/format';
@@ -63,7 +65,11 @@ export default function NeedsIndex({
         <>
             <Head title="Kebutuhan Posko" />
 
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
+            <PatternBand
+                pattern={arusSungai}
+                underHeader
+                innerClassName="max-w-5xl"
+            >
                 <header className="flex items-center gap-4">
                     <div>
                         <h1 className="font-display text-4xl leading-tight sm:text-5xl">
@@ -80,10 +86,12 @@ export default function NeedsIndex({
                         aria-hidden
                         width={640}
                         height={640}
-                        className="ml-auto hidden size-24 shrink-0 sm:block"
+                        className="ml-auto hidden size-32 shrink-0 sm:block"
                     />
                 </header>
+            </PatternBand>
 
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
                 <div className="grid gap-2 sm:grid-cols-2">
                     <label className="grid gap-1 text-sm font-medium">
                         Kabupaten/kota
