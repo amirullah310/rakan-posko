@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->foreignId('posko_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('reported_by')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('reported_by')->constrained('users')->restrictOnDelete();
             $table->unsignedInteger('dewasa')->default(0);
             $table->unsignedInteger('anak')->default(0);
             $table->unsignedInteger('balita')->default(0);

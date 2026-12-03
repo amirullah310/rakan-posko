@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
             $table->foreignId('posko_id')->constrained()->cascadeOnDelete();
             $table->foreignId('item_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('volunteer_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('volunteer_id')->constrained('users')->restrictOnDelete();
             $table->decimal('qty', 12, 3);
             $table->decimal('received_qty', 12, 3)->nullable();
             $table->string('status', 10)->default('diklaim');

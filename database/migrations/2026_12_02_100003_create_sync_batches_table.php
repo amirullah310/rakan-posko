@@ -13,7 +13,7 @@ return new class extends Migration
         Schema::create('sync_batches', function (Blueprint $table) {
             $table->id();
             $table->string('device_id', 64);
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->foreignId('posko_id')->nullable()->constrained()->nullOnDelete();
             $table->unsignedSmallInteger('received')->default(0);
             $table->unsignedSmallInteger('accepted')->default(0);

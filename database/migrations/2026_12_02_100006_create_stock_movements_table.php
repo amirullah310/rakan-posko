@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('type', 10);
             $table->decimal('qty', 12, 3);
             $table->foreignId('pledge_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('recorded_by')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('recorded_by')->constrained('users')->restrictOnDelete();
             $table->string('note')->nullable();
             $table->timestamp('recorded_at');
             $table->timestamp('synced_at');

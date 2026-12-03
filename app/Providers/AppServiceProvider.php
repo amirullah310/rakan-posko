@@ -49,6 +49,11 @@ class AppServiceProvider extends ServiceProvider
         ));
 
         Gate::define('coordinate', fn (User $user): bool => $user->role === UserRole::Koordinator);
+
+        // Hapus akun sendiri hanya jika belum punya jejak data. Laporan, stok,
+        // dan klaim bersifat append-only dan menyimpan siapa pencatatnya.
+        Gate::define('delete-account', fn (User $user): bool => $user->role !== UserRole::Koordinator
+            && ! $user->hasActivityHistory());
     }
 
     /**
