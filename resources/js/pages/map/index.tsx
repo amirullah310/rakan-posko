@@ -1,18 +1,22 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import koordinasiPeta from '../../../images/ilustrasi/koordinasi-peta.webp';
-import { ChevronUp, Info, MapPinPlus, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ChevronUp, Info, MapPinPlus, SlidersHorizontal } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { PoskoList } from '@/components/map/posko-list';
 import { PoskoMap } from '@/components/map/posko-map';
 import { StatusLegend } from '@/components/map/status-legend';
 import { usePolling } from '@/hooks/use-polling';
 import { formatClock, formatNumber } from '@/lib/format';
+import { POSKO_STATUS } from '@/lib/status';
 import { cn } from '@/lib/utils';
 import { about } from '@/routes';
-import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
-import type { MapResponse, MapSummary } from '@/types/domain';
+import type {
+    MapPosko,
+    MapResponse,
+    MapSummary,
+    PoskoStatus,
+} from '@/types/domain';
 
 /** PRD F3.2 AC1: polling tiap 10 detik. */
 const POLL_INTERVAL_MS = 10_000;
@@ -23,8 +27,31 @@ type SheetState = 'peek' | 'half' | 'full';
 const SHEET_HEIGHT: Record<SheetState, string> = {
     peek: 'h-[76px]',
     half: 'h-[45svh]',
-    full: 'h-[calc(100svh-7rem)]',
+    full: 'h-[calc(100svh-12rem)]',
 };
+
+/** Pilihan saring status di peta (posko belum terverifikasi tidak tampil di peta). */
+const STATUS_FILTERS: PoskoStatus[] = [
+    'merah',
+    'kuning',
+    'hijau',
+    'tidak_melapor',
+];
+
+interface MapFilters {
+    status: PoskoStatus | null;
+    kabupaten: string | null;
+}
+
+/** Saring di browser: data peta sudah lengkap, jadi tidak perlu meminta server lagi. */
+function applyFilters(poskos: MapPosko[], filters: MapFilters): MapPosko[] {
+    return poskos.filter(
+        (posko) =>
+            (filters.status === null || posko.status === filters.status) &&
+            (filters.kabupaten === null ||
+                posko.kabupaten === filters.kabupaten),
+    );
+}
 
 export default function MapPage() {
     const { data, failed, lastUpdatedAt } = usePolling<MapResponse>(
@@ -33,22 +60,47 @@ export default function MapPage() {
     );
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [sheet, setSheet] = useState<SheetState>('peek');
+    const [filters, setFilters] = useState<MapFilters>({
+        status: null,
+        kabupaten: null,
+    });
 
-    const poskos = data?.data ?? [];
+    const allPoskos = useMemo(() => data?.data ?? [], [data]);
+    const poskos = useMemo(
+        () => applyFilters(allPoskos, filters),
+        [allPoskos, filters],
+    );
+    const kabupatens = useMemo(
+        () =>
+            [...new Set(allPoskos.map((p) => p.kabupaten))].sort((a, b) =>
+                a.localeCompare(b, 'id'),
+            ),
+        [allPoskos],
+    );
+    const filtered = filters.status !== null || filters.kabupaten !== null;
 
     return (
         <>
             <Head title="Peta Kebutuhan Posko" />
 
-            <div className="relative flex h-[calc(100svh-3.5rem)] flex-col">
-                <MapIntro />
+            <div className="relative flex h-[calc(100svh-4rem)] flex-col gap-2 px-2 pt-2 pb-0 sm:h-[calc(100svh-4.25rem)] sm:px-4 sm:pt-3 lg:pb-3">
                 <SummaryBar
                     summary={data?.summary ?? null}
                     failed={failed}
                     lastUpdatedAt={lastUpdatedAt}
                 />
+                <FilterBar
+                    filters={filters}
+                    kabupatens={kabupatens}
+                    onChange={(next) => {
+                        setFilters(next);
+                        setSelectedId(null);
+                    }}
+                    shown={poskos.length}
+                    total={allPoskos.length}
+                />
 
-                <div className="relative flex min-h-0 flex-1">
+                <div className="relative mx-auto flex min-h-0 w-full max-w-7xl flex-1 overflow-hidden rounded-t-2xl border border-border/80 bg-card shadow-sm lg:rounded-2xl">
                     {/* Peta: penuh di mobile, 2/3 kiri di desktop */}
                     <div className="relative isolate min-h-0 flex-1 pb-[76px] lg:basis-2/3 lg:pb-0">
                         <PoskoMap
@@ -61,7 +113,7 @@ export default function MapPage() {
 
                     {/* Panel samping desktop (1/3 kanan) */}
                     <aside className="hidden min-h-0 basis-1/3 flex-col border-l lg:flex">
-                        <ListHeader count={poskos.length} />
+                        <ListHeader count={poskos.length} filtered={filtered} />
                         <div className="min-h-0 flex-1 overflow-y-auto">
                             <ListBody
                                 loading={data === null}
@@ -70,96 +122,121 @@ export default function MapPage() {
                             />
                         </div>
                     </aside>
-                </div>
 
-                {/* Bottom sheet mobile */}
-                <BottomSheet
-                    state={sheet}
-                    onChange={setSheet}
-                    count={poskos.length}
-                >
-                    <ListBody
-                        loading={data === null}
-                        poskos={poskos}
-                        selectedId={selectedId}
-                    />
-                </BottomSheet>
+                    {/* Bottom sheet mobile */}
+                    <BottomSheet
+                        state={sheet}
+                        onChange={setSheet}
+                        count={poskos.length}
+                    >
+                        <ListBody
+                            loading={data === null}
+                            poskos={poskos}
+                            selectedId={selectedId}
+                        />
+                    </BottomSheet>
+                </div>
             </div>
         </>
     );
 }
 
-const INTRO_DISMISSED_KEY = 'rakan-posko:intro-ditutup';
-
-/**
- * Pengantar satu baris untuk pengunjung yang belum masuk: apa peta ini dan
- * apa yang bisa dilakukan. Bisa ditutup; pilihan disimpan di browser.
- */
-function MapIntro() {
-    const { auth } = usePage().props;
-    const [visible, setVisible] = useState(false);
-
-    // baca localStorage setelah render pertama (tidak tersedia saat SSR/hidrasi)
-    useEffect(() => {
-        setVisible(localStorage.getItem(INTRO_DISMISSED_KEY) === null);
-    }, []);
-
-    if (auth.user || !visible) {
-        return null;
-    }
-
-    const dismiss = (): void => {
-        localStorage.setItem(INTRO_DISMISSED_KEY, '1');
-        setVisible(false);
-    };
+function FilterBar({
+    filters,
+    kabupatens,
+    onChange,
+    shown,
+    total,
+}: {
+    filters: MapFilters;
+    kabupatens: string[];
+    onChange: (filters: MapFilters) => void;
+    shown: number;
+    total: number;
+}) {
+    const chip = (active: boolean): string =>
+        cn(
+            'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+            active
+                ? 'border-foreground bg-foreground text-background'
+                : 'border-border bg-card hover:bg-accent',
+        );
 
     return (
-        <section
-            aria-label="Pengantar"
-            className="relative border-b bg-primary px-4 py-3 pr-12 text-primary-foreground"
-        >
-            <div className="mx-auto flex max-w-7xl flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-center gap-3">
-                    <img
-                        src={koordinasiPeta}
-                        alt=""
-                        aria-hidden
-                        width={96}
-                        height={64}
-                        className="hidden h-14 w-21 shrink-0 rounded-md bg-primary-foreground/90 object-cover sm:block"
-                    />
-                    <p className="text-sm leading-snug">
-                        <strong>Peta kebutuhan posko pengungsian.</strong>{' '}
-                        <span className="opacity-90">
-                            Warna menunjukkan posko yang paling kekurangan.
-                            Pilih posko, lalu bantu penuhi barang yang kurang.
-                        </span>
-                    </p>
-                </div>
-                <div className="flex shrink-0 gap-2 text-sm font-medium">
-                    <Link
-                        href={needsIndex()}
-                        className="rounded-md bg-primary-foreground px-3 py-1.5 text-primary hover:bg-primary-foreground/90"
-                    >
-                        Lihat yang dibutuhkan
-                    </Link>
-                    <Link
-                        href={about()}
-                        className="rounded-md border border-primary-foreground/40 px-3 py-1.5 hover:bg-primary-foreground/10"
-                    >
-                        Cara kerja
-                    </Link>
-                </div>
-            </div>
-            <button
-                type="button"
-                onClick={dismiss}
-                aria-label="Tutup pengantar"
-                className="absolute top-2 right-2 rounded-md p-1.5 hover:bg-primary-foreground/10"
+        <div className="mx-auto flex w-full max-w-7xl items-center gap-2">
+            <div
+                role="group"
+                aria-label="Saring status posko"
+                className="-mx-2 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto px-2"
             >
-                <X aria-hidden className="size-4" />
-            </button>
-        </section>
+                <SlidersHorizontal
+                    aria-hidden
+                    className="size-4 shrink-0 text-muted-foreground"
+                />
+                <button
+                    type="button"
+                    aria-pressed={filters.status === null}
+                    onClick={() => onChange({ ...filters, status: null })}
+                    className={chip(filters.status === null)}
+                >
+                    Semua status
+                </button>
+                {STATUS_FILTERS.map((status) => {
+                    const meta = POSKO_STATUS[status];
+                    const active = filters.status === status;
+
+                    return (
+                        <button
+                            key={status}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() =>
+                                onChange({
+                                    ...filters,
+                                    status: active ? null : status,
+                                })
+                            }
+                            className={chip(active)}
+                        >
+                            <span
+                                aria-hidden
+                                className="size-2 rounded-full"
+                                style={{ backgroundColor: meta.color }}
+                            />
+                            {meta.label}
+                        </button>
+                    );
+                })}
+            </div>
+            <label className="sr-only" htmlFor="map-kabupaten">
+                Kabupaten/kota
+            </label>
+            <select
+                id="map-kabupaten"
+                value={filters.kabupaten ?? ''}
+                onChange={(e) =>
+                    onChange({
+                        ...filters,
+                        kabupaten:
+                            e.target.value === '' ? null : e.target.value,
+                    })
+                }
+                className="h-8 max-w-36 shrink-0 rounded-full border border-border bg-card px-3 text-xs font-medium sm:max-w-none"
+            >
+                <option value="">Semua wilayah</option>
+                {kabupatens.map((k) => (
+                    <option key={k} value={k}>
+                        {k}
+                    </option>
+                ))}
+            </select>
+            <p
+                className="hidden shrink-0 text-xs text-muted-foreground md:block"
+                aria-live="polite"
+            >
+                {shown} dari {total} posko
+            </p>
+        </div>
     );
 }
 
@@ -176,8 +253,8 @@ function SummaryBar({
         n === undefined ? '…' : formatNumber(n);
 
     return (
-        <div className="border-b bg-background px-4 py-2">
-            <dl className="mx-auto grid max-w-7xl grid-cols-3 gap-2 text-center lg:text-left">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-x-6 gap-y-1">
+            <dl className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:gap-8">
                 <SummaryItem label="Posko" value={value(summary?.poskos)} />
                 <SummaryItem
                     label="Pengungsi"
@@ -190,13 +267,22 @@ function SummaryBar({
                 />
             </dl>
             <p
-                className="mx-auto mt-1 max-w-7xl text-center text-[11px] text-muted-foreground lg:text-left"
+                className="flex items-center gap-1.5 text-[11px] text-muted-foreground"
                 aria-live="polite"
             >
+                <span
+                    aria-hidden
+                    className={cn(
+                        'size-1.5 rounded-full',
+                        failed
+                            ? 'bg-status-kuning'
+                            : 'animate-pulse bg-primary',
+                    )}
+                />
                 {failed
                     ? 'Gagal memperbarui, mencoba lagi…'
                     : lastUpdatedAt
-                      ? `Diperbarui otomatis tiap 10 detik · terakhir ${formatClock(lastUpdatedAt)}`
+                      ? `Langsung · diperbarui tiap 10 detik · ${formatClock(lastUpdatedAt)}`
                       : 'Memuat data…'}
             </p>
         </div>
@@ -215,19 +301,27 @@ function SummaryItem({
     return (
         <div>
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className={cn('text-xl leading-tight font-bold', className)}>
+            <dd
+                className={cn(
+                    'font-display text-3xl leading-none tabular-nums',
+                    className,
+                )}
+            >
                 {value}
             </dd>
         </div>
     );
 }
 
-function ListHeader({ count }: { count: number }) {
+function ListHeader({ count, filtered }: { count: number; filtered: boolean }) {
     return (
         <div className="border-b px-4 py-3">
-            <h2 className="font-semibold">Daftar posko ({count})</h2>
+            <h2 className="font-display text-2xl">
+                Daftar posko{' '}
+                <span className="text-muted-foreground">({count})</span>
+            </h2>
             <p className="text-xs text-muted-foreground">
-                Paling mendesak di atas
+                {filtered ? 'Hasil saringan · ' : ''}Paling mendesak di atas
             </p>
         </div>
     );
@@ -337,7 +431,7 @@ function BottomSheet({
         <section
             aria-label="Daftar posko"
             className={cn(
-                'absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-t-2xl border-t bg-background shadow-[0_-4px_16px_rgba(0,0,0,0.15)] transition-[height] duration-200 lg:hidden',
+                'absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-t-2xl border-t bg-card shadow-[0_-4px_16px_rgba(0,0,0,0.15)] transition-[height] duration-200 lg:hidden',
                 SHEET_HEIGHT[state],
             )}
         >

@@ -7,7 +7,7 @@ import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber } from '@/lib/format';
 import { POSKO_STATUS } from '@/lib/status';
 import { cn } from '@/lib/utils';
-import { home } from '@/routes';
+import { map } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
 import type { ItemPriority, PoskoStatus } from '@/types/domain';
@@ -123,7 +123,7 @@ export default function About({ items }: { items: ItemStandard[] }) {
                     <p className="text-sm font-medium text-primary">
                         Tentang aplikasi
                     </p>
-                    <h1 className="text-3xl font-bold sm:text-4xl">
+                    <h1 className="font-display text-5xl leading-none sm:text-6xl">
                         Rakan Posko
                     </h1>
                     <p className="text-lg">
@@ -265,7 +265,7 @@ export default function About({ items }: { items: ItemStandard[] }) {
                     aria-label="Mulai"
                     className="flex flex-col gap-2 border-t pt-6 sm:flex-row"
                 >
-                    <CtaLink href={home().url} primary>
+                    <CtaLink href={map().url} primary>
                         Lihat peta posko
                     </CtaLink>
                     <CtaLink href={needsIndex().url}>Lihat kebutuhan</CtaLink>
@@ -389,7 +389,7 @@ function Section({
     return (
         <section className="flex flex-col gap-4">
             <div>
-                <h2 className="text-xl font-bold">{title}</h2>
+                <h2 className="font-display text-3xl sm:text-4xl">{title}</h2>
                 {description && (
                     <p className="mt-1 text-sm text-muted-foreground">
                         {description}

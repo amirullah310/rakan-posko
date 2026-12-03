@@ -22,7 +22,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { about, home, poskoApp } from '@/routes';
+import { about, home, map, poskoApp } from '@/routes';
 import {
     dashboard as coordinatorDashboard,
     verification,
@@ -54,7 +54,7 @@ export function AppSidebar() {
                   },
               ]
             : []),
-        { title: 'Peta posko', href: home(), icon: Map },
+        { title: 'Peta posko', href: map(), icon: Map },
         { title: 'Kebutuhan', href: needsIndex(), icon: ListChecks },
         ...(can.claim
             ? [{ title: 'Klaim saya', href: pledgesIndex(), icon: HandHeart }]

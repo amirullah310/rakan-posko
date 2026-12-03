@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { home } from '@/routes';
+import { home, map } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 import bukitSeusaiHujan from '../../../images/latar/bukit-seusai-hujan.webp';
 import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
@@ -42,7 +42,7 @@ export default function AuthSimpleLayout({
             <div className="relative flex min-h-svh flex-col">
                 <div className="p-4">
                     <Link
-                        href={home()}
+                        href={map()}
                         className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                     >
                         <ArrowLeft aria-hidden className="size-4" />
@@ -63,7 +63,7 @@ export default function AuthSimpleLayout({
                                 <span className="text-lg">{name}</span>
                             </Link>
                             <div className="space-y-1">
-                                <h1 className="text-xl font-semibold">
+                                <h1 className="font-display text-4xl leading-tight">
                                     {title}
                                 </h1>
                                 {description && (

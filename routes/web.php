@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Coordinator\DashboardController;
 use App\Http\Controllers\Coordinator\VerificationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\NeedsController;
 use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\PoskoAppController;
@@ -11,9 +12,12 @@ use App\Http\Controllers\PoskoController;
 use App\Http\Controllers\ServiceWorkerController;
 use Illuminate\Support\Facades\Route;
 
-// Peta kebutuhan publik (PRD F3.1). Nama rute tetap "home" karena dipakai
-// starter kit (logo halaman auth, redirect setelah logout/hapus akun).
-Route::inertia('/', 'map/index')->name('home');
+// Halaman depan: cerita produk + data nyata. Nama rute "home" dipakai starter
+// kit (redirect setelah logout/hapus akun).
+Route::get('/', LandingController::class)->name('home');
+
+// Peta kebutuhan publik (PRD F3.1)
+Route::inertia('/peta', 'map/index')->name('map');
 Route::get('/poskos/{posko}', [PoskoController::class, 'show'])
     ->whereNumber('posko')
     ->name('poskos.show');

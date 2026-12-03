@@ -6,7 +6,7 @@ import { PledgeStepper } from '@/components/pledge/pledge-stepper';
 import { PledgeStatusBadge } from '@/components/posko/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatQty } from '@/lib/format';
-import { home } from '@/routes';
+import { map } from '@/routes';
 import { status as pledgeStatus } from '@/routes/pledges';
 import { show as poskoShow } from '@/routes/poskos';
 import type { Pledge, PledgeStatus } from '@/types/domain';
@@ -28,7 +28,9 @@ export default function PledgesIndex({ pledges }: { pledges: Pledge[] }) {
 
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
                 <header>
-                    <h1 className="text-2xl font-bold">Klaim saya</h1>
+                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                        Klaim saya
+                    </h1>
                     <p className="text-sm text-muted-foreground">
                         {active > 0
                             ? `${active} klaim masih berjalan. Tandai "sudah dikirim" saat barang berangkat.`
@@ -66,7 +68,7 @@ function EmptyState() {
                 Pilih posko di peta untuk melihat barang yang masih kurang.
             </p>
             <Button asChild>
-                <Link href={home()}>Lihat peta posko</Link>
+                <Link href={map()}>Lihat peta posko</Link>
             </Button>
         </div>
     );

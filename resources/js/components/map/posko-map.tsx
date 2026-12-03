@@ -16,15 +16,22 @@ interface PoskoMapProps {
     poskos: MapPosko[];
     selectedId: number | null;
     onSelect: (id: number) => void;
+    /** Matikan di peta pratinjau agar gulir halaman tidak tersangkut di peta. */
+    scrollWheelZoom?: boolean;
 }
 
-export function PoskoMap({ poskos, selectedId, onSelect }: PoskoMapProps) {
+export function PoskoMap({
+    poskos,
+    selectedId,
+    onSelect,
+    scrollWheelZoom = true,
+}: PoskoMapProps) {
     return (
         <MapContainer
             center={MAP_CENTER}
             zoom={MAP_ZOOM}
             className="size-full"
-            scrollWheelZoom
+            scrollWheelZoom={scrollWheelZoom}
         >
             <TileLayer attribution={OSM_ATTRIBUTION} url={OSM_TILES} />
             <FitOnFirstLoad poskos={poskos} />
