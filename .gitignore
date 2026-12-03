@@ -41,3 +41,8 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 /.claude/settings.local.json
+
+# Paket aset visual asli (master PNG besar, katalog, arahan gambar).
+# Salinan yang sudah dioptimalkan & dipakai aplikasi ada di resources/images.
+/Rakan-Posko-Aset-Visual.zip
+/aset-rakan-posko/
