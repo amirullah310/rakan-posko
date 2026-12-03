@@ -16,7 +16,7 @@ const LINKS = [
 export function SiteFooter({ name }: { name: string }) {
     return (
         <footer>
-            <div className="relative isolate bg-[#19284f] text-white">
+            <div className="relative isolate mt-16 bg-[#19284f] text-white">
                 <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr]">
                     <div className="flex flex-col gap-4">
                         <span className="flex items-center gap-2.5">

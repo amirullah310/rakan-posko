@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight, MapPinPlus } from 'lucide-react';
 import { ItemIcon } from '@/components/item-icon';
 import { Faq } from '@/components/landing/faq';
@@ -6,7 +6,6 @@ import { LivePreview } from '@/components/landing/live-preview';
 import type { LandingStats } from '@/components/landing/live-preview';
 import { OfflineBand } from '@/components/landing/offline-band';
 import { Em, SectionHeading } from '@/components/landing/section-heading';
-import { SiteFooter } from '@/components/landing/site-footer';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber, formatQty } from '@/lib/format';
@@ -84,8 +83,6 @@ export default function Landing({
     canRegisterPosko,
     canClaim,
 }: Props) {
-    const { name } = usePage().props;
-
     return (
         <>
             <Head title="Koordinasi kebutuhan posko pengungsian" />
@@ -123,7 +120,7 @@ export default function Landing({
                 />
             </div>
 
-            <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
+            <div className="mx-auto w-full max-w-6xl px-4 pt-28 pb-12 sm:px-6">
                 <section
                     aria-labelledby="faq-title"
                     className="grid gap-10 lg:grid-cols-[1fr_1.4fr]"
@@ -163,8 +160,6 @@ export default function Landing({
                     <Faq />
                 </section>
             </div>
-
-            <SiteFooter name={name} />
         </>
     );
 }
