@@ -28,12 +28,16 @@ Rakan Posko (bahasa Aceh: *kawan posko*) menjawab tiga masalah itu:
 |---|---|
 | 📴 Laporan posko offline | PWA petugas: lapor pengungsi, catat stok, konfirmasi bantuan diterima, semuanya bisa tanpa sinyal |
 | 🧮 Hitung kebutuhan otomatis | Kebutuhan 3 hari per barang dari jumlah pengungsi per kategori; status posko merah/kuning/hijau |
-| 🗺️ Peta kebutuhan | Semua posko terverifikasi, diperbarui tiap 10 detik, nyaman di layar 360 px |
+| 🏠 Halaman depan | Cerita singkat masalah & solusi, angka nyata dari database, cuplikan peta langsung, kebutuhan paling mendesak |
+| 🗺️ Peta kebutuhan (`/peta`) | Semua posko terverifikasi, diperbarui tiap 10 detik, saring per status & kabupaten, nyaman di layar 360 px |
+| 📣 Bagikan posko | Teks ajakan berisi status & barang yang kurang, dibagikan ke WhatsApp atau disalin |
 | 🤝 Klaim & lacak bantuan | Relawan klaim barang → tandai dikirim → posko konfirmasi diterima → stok bertambah otomatis |
-| 📊 Dasbor koordinator | Ringkasan wilayah, posko kritis & tidak melapor > 24 jam, verifikasi posko baru |
+| 📊 Dasbor koordinator | Ringkasan wilayah, posko kritis & tidak melapor > 24 jam, verifikasi posko baru, unduh rekap CSV untuk rapat |
 | 📍 Daftarkan posko | Relawan mendaftarkan posko baru (pilih titik di peta / GPS) lalu menjadi petugasnya |
 
 ## Tampilan
+
+<img src="docs/screenshots/00-beranda-desktop.png" alt="Halaman depan Rakan Posko">
 
 | Peta publik | Aplikasi posko (offline) | Dasbor koordinator |
 |---|---|---|
@@ -96,7 +100,7 @@ composer run setup     # install PHP & JS, .env, APP_KEY, database SQLite + data
 php artisan serve
 ```
 
-Buka http://localhost:8000.
+Buka http://localhost:8000 (halaman depan). Peta posko ada di http://localhost:8000/peta.
 
 <details>
 <summary>Langkah manual (setara dengan <code>composer run setup</code>)</summary>
@@ -162,12 +166,13 @@ vendor/bin/phpstan analyse --memory-limit=1G            # analisis statis (level
 npm run build && npm run types:check && npm run check   # build, TypeScript, lint & format
 ```
 
-**225 test** (1.083 assertion). 14 di antaranya test bawaan starter kit untuk verifikasi email & reset kata sandi yang otomatis dilewati karena fiturnya dimatikan. Cakupan utama:
+**231 test** (1.145 assertion). 14 di antaranya test bawaan starter kit untuk verifikasi email & reset kata sandi yang otomatis dilewati karena fiturnya dimatikan. Cakupan utama:
 
 - `NeedCalculatorTest`: perhitungan kebutuhan, pembulatan, urutan aturan status (merah/kuning/hijau/tidak melapor)
 - `SyncTest`: sinkronisasi idempoten, duplikat, data tidak valid, jam HP yang melenceng, konfirmasi bantuan
 - `PledgeServiceTest` / `PledgeFlowTest`: klaim tidak melebihi kekurangan, alur status, kedaluwarsa 48 jam
-- `PoskoRegistrationTest`, `CoordinatorTest`, `MapApiTest`, `AccountTest`, `DemoResetTest`, …
+- `RecapExportTest`: rekap CSV (BOM, pemisah `;`, sel berawalan `=` dinetralkan)
+- `PoskoRegistrationTest`, `CoordinatorTest`, `MapApiTest`, `LandingPageTest`, `AccountTest`, `DemoResetTest`, …
 
 ## Struktur Folder Penting
 

@@ -192,3 +192,12 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Offline:** SVG ikon PWA ikut di-precache service worker (pola `svg` sudah ada di `globPatterns`), sedangkan WebP tidak, sehingga ilustrasi besar tidak membebani unduhan awal HP petugas. PWA tidak memakai ilustrasi WebP.
 - **Penanda peta** menggantikan `CircleMarker`: warna sama dengan `POSKO_STATUS.color`, ditambah simbol berbeda per status (tetap terbaca oleh pengguna buta warna) dan bisa difokus dengan keyboard.
 - **API resource menambah `item_code` / `item.code`** agar frontend bisa memilih ikon barang tanpa mencocokkan nama.
+
+## 2026-12-03 — Halaman depan, tipografi, dan fitur pendukung
+- **Halaman depan di `/`, peta pindah ke `/peta`** (nama rute `map`). Juri dan pengunjung pertama perlu tahu masalah & cara kerja sebelum melihat peta; pengantar di atas peta (localStorage) dihapus karena isinya pindah ke halaman depan. Nama rute `home` tetap dipakai starter kit (redirect logout).
+- **Halaman depan memakai data nyata** (`LandingController` memakai ulang `MapQuery`, `NeedsQuery`, `CoordinatorDashboard`), bukan angka karangan. Nomor telepon petugas tidak ikut dikirim.
+- **Tipografi: Instrument Serif** (lisensi OFL, dimuat lewat Bunny Fonts) untuk judul, Instrument Sans untuk teks. Palet gading–teal–navy diambil dari paket aset visual tim. Gaya tata letak (judul serif besar di atas lanskap, header kapsul mengambang, kartu pratinjau yang menumpuk hero) terinspirasi referensi desain; seluruh isi, ilustrasi, dan merek milik tim (sesuai guidebook: template/gaya boleh, menyalin karya peserta lain tidak).
+- **Saring peta di klien** (status & kabupaten): data ≤ ratusan posko sudah dikirim utuh tiap 10 detik, jadi tidak perlu endpoint baru.
+- **Bagikan ke WhatsApp:** memakai `navigator.share` bila ada, selain itu `wa.me/?text=`. Hanya data publik (tanpa kontak petugas). Relawan di Aceh berkoordinasi lewat grup WhatsApp.
+- **Rekap CSV koordinator:** pemisah `;` + BOM UTF-8 karena Excel berbahasa Indonesia memakai koma sebagai desimal. Sel berawalan `= + - @` diberi `'` untuk mencegah *CSV injection* (nama posko diisi pengguna). Tanpa paket tambahan (`fputcsv` bawaan PHP).
+- **Latar `gampong-pagi` & `posko-senja` kini dipakai** (hero & bagian mode offline).

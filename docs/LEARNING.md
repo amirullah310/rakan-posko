@@ -230,3 +230,24 @@ Format per milestone:
 1. **Kenapa akun tidak bisa dihapus?** — Akun itu punya riwayat laporan, stok, atau klaim. Riwayat posko adalah catatan bencana yang tidak boleh hilang, jadi database menolak penghapusan (foreign key *restrict*). Akun tanpa riwayat tetap bisa dihapus.
 2. **Bagaimana kalau juri mengacak-acak data saat mencoba?** — Kami menjalankan `php artisan demo:reset`. Data posko kembali seperti awal, akun yang dibuat juri dihapus, dan akun demo tetap bisa dipakai.
 3. **Kenapa tidak ada "lupa kata sandi"?** — Fitur itu butuh layanan pengiriman email, dan versi lomba belum memakainya. Kodenya masih ada dan dinyalakan lewat `config/fortify.php`, alasannya tercatat di `docs/DECISIONS.md`.
+
+## Tambahan — Halaman depan & fitur pendukung
+
+### Apa yang dibuat
+- Halaman depan (`/`) dengan judul besar, cuplikan peta langsung, angka nyata, cara kerja, peran, mode offline, kebutuhan mendesak, dan FAQ. Peta pindah ke `/peta` dan bisa disaring per status & kabupaten.
+- Tombol "Bagikan ke WhatsApp" di detail posko, dan tombol "Unduh rekap (CSV)" di dasbor koordinator.
+- Font judul Instrument Serif dan palet warna dari paket aset tim.
+
+### Kenapa dibuat begini
+- Pengunjung pertama (dan juri) perlu paham masalahnya dulu, baru melihat peta. Angka di halaman depan diambil dari query yang sama dengan peta & dasbor, jadi tidak ada angka karangan.
+- Relawan di lapangan berkoordinasi lewat grup WhatsApp, dan rapat posko memakai Excel; dua fitur ini menyambungkan aplikasi ke kebiasaan itu.
+
+### File penting
+- `app/Http/Controllers/LandingController.php`, `resources/js/pages/landing/index.tsx`, `resources/js/components/landing/`
+- `app/Services/PoskoRecapExport.php`, `app/Http/Controllers/Coordinator/RecapExportController.php`
+- `resources/js/components/posko/share-posko.tsx`
+
+### Pertanyaan juri yang mungkin + jawaban
+1. **Desainnya meniru template?** — Gayanya (judul serif besar, header mengambang) terinspirasi referensi desain, yang diperbolehkan guidebook. Semua isi, ilustrasi, logo, dan kode halaman dibuat tim.
+2. **Kenapa CSV memakai titik koma, bukan koma?** — Excel berbahasa Indonesia memakai koma sebagai tanda desimal, jadi titik koma membuat kolom langsung terpisah rapi. BOM membuat huruf non-ASCII terbaca benar.
+3. **Apa itu CSV injection dan bagaimana dicegah?** — Sel yang diawali `=` dianggap rumus oleh Excel; nama posko diisi pengguna, jadi bisa disisipi rumus berbahaya. Kami menambahkan tanda `'` di depan sel seperti itu sehingga Excel menampilkannya sebagai teks. Ada test-nya di `RecapExportTest`.
