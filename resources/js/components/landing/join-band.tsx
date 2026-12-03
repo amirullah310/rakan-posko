@@ -42,7 +42,7 @@ export function JoinBand({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Link
                         href={auth.user ? needsIndex() : register()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087a69] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#066554]"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#234fd5] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#1b3fb0]"
                     >
                         {auth.user
                             ? 'Pilih barang yang dikirim'
@@ -61,18 +61,14 @@ export function JoinBand({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                 </div>
             </div>
 
-            <div className="relative mt-10 h-[20rem] sm:mt-12 sm:h-[26rem] lg:h-[30rem]">
+            <div className="relative mt-10 h-[20rem] sm:mt-12 sm:h-[26rem] lg:aspect-[2/1] lg:h-auto">
                 <img
                     src={terasMeunasah}
                     alt="Lukisan meunasah gampong dengan terpal bantuan dan peti logistik, warga berjalan di pematang sawah"
                     width={1774}
                     height={887}
                     loading="lazy"
-                    className="size-full object-cover object-[30%_bottom] lg:object-bottom"
-                />
-                <div
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#66e6f3] to-transparent sm:h-28"
+                    className="size-full [mask-image:linear-gradient(to_bottom,transparent,#000_5rem)] object-cover object-[30%_bottom] sm:[mask-image:linear-gradient(to_bottom,transparent,#000_8rem)] lg:object-bottom"
                 />
             </div>
         </section>

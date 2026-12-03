@@ -176,24 +176,21 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate -mt-16 min-h-[46rem] overflow-hidden bg-[#1e53e5] sm:-mt-[4.25rem] sm:min-h-[52rem] lg:min-h-[56rem]"
+            className="relative isolate -mt-16 min-h-[46rem] overflow-hidden bg-[#1e53e5] sm:-mt-[4.25rem] sm:min-h-[52rem] lg:min-h-[calc(50vw+12rem)]"
         >
             {/* Langit kobalt polos (warna langit lukisan) menampung teks; lukisan
                 ditambatkan di bawah sehingga teks tidak pernah menimpa bukit atau
-                orang. Gradasi tipis berwarna langit menyambungkan tepi atas
-                lukisan, bukan lapisan putih. */}
-            <div className="absolute inset-x-0 bottom-0 -z-10 h-[25rem] sm:h-[31rem] lg:h-[34rem]">
+                orang. Di layar lebar lukisan tampil utuh (rasio 2:1, tanpa
+                terpotong); gradasi tipis berwarna langit hanya menghaluskan
+                tepi atasnya lewat mask (memudar ke langit), bukan lapisan putih. */}
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-[25rem] sm:h-[31rem] lg:aspect-[2/1] lg:h-auto">
                 <img
                     src={dermagaPagi}
                     alt="Lukisan relawan berompi pelampung menyerahkan kardus bantuan dari perahu ke warga di dermaga kayu sebuah gampong di tepi sungai"
                     width={1774}
                     height={887}
                     fetchPriority="high"
-                    className="size-full object-cover object-[70%_bottom] lg:object-bottom"
-                />
-                <div
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-[#1e53e5] to-transparent sm:h-32"
+                    className="size-full [mask-image:linear-gradient(to_bottom,transparent,#000_4rem)] object-cover object-[70%_bottom] lg:object-bottom"
                 />
             </div>
 
@@ -213,7 +210,7 @@ function Hero() {
                 <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
                     <Link
                         href={map()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087a69] px-5 py-3 font-semibold text-white shadow-lg shadow-[#0d1a5c]/30 transition-colors hover:bg-[#066554] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffd049] px-5 py-3 font-semibold text-[#19284f] shadow-lg shadow-[#0d1a5c]/30 transition-colors hover:bg-[#ffc21a] sm:px-6 sm:py-3.5"
                     >
                         Lihat peta posko
                         <ArrowRight aria-hidden className="size-4" />
