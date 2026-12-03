@@ -29,7 +29,9 @@ export default function Verification({ pending }: { pending: PendingPosko[] }) {
 
             <div className="flex flex-1 flex-col gap-4 p-4">
                 <header>
-                    <h1 className="text-2xl font-bold">Verifikasi posko</h1>
+                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                        Verifikasi posko
+                    </h1>
                     <p className="text-sm text-muted-foreground">
                         Periksa data dan hubungi pengaju bila perlu. Posko baru
                         tampil di peta publik setelah diverifikasi.

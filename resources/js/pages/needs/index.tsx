@@ -66,7 +66,9 @@ export default function NeedsIndex({
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
                 <header className="flex items-center gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold">Kebutuhan posko</h1>
+                        <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                            Kebutuhan posko
+                        </h1>
                         <p className="text-sm text-muted-foreground">
                             Barang yang masih kurang untuk 3 hari ke depan.
                             Posko kritis dan barang prioritas tinggi di atas.

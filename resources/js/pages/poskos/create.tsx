@@ -98,7 +98,9 @@ export default function PoskoCreate({ needsPhone }: Props) {
                         height={960}
                         className="mx-auto w-40 sm:w-48"
                     />
-                    <h1 className="text-2xl font-bold">Daftarkan posko</h1>
+                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                        Daftarkan posko
+                    </h1>
                     <p className="text-muted-foreground">
                         Untuk posko pengungsian yang belum ada di peta. Setelah
                         dikirim, akun Anda menjadi petugas posko ini dan bisa

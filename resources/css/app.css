@@ -13,6 +13,9 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
+    --font-display:
+        'Instrument Serif', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
@@ -68,74 +71,84 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
+    /* Palet dari paket aset visual tim: gading, biru petrol, teal posko. */
+    --background: #fbf8ef;
+    --foreground: #10364a;
+    --card: #fffdf8;
+    --card-foreground: #10364a;
+    --popover: #fffdf8;
+    --popover-foreground: #10364a;
     --primary: #0f766e;
     --primary-foreground: #ffffff;
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --secondary: #f1eee2;
+    --secondary-foreground: #10364a;
+    --muted: #f2efe4;
+    --muted-foreground: #56696f;
+    --accent: #ebe7d8;
+    --accent-foreground: #10364a;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
+    --border: #e3ddcb;
+    --input: #d6cfba;
+    --ring: #0f766e;
+    --chart-1: #0f766e;
+    --chart-2: #86d8e3;
+    --chart-3: #10364a;
+    --chart-4: #f4a45f;
+    --chart-5: #62a977;
+    --radius: 0.75rem;
+    --sidebar: #f6f2e5;
+    --sidebar-foreground: #10364a;
     --sidebar-primary: #0f766e;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --sidebar-accent: #ebe6d5;
+    --sidebar-accent-foreground: #10364a;
+    --sidebar-border: #e3ddcb;
+    --sidebar-ring: #0f766e;
+
+    /* Aksen hangat (atap tenda di logo), hanya untuk dekorasi kecil. */
+    --brand-sand: #f9f3dc;
+    --brand-orange: #f4a45f;
+    --brand-navy: #10364a;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
+    --background: #0b2230;
+    --foreground: #f3efe2;
+    --card: #10293a;
+    --card-foreground: #f3efe2;
+    --popover: #10293a;
+    --popover-foreground: #f3efe2;
     --primary: #2dd4bf;
     --primary-foreground: #042f2e;
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --secondary: #17374a;
+    --secondary-foreground: #f3efe2;
+    --muted: #15324a;
+    --muted-foreground: #a7b9bd;
+    --accent: #1a3c50;
+    --accent-foreground: #f3efe2;
     --destructive: oklch(0.396 0.141 25.723);
     --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --border: #21465a;
+    --input: #2a5368;
+    --ring: #2dd4bf;
+    --chart-1: #2dd4bf;
+    --chart-2: #86d8e3;
+    --chart-3: #f3efe2;
+    --chart-4: #f4a45f;
+    --chart-5: #62a977;
+    --sidebar: #0d2634;
+    --sidebar-foreground: #f3efe2;
+    --sidebar-primary: #2dd4bf;
+    --sidebar-primary-foreground: #042f2e;
+    --sidebar-accent: #17374a;
+    --sidebar-accent-foreground: #f3efe2;
+    --sidebar-border: #21465a;
+    --sidebar-ring: #2dd4bf;
+
+    --brand-sand: #17374a;
+    --brand-orange: #f4a45f;
+    --brand-navy: #f3efe2;
 }
 
 @layer base {
@@ -145,6 +158,12 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    /* Judul halaman memakai Instrument Serif (hanya satu ketebalan: 400). */
+    .font-display {
+        font-weight: 400;
+        letter-spacing: -0.02em;
     }
 }
 
