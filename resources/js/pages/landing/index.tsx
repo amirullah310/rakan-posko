@@ -6,7 +6,6 @@ import { LivePreview } from '@/components/landing/live-preview';
 import type { LandingStats } from '@/components/landing/live-preview';
 import { OfflineBand } from '@/components/landing/offline-band';
 import { Em, SectionHeading } from '@/components/landing/section-heading';
-import { JoinBand } from '@/components/landing/join-band';
 import { SiteFooter } from '@/components/landing/site-footer';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
@@ -123,8 +122,6 @@ export default function Landing({
                     received={stats.received_last_24h}
                 />
             </div>
-
-            <JoinBand canRegisterPosko={canRegisterPosko} />
 
             <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <section
