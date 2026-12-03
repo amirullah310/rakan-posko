@@ -55,8 +55,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         className="flex shrink-0 items-center gap-2 rounded-xl py-1 pr-1"
                         aria-label={`${name}: beranda`}
                     >
-                        <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                            <AppLogoIcon className="size-6 fill-current" />
+                        <span className="flex size-9 items-center justify-center">
+                            <AppLogoIcon className="size-9" />
                         </span>
                         <span className="hidden font-display text-[1.35rem] leading-none sm:inline">
                             {name}

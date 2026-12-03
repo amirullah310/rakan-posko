@@ -178,6 +178,7 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 
 ## 2026-12-03 — Identitas visual & kerapian
 - **Logo:** pin lokasi berisi tenda posko, satu path SVG yang sama untuk logo web, favicon, dan ikon PWA (termasuk maskable dengan zona aman).
+  *Diganti 2026-12-03:* logo "Lingkar Rakan" dari paket logo tim (tiga orang hijau, biru, oranye bergandengan; *rakan* = kawan), tanpa latar ubin. Footer memakai versi negatif krem; favicon & ikon PWA memakai `ikon-aplikasi` paket logo.
 - **Pengantar di atas peta** untuk pengunjung yang belum masuk, bisa ditutup (disimpan di `localStorage`).
 - **Semua halaman auth & pengaturan berbahasa Indonesia**, termasuk 2FA dan passkey. Kedua fitur keamanan bawaan starter kit dipertahankan (bermanfaat untuk akun koordinator) daripada dihapus dengan risiko merusak model & migrasi.
 - **File starter kit yang tidak dipakai dihapus** (layout header alternatif, layout auth split/card, `placeholder-pattern`) agar kode yang dinilai hanya kode yang berjalan.

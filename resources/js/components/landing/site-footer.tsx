@@ -36,10 +36,11 @@ export function SiteFooter({ name }: { name: string }) {
                 <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr]">
                     <div className="flex flex-col gap-4">
                         <span className="flex items-center gap-2.5">
-                            <span className="flex size-10 items-center justify-center rounded-xl bg-white text-[#0f766e]">
+                            {/* Versi negatif (krem satu warna) di atas latar gelap, sesuai paket logo */}
+                            <span className="flex size-10 items-center justify-center text-[#fff7e2]">
                                 <AppLogoIcon
-                                    className="size-7 fill-current"
-                                    accent="#ed9b56"
+                                    tone="satu-warna"
+                                    className="size-10"
                                 />
                             </span>
                             <span className="font-display text-3xl">
