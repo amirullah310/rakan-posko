@@ -181,6 +181,7 @@ app/Enums/                             # status, peran, kategori (PHP enum)
 resources/js/posko-app/                # PWA petugas posko (offline, tanpa Inertia)
 resources/js/pages/                    # halaman Inertia (peta, kebutuhan, koordinator, …)
 resources/js/lib/status.ts             # satu-satunya sumber warna/label/ikon status
+resources/images/                      # aset visual tim: logo, ikon, penanda peta, ilustrasi (WebP)
 database/seeders/                      # katalog barang + data demo fiktif
 docs/                                  # PRD, keputusan teknis, catatan belajar
 ```

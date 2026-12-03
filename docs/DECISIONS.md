@@ -184,3 +184,11 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 
 ## 2026-12-03 — Penyimpanan persistent di PWA
 - **PWA memanggil `navigator.storage.persist()` setelah login.** Tanpa ini browser boleh menghapus IndexedDB saat memori HP hampir penuh, sehingga data "menunggu sinyal" bisa hilang diam-diam. Hasilnya tidak diwajibkan (browser boleh menolak); pengamanan utama tetap jumlah "menunggu sinyal" yang selalu terlihat.
+
+## 2026-12-03 — Paket aset visual tim
+- **Dipakai:** simbol logo (favicon, ikon PWA, header), 12 ikon barang (per `items.code`), 7 ikon kategori pengungsi, 5 penanda peta per status, ikon koneksi & operasional (PWA, dasbor, Tentang), ilustrasi (Tentang, pengantar peta, keadaan kosong, daftarkan posko), latar (Tentang, halaman masuk), ornamen kaki bukit.
+- **Tidak dipakai dulu:** ikon lapangan (perahu, jembatan, radio, dll.), sebagian ikon operasional (dapur umum, jadwal, rute, titik kumpul, …), pola, logo bertumpuk/tinta, latar `gampong-pagi` & `posko-senja`, ilustrasi `dapur-bersama`: belum ada fitur yang cocok di PRD §4.1–4.2. Yang tidak dipakai tidak disalin ke repo.
+- **Ukuran:** WebP diperkecil (ilustrasi lebar 960 px, latar 1600 px; 50–190 KB per gambar). Master PNG (±2,5 MB/berkas) dan zip asli **tidak di-commit** (`.gitignore`).
+- **Offline:** SVG ikon PWA ikut di-precache service worker (pola `svg` sudah ada di `globPatterns`), sedangkan WebP tidak, sehingga ilustrasi besar tidak membebani unduhan awal HP petugas. PWA tidak memakai ilustrasi WebP.
+- **Penanda peta** menggantikan `CircleMarker`: warna sama dengan `POSKO_STATUS.color`, ditambah simbol berbeda per status (tetap terbaca oleh pengguna buta warna) dan bisa difokus dengan keyboard.
+- **API resource menambah `item_code` / `item.code`** agar frontend bisa memilih ikon barang tanpa mencocokkan nama.

@@ -198,6 +198,7 @@ Format per milestone:
 - **Email dimatikan sementara**: verifikasi email dan lupa kata sandi tidak dipakai karena belum ada layanan email.
 - **Perbaikan hapus akun**: akun yang punya riwayat (laporan, stok, klaim, posko) atau akun koordinator tidak bisa dihapus. Sebelumnya, menghapus akun ikut menghapus laporan dan stok.
 - **PWA meminta penyimpanan *persistent*** agar data "menunggu sinyal" tidak dihapus browser saat memori HP penuh.
+- **Aset visual tim** (`resources/images`): logo, ikon barang & kategori pengungsi, penanda peta per status, ilustrasi, dan latar. Ikon PWA ikut disimpan untuk offline; ilustrasi besar hanya di halaman web.
 - **README lengkap** dengan diagram arsitektur, cara instalasi, akun demo, dan screenshot di `docs/screenshots/`.
 
 ### Kenapa dibuat begini
@@ -225,6 +226,7 @@ Format per milestone:
 | HP Android sungguhan + server live | **Belum**: menunggu hosting (T0.6) |
 
 ### Pertanyaan juri yang mungkin + jawaban
+0. **Apakah gambar-gambar ini membuat aplikasi berat di HP?** — Tidak untuk aplikasi petugas: PWA hanya memakai ikon SVG kecil (±0,5 KB per ikon) yang disimpan service worker agar tampil saat offline. Ilustrasi WebP (50–190 KB) hanya ada di halaman web seperti Tentang dan halaman masuk, sudah diperkecil, dan tidak ikut diunduh oleh aplikasi offline.
 1. **Kenapa akun tidak bisa dihapus?** — Akun itu punya riwayat laporan, stok, atau klaim. Riwayat posko adalah catatan bencana yang tidak boleh hilang, jadi database menolak penghapusan (foreign key *restrict*). Akun tanpa riwayat tetap bisa dihapus.
 2. **Bagaimana kalau juri mengacak-acak data saat mencoba?** — Kami menjalankan `php artisan demo:reset`. Data posko kembali seperti awal, akun yang dibuat juri dihapus, dan akun demo tetap bisa dipakai.
 3. **Kenapa tidak ada "lupa kata sandi"?** — Fitur itu butuh layanan pengiriman email, dan versi lomba belum memakainya. Kodenya masih ada dan dinyalakan lewat `config/fortify.php`, alasannya tercatat di `docs/DECISIONS.md`.
