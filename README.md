@@ -33,6 +33,14 @@ Rakan Posko (bahasa Aceh: *kawan posko*) menjawab tiga masalah itu:
 | 📊 Dasbor koordinator | Ringkasan wilayah, posko kritis & tidak melapor > 24 jam, verifikasi posko baru |
 | 📍 Daftarkan posko | Relawan mendaftarkan posko baru (pilih titik di peta / GPS) lalu menjadi petugasnya |
 
+## Tampilan
+
+| Peta publik | Aplikasi posko (offline) | Dasbor koordinator |
+|---|---|---|
+| <img src="docs/screenshots/02-peta-hp.png" width="220" alt="Peta posko di HP"> | <img src="docs/screenshots/08a-pwa-lapor-offline-hp.png" width="220" alt="Lapor pengungsi saat offline"> | <img src="docs/screenshots/09-dasbor-koordinator-desktop.png" width="380" alt="Dasbor koordinator"> |
+
+Screenshot lengkap (HP & desktop) ada di [`docs/screenshots/`](docs/screenshots/).
+
 ## Tech Stack
 
 Laravel 13 · PHP 8.3+ · Inertia 3 · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui · Laravel Fortify & Sanctum · vite-plugin-pwa (Workbox) · Dexie.js (IndexedDB) · zod · Leaflet + OpenStreetMap · SQLite (lokal) / MySQL 8 (produksi) · Pest · PHPStan (Larastan level 7) · Pint
