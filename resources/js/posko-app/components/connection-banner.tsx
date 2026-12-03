@@ -14,8 +14,8 @@ export function ConnectionBanner({ online }: Props) {
             role="status"
             aria-live="polite"
             className={`flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white ${
-                // green-700 / gray-600: kontras teks putih ≥ 4.5:1 (NF5)
-                online ? 'bg-green-700' : 'bg-gray-600'
+                // primary / gray-600: kontras teks putih ≥ 4.5:1 (NF5)
+                online ? 'bg-primary' : 'bg-gray-600'
             }`}
         >
             <img

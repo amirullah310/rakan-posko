@@ -26,7 +26,7 @@ export function ItemIcon({
             width={32}
             height={32}
             className={cn(
-                'size-9 shrink-0 rounded-md bg-teal-50 p-1 dark:bg-teal-950/40',
+                'size-9 shrink-0 rounded-md bg-accent p-1',
                 className,
             )}
         />

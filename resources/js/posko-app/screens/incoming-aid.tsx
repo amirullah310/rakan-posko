@@ -95,7 +95,7 @@ function PledgeCard({
                         aria-hidden
                         width={40}
                         height={40}
-                        className="size-10 shrink-0 rounded-lg bg-teal-50 p-1"
+                        className="bg-sky size-10 shrink-0 rounded-lg p-1"
                     />
                 ) : null}
                 <span>
