@@ -56,6 +56,10 @@ export async function login(email: string, password: string): Promise<void> {
         await setMeta('last_email', email);
     });
 
+    // Minta browser tidak menghapus IndexedDB saat memori HP penuh, agar data
+    // "menunggu sinyal" tidak hilang. Hasilnya tidak wajib (browser boleh menolak).
+    void navigator.storage?.persist?.();
+
     await bootstrap();
 }
 

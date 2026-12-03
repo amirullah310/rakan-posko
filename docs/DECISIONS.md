@@ -181,3 +181,6 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Pengantar di atas peta** untuk pengunjung yang belum masuk, bisa ditutup (disimpan di `localStorage`).
 - **Semua halaman auth & pengaturan berbahasa Indonesia**, termasuk 2FA dan passkey. Kedua fitur keamanan bawaan starter kit dipertahankan (bermanfaat untuk akun koordinator) daripada dihapus dengan risiko merusak model & migrasi.
 - **File starter kit yang tidak dipakai dihapus** (layout header alternatif, layout auth split/card, `placeholder-pattern`) agar kode yang dinilai hanya kode yang berjalan.
+
+## 2026-12-03 — Penyimpanan persistent di PWA
+- **PWA memanggil `navigator.storage.persist()` setelah login.** Tanpa ini browser boleh menghapus IndexedDB saat memori HP hampir penuh, sehingga data "menunggu sinyal" bisa hilang diam-diam. Hasilnya tidak diwajibkan (browser boleh menolak); pengamanan utama tetap jumlah "menunggu sinyal" yang selalu terlihat.
