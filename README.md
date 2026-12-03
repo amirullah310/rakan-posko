@@ -1,91 +1,180 @@
 # Rakan Posko
 
-**Offline-first disaster aid coordination** — platform koordinasi kebutuhan posko pengungsian yang tetap berfungsi tanpa sinyal.
+**Offline-first disaster aid coordination**: platform koordinasi kebutuhan posko pengungsian yang tetap berfungsi tanpa sinyal.
 
-> Karya Tim **KomitPNL** (Politeknik Negeri Lhokseumawe) untuk IT Competition 2026 — cabang Web Development, subtema Pelayanan Publik.
+> Karya Tim **KomitPNL** (Politeknik Negeri Lhokseumawe) untuk IT Competition 2026, cabang Web Development, subtema Pelayanan Publik.
 
 🔗 **Live demo:** [diisi] · 🎬 **Video demo:** [diisi] · 📄 **Proposal:** [diisi]
+
+> ⚠️ **Semua data di aplikasi ini adalah data contoh fiktif.** Nama posko dan gampong ("Gampong Contoh 1", dst.), titik lokasi, jumlah pengungsi, stok, klaim, dan akun dibuat untuk demonstrasi. Nama kabupaten/kecamatan memakai wilayah sebenarnya di sekitar Lhokseumawe dan Aceh Utara agar mudah dibayangkan, tetapi titiknya hanya perkiraan kasar.
 
 ---
 
 ## Latar Belakang
 
-Banjir dan longsor akhir November 2025 membuat ratusan ribu warga Aceh mengungsi. Bantuan datang dari banyak pihak, tetapi tidak merata: menumpuk di posko yang mudah dijangkau, sementara posko lain kekurangan. Pendataan hanya per KK sehingga kebutuhan bayi dan ibu hamil tidak terhitung, dan jaringan internet mati hampir dua pekan sehingga laporan dari posko tidak terkirim.
+Banjir dan longsor akhir November 2025 membuat banyak warga Aceh mengungsi. Bantuan datang dari banyak pihak, tetapi tidak merata: menumpuk di posko yang mudah dijangkau, sementara posko lain kekurangan. Pendataan hanya per KK sehingga kebutuhan bayi dan ibu hamil tidak terhitung, dan jaringan internet sempat mati berhari-hari sehingga laporan dari posko tidak terkirim.
 
-Rakan Posko (bahasa Aceh: *kawan posko*) menjawab tiga masalah itu.
+Rakan Posko (bahasa Aceh: *kawan posko*) menjawab tiga masalah itu:
+
+| Masalah | Jawaban Rakan Posko |
+|---|---|
+| Bantuan ada, tetapi tidak sampai ke posko yang membutuhkan | Peta publik kekurangan tiap posko; klaim relawan langsung mengurangi kekurangan sehingga tidak ada pengiriman berlebih |
+| Kebutuhan kelompok rentan tidak terhitung | Petugas melapor jumlah pengungsi **per kategori** (bayi, balita, ibu hamil, lansia, …); kebutuhan dihitung dari situ |
+| Aplikasi mati saat sinyal mati | Aplikasi petugas bekerja **offline**; data terkirim otomatis saat sinyal kembali, tanpa data ganda |
 
 ## Fitur
 
 | Fitur | Penjelasan |
 |---|---|
-| 📴 Laporan posko offline | Petugas melapor komposisi pengungsi & stok dari HP; data terkirim otomatis saat sinyal kembali |
-| 🧮 Hitung kebutuhan otomatis | Kekurangan per barang untuk 3 hari dihitung dari jumlah pengungsi per kategori |
-| 🗺️ Peta kebutuhan | Semua posko berwarna merah/kuning/hijau, diperbarui tiap 10 detik |
-| 🤝 Klaim & lacak bantuan | Relawan mengklaim barang spesifik; bantuan dilacak sampai diterima; tidak ada pengiriman berlebih |
-| 📊 Dashboard koordinator | Posko kritis, posko yang tidak melapor > 24 jam, verifikasi posko baru |
+| 📴 Laporan posko offline | PWA petugas: lapor pengungsi, catat stok, konfirmasi bantuan diterima, semuanya bisa tanpa sinyal |
+| 🧮 Hitung kebutuhan otomatis | Kebutuhan 3 hari per barang dari jumlah pengungsi per kategori; status posko merah/kuning/hijau |
+| 🗺️ Peta kebutuhan | Semua posko terverifikasi, diperbarui tiap 10 detik, nyaman di layar 360 px |
+| 🤝 Klaim & lacak bantuan | Relawan klaim barang → tandai dikirim → posko konfirmasi diterima → stok bertambah otomatis |
+| 📊 Dasbor koordinator | Ringkasan wilayah, posko kritis & tidak melapor > 24 jam, verifikasi posko baru |
+| 📍 Daftarkan posko | Relawan mendaftarkan posko baru (pilih titik di peta / GPS) lalu menjadi petugasnya |
 
 ## Tech Stack
 
-Laravel 13 · PHP 8.4 · Inertia · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Laravel Sanctum · vite-plugin-pwa (Workbox) · Dexie.js (IndexedDB) · Leaflet + OpenStreetMap · MySQL 8 · Pest
+Laravel 13 · PHP 8.3+ · Inertia 3 · React 19 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui · Laravel Fortify & Sanctum · vite-plugin-pwa (Workbox) · Dexie.js (IndexedDB) · zod · Leaflet + OpenStreetMap · SQLite (lokal) / MySQL 8 (produksi) · Pest · PHPStan (Larastan level 7) · Pint
 
 ## Arsitektur
 
-[sisipkan gambar arsitektur: `docs/architecture.png`]
+```mermaid
+flowchart LR
+    subgraph HP["HP petugas posko (bisa offline)"]
+        PWA["PWA React<br/>(resources/js/posko-app)"]
+        IDB[("IndexedDB<br/>outbox + cache")]
+        SW["Service worker<br/>(cache aplikasi)"]
+        PWA <--> IDB
+        SW -.-> PWA
+    end
 
-- **PWA petugas posko** (React SPA + service worker + IndexedDB) → `POST /api/v1/sync` (idempoten per UUID)
-- **Web relawan & koordinator** (Inertia + React + Leaflet)
-- **`NeedCalculator`**: satu-satunya tempat perhitungan kebutuhan, diuji dengan unit test
-- Laporan & stok **append-only** → bebas konflik saat banyak perangkat offline
+    subgraph Web["Browser relawan & koordinator"]
+        Inertia["Halaman Inertia + React<br/>peta Leaflet"]
+    end
 
-Penjelasan lengkap: [`docs/PRD.md`](docs/PRD.md).
+    subgraph Server["Laravel"]
+        Sync["SyncService<br/>(idempoten per UUID)"]
+        Pledge["PledgeService<br/>(lockForUpdate)"]
+        Repo["PoskoNeedsRepository"]
+        Calc["NeedCalculator<br/>(fungsi murni)"]
+        DB[("Database<br/>laporan & stok append-only")]
+        Sync --> Repo
+        Pledge --> Repo
+        Repo --> Calc
+        Repo --> DB
+    end
+
+    IDB -- "POST /api/v1/sync<br/>(token Sanctum)" --> Sync
+    Inertia -- "klaim, verifikasi" --> Pledge
+    Inertia -- "GET /api/v1/map/poskos<br/>tiap 10 detik" --> DB
+```
+
+- **PWA petugas** menyimpan setiap laporan/stok/konfirmasi di IndexedDB dengan UUID, lalu mengirimnya ke `POST /api/v1/sync` saat online. Server mengabaikan UUID yang sudah pernah diterima, jadi kiriman ulang tidak membuat data ganda.
+- **`NeedCalculator`** adalah satu-satunya tempat perhitungan kebutuhan: kelas murni tanpa query DB dan tanpa `now()`, sehingga mudah diuji.
+- **Laporan dan stok append-only** (tidak pernah diubah/dihapus). Stok = jumlah semua pergerakan, sehingga urutan data yang datang dari banyak HP offline tidak berpengaruh.
+- **Klaim bantuan** memakai transaksi + `lockForUpdate`, jadi dua relawan yang mengklaim bersamaan tidak bisa melebihi kekurangan.
+
+Penjelasan lengkap: [`docs/PRD.md`](docs/PRD.md) · keputusan teknis: [`docs/DECISIONS.md`](docs/DECISIONS.md) · catatan belajar tim: [`docs/LEARNING.md`](docs/LEARNING.md).
 
 ## Instalasi Lokal
 
-Prasyarat: PHP 8.4, Composer, Node.js 22, (opsional) MySQL 8.
+Prasyarat: **PHP 8.3+** (ekstensi bawaan Laravel, termasuk `pdo_sqlite`), **Composer 2**, **Node.js 22+**.
 
 ```bash
-git clone [URL_REPO] rakan-posko
+git clone https://github.com/amirullah310/rakan-posko.git
 cd rakan-posko
+composer run setup     # install PHP & JS, .env, APP_KEY, database SQLite + data demo, build aset
+php artisan serve
+```
+
+Buka http://localhost:8000.
+
+<details>
+<summary>Langkah manual (setara dengan <code>composer run setup</code>)</summary>
+
+```bash
 composer install
 npm install
-cp .env.example .env
+cp .env.example .env            # Windows PowerShell: copy .env.example .env
 php artisan key:generate
-touch database/database.sqlite      # atau atur DB_* untuk MySQL di .env
-php artisan migrate --seed
+php artisan migrate --seed      # membuat database/database.sqlite bila belum ada
 npm run build
 php artisan serve
 ```
 
-Buka http://localhost:8000. Untuk mode pengembangan: `composer run dev`.
+Untuk MySQL: ubah `DB_CONNECTION=mysql` dan `DB_*` di `.env` sebelum `migrate`.
+</details>
 
-> Uji fitur offline memakai build produksi (`npm run build` + `php artisan serve`), lalu Chrome DevTools → Network → Offline di halaman `/posko-app`.
+Mode pengembangan (hot reload): `composer run dev`.
+
+### Menguji mode offline
+
+Service worker hanya aktif di **build produksi** (`npm run build` + `php artisan serve`), bukan di `composer run dev`.
+
+1. Buka http://localhost:8000/posko-app di Chrome, masuk sebagai petugas (tombol **"Isi akun petugas demo"**).
+2. DevTools → **Network → Offline**, lalu muat ulang halaman: aplikasi tetap terbuka.
+3. Lapor pengungsi / catat stok / konfirmasi bantuan → muncul "menunggu sinyal".
+4. Kembalikan ke **Online** → data terkirim otomatis; peta di tab lain berubah dalam ≤ 10 detik.
 
 ## Akun Demo
 
-| Peran | Email | Password |
+Kata sandi semua akun demo = nilai `DEMO_PASSWORD` di `.env` (bawaan: `password`). Bila `DEMO_MODE=true`, halaman masuk menampilkan tombol masuk cepat untuk setiap peran.
+
+| Peran | Email | Untuk mencoba |
 |---|---|---|
-| Koordinator | koordinator@rakanposko.test | [lihat `DEMO_PASSWORD`] |
-| Petugas posko | posko@rakanposko.test | [lihat `DEMO_PASSWORD`] |
-| Relawan | relawan@rakanposko.test | [lihat `DEMO_PASSWORD`] |
+| Koordinator | koordinator@rakanposko.test | Dasbor wilayah, verifikasi posko, riwayat posko |
+| Petugas posko | posko@rakanposko.test | `/posko-app`: lapor offline, stok, konfirmasi bantuan |
+| Relawan | relawan@rakanposko.test | `/kebutuhan`: klaim bantuan, "Klaim saya" |
+| Relawan 2 | relawan2@rakanposko.test | Relawan kedua dengan klaim demo |
+
+Mengembalikan data demo sebelum presentasi (akun demo & login HP petugas tetap berlaku):
+
+```bash
+php artisan demo:reset          # di production: php artisan demo:reset --force
+```
+
+> Versi lomba belum memakai layanan email, sehingga **verifikasi email dan lupa kata sandi dimatikan** (lihat `config/fortify.php` dan `docs/DECISIONS.md`). Akun baru langsung bisa dipakai.
+
+## Perintah Penting
+
+| Perintah | Kegunaan |
+|---|---|
+| `php artisan demo:reset` | Kembalikan data demo (posko, laporan, stok, klaim) |
+| `php artisan posko:recalculate` | Hitung ulang kebutuhan & status semua posko (terjadwal tiap 15 menit) |
+| `php artisan pledges:expire` | Batalkan klaim "diklaim" > 48 jam (terjadwal tiap jam) |
+| `php artisan schedule:work` | Menjalankan jadwal di lokal (di server: cron `schedule:run` tiap menit) |
 
 ## Pengujian
 
 ```bash
-php artisan test
-vendor/bin/pint --test
+php artisan test                                        # Pest: unit + feature
+vendor/bin/pint --test                                  # gaya kode PHP
+vendor/bin/phpstan analyse --memory-limit=1G            # analisis statis (level 7)
+npm run build && npm run types:check && npm run check   # build, TypeScript, lint & format
 ```
 
-[diisi: jumlah test & cakupan utama]
+**225 test** (1.083 assertion). 14 di antaranya test bawaan starter kit untuk verifikasi email & reset kata sandi yang otomatis dilewati karena fiturnya dimatikan. Cakupan utama:
+
+- `NeedCalculatorTest`: perhitungan kebutuhan, pembulatan, urutan aturan status (merah/kuning/hijau/tidak melapor)
+- `SyncTest`: sinkronisasi idempoten, duplikat, data tidak valid, jam HP yang melenceng, konfirmasi bantuan
+- `PledgeServiceTest` / `PledgeFlowTest`: klaim tidak melebihi kekurangan, alur status, kedaluwarsa 48 jam
+- `PoskoRegistrationTest`, `CoordinatorTest`, `MapApiTest`, `AccountTest`, `DemoResetTest`, …
 
 ## Struktur Folder Penting
 
 ```
-app/Services/NeedCalculator.php     # logika hitung kebutuhan & status posko
-app/Services/SyncService.php        # sinkronisasi idempoten dari PWA
-app/Services/PledgeService.php      # klaim bantuan dengan penguncian
-resources/js/posko-app/             # PWA petugas posko (offline)
-resources/js/pages/                 # halaman Inertia
-docs/                               # PRD, keputusan teknis, catatan belajar
+app/Services/NeedCalculator.php        # logika hitung kebutuhan & status posko (murni)
+app/Services/PoskoNeedsRepository.php  # ambil data → NeedCalculator → simpan hasil
+app/Services/SyncService.php           # sinkronisasi idempoten dari PWA
+app/Services/PledgeService.php         # klaim bantuan dengan penguncian baris
+app/Policies/                          # aturan hak akses (PoskoPolicy, PledgePolicy)
+app/Enums/                             # status, peran, kategori (PHP enum)
+resources/js/posko-app/                # PWA petugas posko (offline, tanpa Inertia)
+resources/js/pages/                    # halaman Inertia (peta, kebutuhan, koordinator, …)
+resources/js/lib/status.ts             # satu-satunya sumber warna/label/ikon status
+database/seeders/                      # katalog barang + data demo fiktif
+docs/                                  # PRD, keputusan teknis, catatan belajar
 ```
 
 ## Tim KomitPNL
@@ -100,4 +189,4 @@ Politeknik Negeri Lhokseumawe · 2026
 
 ## Lisensi
 
-MIT
+MIT · Peta © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright)
