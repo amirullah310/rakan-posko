@@ -53,7 +53,6 @@ export function OfflineBand() {
                     <SectionHeading
                         id="offline-title"
                         tone="inverse"
-                        eyebrow="Aplikasi petugas posko"
                         title={
                             <>
                                 Sinyal putus?{' '}

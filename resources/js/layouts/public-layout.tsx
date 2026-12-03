@@ -14,8 +14,11 @@ interface NavItem {
     /** Label pendek untuk layar sempit (360 px). */
     short?: string;
     href: string;
-    /** Disembunyikan di layar sempit (tetap ada tautannya di footer halaman depan & bawah daftar posko). */
-    wideOnly?: boolean;
+    /**
+     * Lebar layar minimum agar tampil. Di HP, "Beranda" diwakili logo dan
+     * "Tentang" ada di footer halaman depan & bawah daftar posko.
+     */
+    from?: 'sm' | 'md';
 }
 
 /**
@@ -28,6 +31,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     const { isCurrentUrl } = useCurrentUrl();
 
     const items: NavItem[] = [
+        { label: 'Beranda', href: home().url, from: 'sm' },
         { label: 'Peta', href: map().url },
         { label: 'Kebutuhan', href: needsIndex().url },
         ...(auth.can.claim
@@ -39,7 +43,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                   },
               ]
             : []),
-        { label: 'Tentang', href: about().url, wideOnly: true },
+        { label: 'Tentang', href: about().url, from: 'md' },
     ];
 
     return (
@@ -74,7 +78,9 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                     className={cn(
                                         'rounded-full px-2.5 py-2 font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-foreground sm:px-3.5',
                                         current && 'bg-accent text-foreground',
-                                        item.wideOnly &&
+                                        item.from === 'sm' &&
+                                            'hidden sm:inline-block',
+                                        item.from === 'md' &&
                                             'hidden md:inline-block',
                                     )}
                                 >

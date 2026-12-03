@@ -35,7 +35,6 @@ interface ItemStandard {
 }
 
 const PROBLEMS: {
-    code: string;
     problem: string;
     detail: string;
     solution: string;
@@ -43,7 +42,6 @@ const PROBLEMS: {
     image: string;
 }[] = [
     {
-        code: 'Masalah 1',
         problem: 'Bantuan ada, tetapi tidak sampai',
         detail: 'Bantuan menumpuk di titik yang mudah dijangkau, sementara posko lain kekurangan.',
         solution:
@@ -51,7 +49,6 @@ const PROBLEMS: {
         image: pengirimanRelawan,
     },
     {
-        code: 'Masalah 2',
         problem: 'Kebutuhan kelompok rentan tidak terhitung',
         detail: 'Pendataan per kepala keluarga tidak memperlihatkan berapa bayi, balita, ibu hamil, dan lansia di posko.',
         solution:
@@ -59,7 +56,6 @@ const PROBLEMS: {
         image: layananInklusif,
     },
     {
-        code: 'Masalah 3',
         problem: 'Aplikasi mati saat sinyal mati',
         detail: 'Saat banjir, listrik dan jaringan seluler bisa putus berhari-hari. Formulir online tidak bisa dikirim.',
         solution:
@@ -145,7 +141,7 @@ export default function About({ items }: { items: ItemStandard[] }) {
                     <ol className="grid gap-4 md:grid-cols-3">
                         {PROBLEMS.map((p) => (
                             <li
-                                key={p.code}
+                                key={p.problem}
                                 className="flex flex-col gap-3 overflow-hidden rounded-lg border p-4 pt-0"
                             >
                                 <img
@@ -157,9 +153,6 @@ export default function About({ items }: { items: ItemStandard[] }) {
                                     loading="lazy"
                                     className="-mx-4 aspect-[3/2] w-[calc(100%+2rem)] max-w-none bg-[#eef3e8] object-contain"
                                 />
-                                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                                    {p.code}
-                                </p>
                                 <h3 className="font-semibold">{p.problem}</h3>
                                 <p className="text-sm text-muted-foreground">
                                     {p.detail}

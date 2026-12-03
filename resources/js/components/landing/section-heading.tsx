@@ -2,11 +2,10 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Judul bagian halaman depan: label kecil + judul serif besar.
+ * Judul bagian halaman depan: judul serif besar + deskripsi.
  * Bagian judul yang ditekankan ditulis miring lewat <Em>.
  */
 export function SectionHeading({
-    eyebrow,
     title,
     description,
     align = 'left',
@@ -14,7 +13,6 @@ export function SectionHeading({
     id,
     className,
 }: {
-    eyebrow: string;
     title: ReactNode;
     description?: ReactNode;
     align?: 'left' | 'center';
@@ -30,15 +28,6 @@ export function SectionHeading({
                 className,
             )}
         >
-            <p
-                className={cn(
-                    'flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase',
-                    tone === 'inverse' ? 'text-[#9de8d5]' : 'text-primary',
-                )}
-            >
-                <span aria-hidden className="h-px w-6 bg-current opacity-60" />
-                {eyebrow}
-            </p>
             <h2
                 id={id}
                 className="max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-5xl"

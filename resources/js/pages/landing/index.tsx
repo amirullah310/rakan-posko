@@ -107,7 +107,6 @@ export default function Landing({
                 >
                     <SectionHeading
                         id="faq-title"
-                        eyebrow="Pertanyaan umum"
                         title={
                             <>
                                 Yang sering <Em>ditanyakan</Em>
@@ -153,17 +152,10 @@ function Hero() {
             {/* langit dibuat lebih terang agar judul navy tetap kontras */}
             <div
                 aria-hidden
-                className="absolute inset-0 -z-10 bg-gradient-to-b from-[#fbf8ef]/90 via-[#fbf8ef]/65 via-55% to-transparent"
+                className="absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/65 via-55% to-transparent"
             />
 
             <div className="mx-auto flex min-h-[38rem] max-w-4xl flex-col items-center px-5 pt-16 pb-44 text-center text-[#10364a] sm:min-h-[44rem] sm:pt-24 sm:pb-56">
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#10364a]/15 bg-white/70 px-3.5 py-1.5 text-xs font-medium backdrop-blur">
-                    <span
-                        aria-hidden
-                        className="size-1.5 rounded-full bg-[#0f766e]"
-                    />
-                    Koordinasi bantuan banjir · Aceh
-                </p>
                 <h1
                     id="hero-title"
                     className="font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"
@@ -205,7 +197,6 @@ function ProblemSection() {
             <div className="lg:sticky lg:top-28 lg:self-start">
                 <SectionHeading
                     id="problem-title"
-                    eyebrow="Berangkat dari banjir Aceh 2025"
                     title={
                         <>
                             Bantuan ada. Yang sering hilang adalah{' '}
@@ -241,7 +232,6 @@ function HowItWorks() {
             <SectionHeading
                 id="how-title"
                 align="center"
-                eyebrow="Cara kerja"
                 title={
                     <>
                         Dari laporan pertama sampai <Em>bantuan tiba</Em>
@@ -321,7 +311,6 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading
                     id="roles-title"
-                    eyebrow="Untuk siapa"
                     title={
                         <>
                             Satu peta, <Em>tiga peran</Em>
@@ -396,7 +385,6 @@ function UrgentNeeds({
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading
                     id="urgent-title"
-                    eyebrow="Dibutuhkan sekarang"
                     title={
                         <>
                             Barang yang paling <Em>ditunggu</Em> posko

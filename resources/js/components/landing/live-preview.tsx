@@ -48,11 +48,7 @@ export function LivePreview({
                     <h2 id="preview-title" className="font-semibold">
                         Ringkasan wilayah hari ini
                     </h2>
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <span
-                            aria-hidden
-                            className="size-1.5 animate-pulse rounded-full bg-primary"
-                        />
+                    <p className="text-xs text-muted-foreground">
                         Data langsung dari laporan posko · data contoh
                     </p>
                 </div>
@@ -90,7 +86,7 @@ export function LivePreview({
                 </div>
 
                 <div className="flex min-w-0 flex-col">
-                    <p className="px-4 pt-4 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:px-6">
+                    <p className="px-4 pt-4 text-sm font-semibold sm:px-6">
                         Paling mendesak
                     </p>
                     <ul className="flex flex-col divide-y">

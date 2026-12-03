@@ -71,25 +71,25 @@
 }
 
 :root {
-    /* Palet dari paket aset visual tim: gading, biru petrol, teal posko. */
-    --background: #fbf8ef;
+    /* Latar putih bersih; biru petrol & teal posko dari paket aset visual tim. */
+    --background: #ffffff;
     --foreground: #10364a;
-    --card: #fffdf8;
+    --card: #ffffff;
     --card-foreground: #10364a;
-    --popover: #fffdf8;
+    --popover: #ffffff;
     --popover-foreground: #10364a;
     --primary: #0f766e;
     --primary-foreground: #ffffff;
-    --secondary: #f1eee2;
+    --secondary: #f3f5f5;
     --secondary-foreground: #10364a;
-    --muted: #f2efe4;
+    --muted: #f3f5f5;
     --muted-foreground: #56696f;
-    --accent: #ebe7d8;
+    --accent: #edf2f1;
     --accent-foreground: #10364a;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: #e3ddcb;
-    --input: #d6cfba;
+    --border: #e4e8e8;
+    --input: #d3dada;
     --ring: #0f766e;
     --chart-1: #0f766e;
     --chart-2: #86d8e3;
@@ -97,11 +97,11 @@
     --chart-4: #f4a45f;
     --chart-5: #62a977;
     --radius: 0.75rem;
-    --sidebar: #f6f2e5;
+    --sidebar: #f8faf9;
     --sidebar-foreground: #10364a;
     --sidebar-primary: #0f766e;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #ebe6d5;
+    --sidebar-accent: #edf2f1;
     --sidebar-accent-foreground: #10364a;
     --sidebar-border: #e3ddcb;
     --sidebar-ring: #0f766e;
