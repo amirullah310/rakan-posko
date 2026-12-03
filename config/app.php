@@ -78,6 +78,12 @@ return [
     'demo_password' => env('DEMO_PASSWORD', 'password'),
 
     /*
+    | Mode demo lomba: halaman masuk menampilkan akun demo + password-nya.
+    | Matikan (false) bila aplikasi dipakai sungguhan.
+    */
+    'demo_mode' => (bool) env('DEMO_MODE', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------

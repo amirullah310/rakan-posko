@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
@@ -32,6 +33,8 @@ class CreateNewUser implements CreatesNewUsers
             'email' => $input['email'],
             'phone' => filled($input['phone'] ?? null) ? $input['phone'] : null,
             'password' => $input['password'],
+            // registrasi publik selalu relawan (PRD §3); petugas lewat "Daftarkan Posko"
+            'role' => UserRole::Relawan,
         ]);
     }
 }

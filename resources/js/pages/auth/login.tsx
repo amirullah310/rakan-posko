@@ -1,5 +1,7 @@
 import { Form, Head } from '@inertiajs/react';
+import { useRef } from 'react';
 import InputError from '@/components/input-error';
+import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -9,20 +11,43 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
-import { request } from '@/routes/password';
-import PasskeyVerify from '@/components/passkey-verify';
+
+interface DemoInfo {
+    password: string;
+    accounts: { email: string; label: string; hint: string }[];
+}
 
 type Props = {
     status?: string;
-    canResetPassword: boolean;
+    /** Hanya ada bila DEMO_MODE=true (versi lomba). */
+    demo: DemoInfo | null;
 };
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({ status, demo }: Props) {
+    const emailRef = useRef<HTMLInputElement>(null);
+    const passwordRef = useRef<HTMLInputElement>(null);
+
+    const fillDemo = (email: string): void => {
+        if (!demo || !emailRef.current || !passwordRef.current) {
+            return;
+        }
+
+        emailRef.current.value = email;
+        passwordRef.current.value = demo.password;
+        passwordRef.current.form?.requestSubmit();
+    };
+
     return (
         <>
-            <Head title="Log in" />
+            <Head title="Masuk" />
 
             <PasskeyVerify />
+
+            {status && (
+                <p className="rounded-md bg-green-50 p-3 text-center text-sm font-medium text-green-800">
+                    {status}
+                </p>
+            )}
 
             <Form
                 {...store.form()}
@@ -33,8 +58,9 @@ export default function Login({ status, canResetPassword }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">Email</Label>
                                 <Input
+                                    ref={emailRef}
                                     id="email"
                                     type="email"
                                     name="email"
@@ -42,31 +68,20 @@ export default function Login({ status, canResetPassword }: Props) {
                                     autoFocus
                                     tabIndex={1}
                                     autoComplete="email"
-                                    placeholder="email@example.com"
+                                    placeholder="nama@contoh.id"
                                 />
                                 <InputError message={errors.email} />
                             </div>
 
                             <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
-                                    {canResetPassword && (
-                                        <TextLink
-                                            href={request()}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Forgot your password?
-                                        </TextLink>
-                                    )}
-                                </div>
+                                <Label htmlFor="password">Kata sandi</Label>
                                 <PasswordInput
+                                    ref={passwordRef}
                                     id="password"
                                     name="password"
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder="Password"
                                 />
                                 <InputError message={errors.password} />
                             </div>
@@ -77,41 +92,72 @@ export default function Login({ status, canResetPassword }: Props) {
                                     name="remember"
                                     tabIndex={3}
                                 />
-                                <Label htmlFor="remember">Remember me</Label>
+                                <Label htmlFor="remember">Ingat saya</Label>
                             </div>
 
                             <Button
                                 type="submit"
-                                className="mt-4 w-full"
+                                className="w-full"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
                             >
                                 {processing && <Spinner />}
-                                Log in
+                                Masuk
                             </Button>
                         </div>
 
-                        <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '}
+                        <p className="text-center text-sm text-muted-foreground">
+                            Belum punya akun?{' '}
                             <TextLink href={register()} tabIndex={5}>
-                                Sign up
+                                Daftar sebagai relawan
                             </TextLink>
-                        </div>
+                        </p>
                     </>
                 )}
             </Form>
 
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
+            {demo && (
+                <section
+                    aria-labelledby="demo-title"
+                    className="flex flex-col gap-3 rounded-lg border border-dashed p-4"
+                >
+                    <div>
+                        <h2 id="demo-title" className="text-sm font-semibold">
+                            Coba dengan akun demo
+                        </h2>
+                        <p className="text-xs text-muted-foreground">
+                            Data dan akun ini fiktif. Kata sandi semua akun:{' '}
+                            <code className="rounded bg-muted px-1 font-mono">
+                                {demo.password}
+                            </code>
+                        </p>
+                    </div>
+                    <ul className="flex flex-col gap-2">
+                        {demo.accounts.map((account) => (
+                            <li key={account.email}>
+                                <button
+                                    type="button"
+                                    onClick={() => fillDemo(account.email)}
+                                    className="flex w-full flex-col rounded-md border px-3 py-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                >
+                                    <span className="text-sm font-medium">
+                                        Masuk sebagai {account.label}
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                        {account.hint}
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             )}
         </>
     );
 }
 
 Login.layout = {
-    title: 'Log in to your account',
-    description: 'Enter your email and password below to log in',
+    title: 'Masuk ke Rakan Posko',
+    description: 'Untuk relawan, petugas posko, dan koordinator.',
 };

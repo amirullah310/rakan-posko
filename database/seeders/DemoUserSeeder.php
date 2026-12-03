@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Support\DemoAccounts;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -24,10 +25,9 @@ final class DemoUserSeeder extends Seeder
     {
         $password = Hash::make((string) config('app.demo_password'));
 
-        $this->upsert('koordinator@rakanposko.test', 'Koordinator Demo', UserRole::Koordinator, '081200000001', $password);
-        $this->upsert('posko@rakanposko.test', 'Petugas Posko Demo', UserRole::Petugas, '081200000002', $password);
-        $this->upsert('relawan@rakanposko.test', 'Relawan Demo', UserRole::Relawan, '081200000003', $password);
-        $this->upsert('relawan2@rakanposko.test', 'Komunitas Relawan Kampus', UserRole::Relawan, '081200000004', $password);
+        foreach (DemoAccounts::all() as $account) {
+            $this->upsert($account['email'], $account['name'], $account['role'], $account['phone'], $password);
+        }
 
         for ($n = 1; $n <= self::EXTRA_PETUGAS; $n++) {
             $this->upsert(

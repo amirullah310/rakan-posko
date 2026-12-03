@@ -162,8 +162,12 @@ return [
 
     'features' => [
         Features::registration(),
-        Features::resetPasswords(),
-        Features::emailVerification(),
+        // Versi lomba belum punya layanan pengirim email, jadi fitur yang
+        // bergantung pada email dimatikan (lihat docs/DECISIONS.md). Untuk
+        // menyalakan lagi: aktifkan dua baris ini + `implements MustVerifyEmail`
+        // di App\Models\User, lalu isi konfigurasi MAIL_* di .env.
+        // Features::resetPasswords(),
+        // Features::emailVerification(),
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,

@@ -1,36 +1,54 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 
+/** Layout halaman masuk/daftar: logo + nama aplikasi, kartu form, jalan pulang ke peta. */
 export default function AuthSimpleLayout({
     children,
     title,
     description,
 }: AuthLayoutProps) {
+    const { name } = usePage().props;
+
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
-            <div className="w-full max-w-sm">
-                <div className="flex flex-col gap-8">
-                    <div className="flex flex-col items-center gap-4">
+        <div className="flex min-h-svh flex-col bg-muted/40">
+            <div className="p-4">
+                <Link
+                    href={home()}
+                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                >
+                    <ArrowLeft aria-hidden className="size-4" />
+                    Kembali ke peta
+                </Link>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center px-4 pb-10 sm:justify-center">
+                <div className="flex w-full max-w-sm flex-col gap-6">
+                    <div className="flex flex-col items-center gap-3 text-center">
                         <Link
                             href={home()}
-                            className="flex flex-col items-center gap-2 font-medium"
+                            className="flex items-center gap-2 font-semibold"
                         >
-                            <div className="mb-1 flex h-9 w-9 items-center justify-center rounded-md">
-                                <AppLogoIcon className="size-9 fill-current text-[var(--foreground)] dark:text-white" />
-                            </div>
-                            <span className="sr-only">{title}</span>
+                            <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                                <AppLogoIcon className="size-7 fill-current" />
+                            </span>
+                            <span className="text-lg">{name}</span>
                         </Link>
-
-                        <div className="space-y-2 text-center">
-                            <h1 className="text-xl font-medium">{title}</h1>
-                            <p className="text-center text-sm text-muted-foreground">
-                                {description}
-                            </p>
+                        <div className="space-y-1">
+                            <h1 className="text-xl font-semibold">{title}</h1>
+                            {description && (
+                                <p className="text-sm text-muted-foreground">
+                                    {description}
+                                </p>
+                            )}
                         </div>
                     </div>
-                    {children}
+
+                    <div className="flex flex-col gap-6 rounded-xl border bg-background p-5 shadow-xs sm:p-6">
+                        {children}
+                    </div>
                 </div>
             </div>
         </div>
