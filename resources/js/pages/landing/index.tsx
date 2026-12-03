@@ -176,7 +176,7 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate -mt-16 min-h-[46rem] overflow-hidden bg-[#1e53e5] sm:-mt-[4.25rem] sm:min-h-[52rem] lg:min-h-[calc(50vw+12rem)]"
+            className="relative isolate -mt-16 min-h-[46rem] overflow-hidden bg-[#1e53e5] sm:-mt-[4.25rem] sm:min-h-[52rem] lg:min-h-[calc(50vw+12rem)] lg:bg-[linear-gradient(to_right,#1e53e5_0%,#1b52e8_50%,#1851ed_75%,#0d5ffc_90%,#0a70fd_100%)]"
         >
             {/* Langit kobalt polos (warna langit lukisan) menampung teks; lukisan
                 ditambatkan di bawah sehingga teks tidak pernah menimpa bukit atau
