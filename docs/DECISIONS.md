@@ -162,3 +162,22 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Standar kebutuhan diambil langsung dari tabel `items`** (`AboutController` + `ItemStandardResource`), bukan ditulis ulang di frontend: angka yang dijelaskan ke juri selalu sama dengan angka yang dihitung `NeedCalculator`. Item ber-`source_note` "ASUMSI" diberi label "Perkiraan".
 - **Pemberitahuan data contoh wajib tampil di bagian atas**: nama posko/gampong, titik, jumlah pengungsi, stok, klaim, dan akun adalah fiktif; kabupaten/kecamatan memakai nama wilayah sebenarnya dengan titik perkiraan kasar.
 - **Di HP, "Tentang" tidak masuk menu header** (tidak muat di 360 px); tautannya ada di bawah daftar posko pada peta. Di layar lebar & sidebar tetap ada di menu.
+
+## 2026-12-03 — Tanpa email untuk versi lomba
+- **Verifikasi email & lupa kata sandi dimatikan** (`config/fortify.php`, `User` tidak lagi `MustVerifyEmail`). Belum ada layanan pengirim email; tanpa ini akun baru tertahan di "verifikasi email" dan juri tidak bisa mencoba alur relawan. Middleware `verified` dibiarkan di rute (tidak berpengaruh) agar fitur mudah dinyalakan lagi: aktifkan dua baris di `config/fortify.php` + `implements MustVerifyEmail` + konfigurasi `MAIL_*`.
+- **Test bawaan starter kit untuk kedua fitur itu otomatis dilewati** (`skipUnlessFortifyHas`), bukan dihapus.
+- **Registrasi menyetel role `relawan` secara eksplisit**, tidak bergantung pada nilai default kolom.
+
+## 2026-12-03 — Hapus akun tidak boleh menghapus riwayat
+- **Bug yang ditemukan:** FK `reported_by`, `recorded_by`, `volunteer_id`, `sync_batches.user_id` memakai `cascadeOnDelete`, sehingga menghapus akun ikut menghapus laporan, stok, dan klaim (melanggar append-only).
+- **Perbaikan dua lapis:** FK diganti `restrictOnDelete` (database menolak) dan Gate `delete-account` hanya mengizinkan akun tanpa riwayat (`User::hasActivityHistory`), bukan koordinator. Halaman profil menjelaskan alasannya alih-alih menampilkan tombol yang pasti gagal.
+
+## 2026-12-03 — Mode demo & `demo:reset`
+- **`DEMO_MODE=true`** menampilkan akun demo (fiktif) + kata sandinya di halaman masuk web dan tombol "isi akun petugas demo" di PWA. Matikan untuk pemakaian sungguhan. Daftar akun ada di satu tempat: `App\Support\DemoAccounts` (dipakai seeder & halaman masuk).
+- **`demo:reset` tidak memakai `migrate:fresh`:** hanya mengosongkan tabel data posko (TRUNCATE agar ID kembali dari 1) dan menghapus akun uji coba (bukan `@rakanposko.test`). Akun demo dan token API tetap ada sehingga HP petugas yang sudah login & memasang PWA tidak perlu login ulang sebelum final (PRD §21). Di `production` wajib `--force`.
+
+## 2026-12-03 — Identitas visual & kerapian
+- **Logo:** pin lokasi berisi tenda posko, satu path SVG yang sama untuk logo web, favicon, dan ikon PWA (termasuk maskable dengan zona aman).
+- **Pengantar di atas peta** untuk pengunjung yang belum masuk, bisa ditutup (disimpan di `localStorage`).
+- **Semua halaman auth & pengaturan berbahasa Indonesia**, termasuk 2FA dan passkey. Kedua fitur keamanan bawaan starter kit dipertahankan (bermanfaat untuk akun koordinator) daripada dihapus dengan risiko merusak model & migrasi.
+- **File starter kit yang tidak dipakai dihapus** (layout header alternatif, layout auth split/card, `placeholder-pattern`) agar kode yang dinilai hanya kode yang berjalan.

@@ -45,11 +45,11 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 - [x] **T2.7** (A3) Halaman dashboard koordinator + halaman verifikasi. *(PRD §15.3)*
 - [x] **T2.8** (A1+A3) Alur "Daftarkan Posko" (`/poskos/create`, pilih titik di peta mini / geolokasi) + `PoskoRegistrationTest`. Redirect setelah login berdasarkan role. *(PRD §5 F0, §14)*
 - [x] **T2.9** (A3) Halaman Tentang (`/tentang`): masalah, solusi, arti nama.
-- [ ] **T2.10** (Semua) Uji di HP Android sungguhan + lebar 360 px semua halaman; perbaiki.
+- [ ] **T2.10** (Semua) Uji di HP Android sungguhan + lebar 360 px semua halaman; perbaiki. *(3 Des: 16 halaman dicek di 360 px & desktop via headless Edge — tanpa overflow, tanpa teks Inggris; uji HP sungguhan menunggu T0.6.)*
 
 ## M3 — Rapikan & kumpulkan (22–28 Des)
 
-- [ ] **T3.1** (A1) Command `demo:reset`. Seed final (nama/koordinat asli dari tim jika ada).
+- [x] **T3.1** (A1) Command `demo:reset`. Seed final (nama/koordinat asli dari tim jika ada). *(Tim tidak punya data asli → seed tetap fiktif & diberi label.)*
 - [ ] **T3.2** (Semua) Bug bash: jalankan checklist manual PRD §17.4. Lighthouse PWA installable lulus.
 - [ ] **T3.3** **24 Des — FEATURE FREEZE.** Setelah ini hanya perbaikan bug.
 - [ ] **T3.4** (A1) README final (lihat template `README.md`): deskripsi, fitur, tech stack, arsitektur, instalasi lokal langkah demi langkah, akun demo, cara menjalankan test, struktur folder, tim.
