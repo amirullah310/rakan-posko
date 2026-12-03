@@ -31,7 +31,7 @@ export default function AuthSimpleLayout({
                     height={1200}
                     className="absolute inset-0 size-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1c2650]/85 to-transparent p-8 pt-24 text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#19284f]/85 to-transparent p-8 pt-24 text-white">
                     <p className="max-w-sm text-xl leading-snug font-semibold">
                         Kawan posko pengungsian: lapor tanpa sinyal, bantuan
                         sampai ke yang paling membutuhkan.
@@ -57,8 +57,8 @@ export default function AuthSimpleLayout({
                                 href={home()}
                                 className="flex items-center gap-2 font-semibold"
                             >
-                                <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                                    <AppLogoIcon className="size-7 fill-current" />
+                                <span className="flex size-10 items-center justify-center rounded-lg bg-[#fff7e2]">
+                                    <AppLogoIcon className="size-8" />
                                 </span>
                                 <span className="text-lg">{name}</span>
                             </Link>

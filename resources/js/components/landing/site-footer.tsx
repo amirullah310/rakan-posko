@@ -37,11 +37,8 @@ export function SiteFooter({
                 <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr]">
                     <div className="flex flex-col gap-4">
                         <span className="flex items-center gap-2.5">
-                            <span className="flex size-10 items-center justify-center rounded-xl bg-white text-[#087f68]">
-                                <AppLogoIcon
-                                    className="size-7 fill-current"
-                                    accent="#ff7040"
-                                />
+                            <span className="flex size-10 items-center justify-center rounded-xl bg-[#fff7e2]">
+                                <AppLogoIcon className="size-8" />
                             </span>
                             <span className="font-display text-3xl">
                                 {name}

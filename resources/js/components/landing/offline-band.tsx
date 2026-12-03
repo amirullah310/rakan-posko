@@ -68,7 +68,7 @@ export function OfflineBand() {
                             title={
                                 <>
                                     Sinyal putus?{' '}
-                                    <em className="text-[#ffd44b] italic">
+                                    <em className="text-[#ffd049] italic">
                                         Laporan tetap jalan.
                                     </em>
                                 </>
@@ -104,7 +104,7 @@ export function OfflineBand() {
 
                         <Link
                             href={poskoApp()}
-                            className="w-fit rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#1c2650] transition-colors hover:bg-[#fff6dc]"
+                            className="w-fit rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#19284f] transition-colors hover:bg-[#fff7e2]"
                         >
                             Buka aplikasi posko
                         </Link>
@@ -122,9 +122,9 @@ function PendingCard() {
             aria-hidden
             className="flex max-w-sm items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
         >
-            <span className="relative flex size-10 items-center justify-center rounded-full bg-[#ff7040]/25">
-                <CloudOff className="size-5 text-[#ffd44b]" />
-                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-[#ff7040] text-[10px] font-bold text-white">
+            <span className="relative flex size-10 items-center justify-center rounded-full bg-[#f46c3d]/25">
+                <CloudOff className="size-5 text-[#ffd049]" />
+                <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-[#f46c3d] text-[10px] font-bold text-white">
                     3
                 </span>
             </span>

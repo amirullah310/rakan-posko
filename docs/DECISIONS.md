@@ -208,3 +208,11 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Ikon tambahan:** ikon lapangan (jembatan, radio) untuk tiga masalah, ikon peran (petugas, relawan, koordinator), ringkasan wilayah, saring peta, dokumen rekap.
 - **Tetap tidak dipakai:** ilustrasi `dapur-bersama` (gaya gambarnya berbeda dari ilustrasi lain) dan ikon yang belum punya fitur.
 - **Hero diganti `serah-terima-posko`** (percobaan, gambar dari tim): relawan, tenda, dan rumah panggung langsung menceritakan koordinasi bantuan. Langitnya biru pekat, jadi judul memakai teks putih (aksen pasir `#ffd494`) di tengah; kartu ringkasan hanya menumpuk sedikit agar orang di gambar tidak tertutup. `gampong-pagi` dibiarkan di repo bila ingin kembali.
+
+## 2026-12-03 — Seri Gotong Royong di branch development
+- **Branch:** `main` menyimpan tampilan "gampong pagi" yang stabil; `development` memakai seri aset Gotong Royong (paket aset tim). Perbaikan alur (mis. halaman akun aktif) dibawa ke keduanya.
+- **Logo "Lingkar Rakan":** tiga orang (hijau, biru, oranye) bergandengan membentuk lingkaran, sesuai arti *rakan* (kawan). Simbol di web memakai komponen `AppLogoIcon` di atas ubin krem `#fff7e2`; favicon dan ikon PWA dibuat dari `ikon-aplikasi.svg` paket logo (versi *maskable* diperkecil agar masuk zona aman).
+- **Palet mengikuti logo & ilustrasi:** hijau hutan `#087a69` (warna utama, teks putih ≥ 4.5:1), ultramarine `#234fd5`, oranye `#f46c3d`, emas `#ffd049`, aqua `#16bac3`, navy `#19284f`, dan krem `#fff7e2` untuk permukaan lembut. Warna status (merah/kuning/hijau/abu) tidak diubah karena punya arti tetap.
+- **Tanpa pola berulang:** latar kepala halaman memakai gambar adegan + kartu judul (`PageBanner`), pita lain memakai warna polos.
+- **Teks tidak menimpa ilustrasi:** di hero dan pita ajakan, teks diletakkan di "langit" polos berwarna sama dengan langit lukisan, lalu lukisan ditambatkan di bawahnya dengan gradasi tipis berwarna langit (bukan lapisan putih). Tata letak hero mengikuti versi `main`: kartu ringkasan menumpuk bagian bawah hero.
+- **Ikon:** ikon yang punya padanan memakai set Gotong Royong (mis. galon untuk air bersih, troli boks untuk stok, pikap untuk bantuan masuk, buku serah terima). Ikon tanpa padanan (barang bantuan, kelompok pengungsi, status koneksi, penanda peta) diwarnai ulang ke palet yang sama agar satu gaya.

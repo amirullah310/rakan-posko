@@ -1,4 +1,4 @@
-import airBersih from '../../images/ikon/logistik/air-bersih.svg';
+import airBersih from '../../images/gotong-royong/ikon/pangan/galon.svg';
 import beras from '../../images/ikon/logistik/beras.svg';
 import laukSiapSaji from '../../images/ikon/logistik/lauk-siap-saji.svg';
 import mpasi from '../../images/ikon/logistik/mpasi.svg';

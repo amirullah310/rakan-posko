@@ -55,7 +55,7 @@ export default defineConfig({
                 scope: '/',
                 display: 'standalone',
                 background_color: '#ffffff',
-                theme_color: '#087f68',
+                theme_color: '#087a69',
                 lang: 'id',
                 icons: [
                     {

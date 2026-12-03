@@ -80,7 +80,7 @@ export const PLEDGE_STATUS: Record<PledgeStatus, StatusMeta> = {
     diklaim: {
         label: 'Diklaim',
         description: 'Bantuan dijanjikan, belum dikirim',
-        color: '#087f68',
+        color: '#087a69',
         badgeClass: 'border border-primary bg-[#e6f4f1] text-[#065e4d]',
         icon: PackageCheck,
     },

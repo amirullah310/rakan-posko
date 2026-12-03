@@ -11,23 +11,23 @@
     --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 
     /* Palet seri Gotong Royong, sama dengan web utama (resources/css/app.css) */
-    --color-primary: #087f68; /* hijau hutan hujan; teks putih ≥ 4.5:1 */
-    --color-navy: #1c2650;
-    --color-sky: #e9effd;
-    --color-gold: #ffd44b;
+    --color-primary: #087a69; /* hijau hutan hujan; teks putih ≥ 4.5:1 */
+    --color-navy: #19284f;
+    --color-sky: #fff7e2;
+    --color-gold: #ffd049;
 
     /* Abu-abu bernuansa navy agar serasi dengan ilustrasi. Kontras yang dipakai
        untuk teks (600 ke atas) tetap ≥ 4.5:1 di atas putih. */
-    --color-gray-50: #f6f8fe;
+    --color-gray-50: #fcfaf4;
     --color-gray-100: #eef2fb;
-    --color-gray-200: #e1e6f2;
-    --color-gray-300: #cdd4e6;
+    --color-gray-200: #ebe6d8;
+    --color-gray-300: #d8d0bc;
     --color-gray-400: #9aa3c2;
     --color-gray-500: #6b7394;
     --color-gray-600: #525a7a;
     --color-gray-700: #3d4566;
     --color-gray-800: #2a3358;
-    --color-gray-900: #1c2650;
+    --color-gray-900: #19284f;
 
     --color-status-merah: #dc2626;
     --color-status-kuning: #d97706;
@@ -38,6 +38,6 @@
 html,
 body {
     background-color: #ffffff;
-    color: #1c2650;
+    color: #19284f;
     -webkit-tap-highlight-color: transparent;
 }

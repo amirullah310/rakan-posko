@@ -47,7 +47,7 @@ export function LivePreview({
                     aria-hidden
                     width={40}
                     height={40}
-                    className="size-10 rounded-xl bg-[#e9effd] p-1.5"
+                    className="size-10 rounded-xl bg-[#fff7e2] p-1.5"
                 />
                 <div className="min-w-[11rem] flex-1">
                     <h2 id="preview-title" className="font-semibold">

@@ -93,7 +93,7 @@ export default function Landing({
 
             <Hero />
 
-            <div className="relative z-10 mx-auto -mt-12 w-full max-w-6xl px-3 sm:-mt-16 sm:px-6">
+            <div className="relative z-10 mx-auto -mt-28 w-full max-w-6xl px-3 sm:-mt-40 sm:px-6">
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
@@ -101,7 +101,7 @@ export default function Landing({
                 <ProblemSection />
             </div>
 
-            <div className="bg-[#fff4d6] dark:bg-[#1a2450]">
+            <div className="bg-[#fff7e2] dark:bg-[#1a2450]">
                 <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
                     <HowItWorks />
                 </div>
@@ -176,44 +176,51 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate -mt-16 h-[calc(100svh+3rem)] min-h-[41rem] overflow-hidden sm:-mt-[4.25rem] sm:h-[calc(100svh+4rem)] sm:min-h-[44rem]"
+            className="relative isolate -mt-16 min-h-[46rem] overflow-hidden bg-[#1e53e5] sm:-mt-[4.25rem] sm:min-h-[52rem] lg:min-h-[56rem]"
         >
-            <img
-                src={dermagaPagi}
-                alt="Lukisan relawan berompi pelampung menyerahkan kardus bantuan dari perahu ke warga di dermaga kayu sebuah gampong di tepi sungai"
-                width={1774}
-                height={887}
-                fetchPriority="high"
-                className="absolute inset-0 -z-10 size-full object-cover object-[72%_bottom] lg:object-bottom"
-            />
+            {/* Langit kobalt polos (warna langit lukisan) menampung teks; lukisan
+                ditambatkan di bawah sehingga teks tidak pernah menimpa bukit atau
+                orang. Gradasi tipis berwarna langit menyambungkan tepi atas
+                lukisan, bukan lapisan putih. */}
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-[25rem] sm:h-[31rem] lg:h-[34rem]">
+                <img
+                    src={dermagaPagi}
+                    alt="Lukisan relawan berompi pelampung menyerahkan kardus bantuan dari perahu ke warga di dermaga kayu sebuah gampong di tepi sungai"
+                    width={1774}
+                    height={887}
+                    fetchPriority="high"
+                    className="size-full object-cover object-[70%_bottom] lg:object-bottom"
+                />
+                <div
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-[#1e53e5] to-transparent sm:h-32"
+                />
+            </div>
 
-            {/* Tanpa lapisan: judul putih di langit kobalt kosong di kiri atas
-                lukisan (memang disiapkan untuk judul). Bayangan teks tipis
-                hanya menjaga keterbacaan di atas bukit. */}
-            <div className="mx-auto flex max-w-6xl flex-col items-start px-5 pt-24 text-white [text-shadow:0_2px_18px_rgb(16_24_80/0.35)] sm:px-6 sm:pt-28 lg:pt-[max(6.5rem,11svh)]">
+            <div className="mx-auto flex max-w-6xl flex-col items-start px-5 pt-24 text-white sm:px-6 sm:pt-32 lg:pt-28">
                 <h1
                     id="hero-title"
-                    className="max-w-2xl font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]"
+                    className="max-w-3xl font-display text-[2.6rem] leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]"
                 >
                     Setiap posko terlihat, setiap bantuan{' '}
-                    <em className="text-[#ffd44b] italic">sampai.</em>
+                    <em className="text-[#ffd049] italic">sampai.</em>
                 </h1>
-                <p className="mt-5 max-w-lg text-base font-medium text-pretty text-white sm:text-lg">
+                <p className="mt-4 max-w-xl text-base font-medium text-pretty text-white/90 sm:mt-5 sm:text-lg">
                     Rakan Posko menghubungkan petugas posko pengungsian,
                     relawan, dan koordinator dalam satu peta kebutuhan, dan
                     tetap bekerja saat sinyal putus.
                 </p>
-                <div className="mt-7 flex flex-wrap gap-3 [text-shadow:none]">
+                <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
                     <Link
                         href={map()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087f68] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#066a57] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087a69] px-5 py-3 font-semibold text-white shadow-lg shadow-[#0d1a5c]/30 transition-colors hover:bg-[#066554] sm:px-6 sm:py-3.5"
                     >
                         Lihat peta posko
                         <ArrowRight aria-hidden className="size-4" />
                     </Link>
                     <Link
                         href={needsIndex()}
-                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#1c2650] transition-colors hover:bg-[#e9effd] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#19284f] transition-colors hover:bg-[#fff7e2] sm:px-6 sm:py-3.5"
                     >
                         Bantu penuhi kebutuhan
                     </Link>
@@ -261,7 +268,7 @@ function ProblemSection() {
                             aria-hidden
                             width={56}
                             height={56}
-                            className="row-span-2 size-14 rounded-2xl bg-[#e9effd] p-2"
+                            className="row-span-2 size-14 rounded-2xl bg-[#fff7e2] p-2"
                         />
                         <h3 className="text-xl font-semibold text-balance">
                             {p.title}
@@ -309,7 +316,7 @@ function HowItWorks() {
                                     aria-hidden
                                     width={32}
                                     height={32}
-                                    className="size-11 rounded-xl bg-[#e9effd] p-1.5"
+                                    className="size-11 rounded-xl bg-[#fff7e2] p-1.5"
                                 />
                                 <span className="font-display text-3xl text-muted-foreground/60">
                                     {i + 1}
@@ -405,7 +412,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                                     aria-hidden
                                     width={40}
                                     height={40}
-                                    className="size-10 rounded-xl bg-[#e9effd] p-1.5"
+                                    className="size-10 rounded-xl bg-[#fff7e2] p-1.5"
                                 />
                                 {role.who}
                             </h3>
