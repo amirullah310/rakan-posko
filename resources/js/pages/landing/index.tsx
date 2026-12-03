@@ -90,11 +90,15 @@ export default function Landing({
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 pt-28 sm:px-6">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 py-28 sm:px-6">
                 <ProblemSection />
                 <HowItWorks />
                 <RolesSection canRegisterPosko={canRegisterPosko} />
-                <OfflineBand />
+            </div>
+
+            <OfflineBand />
+
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 py-28 sm:px-6">
                 <UrgentNeeds
                     urgent={urgent}
                     canClaim={canClaim}
@@ -139,7 +143,7 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate mx-2 mt-2 overflow-hidden rounded-[1.75rem] sm:mx-4 sm:mt-3"
+            className="relative isolate -mt-16 overflow-hidden sm:-mt-[4.25rem]"
         >
             <img
                 src={gampongPagi}
@@ -155,7 +159,7 @@ function Hero() {
                 className="absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/65 via-55% to-transparent"
             />
 
-            <div className="mx-auto flex min-h-[38rem] max-w-4xl flex-col items-center px-5 pt-16 pb-44 text-center text-[#10364a] sm:min-h-[44rem] sm:pt-24 sm:pb-56">
+            <div className="mx-auto flex min-h-[38rem] max-w-4xl flex-col items-center px-5 pt-32 pb-44 text-center text-[#10364a] sm:min-h-[48rem] sm:pt-44 sm:pb-56">
                 <h1
                     id="hero-title"
                     className="font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"

@@ -107,29 +107,26 @@ export default function About({ items }: { items: ItemStandard[] }) {
         <>
             <Head title="Tentang" />
 
-            <div className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-8">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6">
                 <header className="flex flex-col gap-4">
                     <img
                         src={poskoTepiSungai}
                         alt="Ilustrasi posko bantuan di tepi sungai: relawan menerima kardus bantuan di depan tenda, dengan rumah panggung Aceh di belakangnya"
                         width={1600}
                         height={800}
-                        className="aspect-[2/1] w-full rounded-xl object-cover object-right sm:aspect-[5/2]"
+                        className="aspect-[2/1] w-full rounded-2xl object-cover object-right sm:aspect-[3/1]"
                     />
-                    <p className="text-sm font-medium text-primary">
-                        Tentang aplikasi
-                    </p>
                     <h1 className="font-display text-5xl leading-none sm:text-6xl">
                         Rakan Posko
                     </h1>
-                    <p className="text-lg">
+                    <p className="max-w-3xl text-lg">
                         <strong>Rakan</strong> dalam bahasa Aceh berarti{' '}
                         <strong>kawan</strong>. Rakan Posko adalah kawan bagi
                         posko pengungsian: membantu petugas melaporkan kebutuhan
                         walau tanpa sinyal, dan membantu relawan mengirim
                         bantuan ke posko yang paling membutuhkan.
                     </p>
-                    <p className="text-muted-foreground">
+                    <p className="max-w-3xl text-muted-foreground">
                         Dibuat untuk koordinasi kebutuhan posko saat bencana,
                         berangkat dari pengalaman banjir Aceh akhir 2025.
                     </p>

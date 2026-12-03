@@ -30,7 +30,7 @@ export function OfflineBand() {
     return (
         <section
             aria-labelledby="offline-title"
-            className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#0d2b45] text-white"
+            className="relative isolate overflow-hidden bg-[#0d2b45] text-white"
         >
             <img
                 src={poskoSenja}
@@ -47,7 +47,7 @@ export function OfflineBand() {
                 className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b2433]/30 via-[#0b2433]/70 to-[#0b2433]/95 lg:bg-gradient-to-r lg:from-transparent lg:via-[#0b2433]/55 lg:to-[#0b2433]/90"
             />
 
-            <div className="grid gap-10 px-6 py-14 sm:px-10 lg:grid-cols-2 lg:py-20">
+            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-28">
                 <div className="hidden lg:block" />
                 <div className="flex flex-col gap-8">
                     <SectionHeading
