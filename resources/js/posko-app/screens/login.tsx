@@ -49,7 +49,9 @@ export function LoginScreen({
                     'Tidak ada sinyal. Masuk pertama kali membutuhkan internet.',
                 );
             } else if (e instanceof HttpError && e.status === 403) {
-                setError('Akun ini bukan akun petugas posko.');
+                setError(
+                    'Akun ini bukan akun petugas posko. Relawan masuk lewat web utama (tautan di bawah).',
+                );
             } else if (e instanceof HttpError && e.status === 429) {
                 setError('Terlalu banyak percobaan. Tunggu 1 menit.');
             } else {
@@ -136,6 +138,15 @@ export function LoginScreen({
                 Setelah masuk sekali, aplikasi tetap bisa dipakai tanpa sinyal.
             </p>
             {/* tautan biasa ke situs web (Inertia), bukan bagian SPA ini */}
+            <p className="text-center text-sm text-gray-600">
+                Koordinator atau relawan?{' '}
+                <a
+                    href="/login"
+                    className="font-semibold text-primary underline underline-offset-2"
+                >
+                    Masuk lewat web utama
+                </a>
+            </p>
             <p className="text-center text-sm text-gray-600">
                 Belum punya akun posko?{' '}
                 <a
