@@ -199,7 +199,8 @@ function Hero() {
                     relawan, dan koordinator dalam satu peta kebutuhan, dan
                     tetap bekerja saat sinyal putus.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+                {/* Grid kolom sama lebar: kedua tombol selalu sepanjang yang terpanjang */}
+                <div className="mt-6 inline-grid grid-cols-1 gap-3 sm:mt-7 sm:auto-cols-fr sm:grid-flow-col">
                     <Link
                         href={map()}
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffd049] px-5 py-3 font-semibold text-[#19284f] shadow-lg shadow-[#0d1a5c]/30 transition-colors hover:bg-[#ffc21a] sm:px-6 sm:py-3.5"
