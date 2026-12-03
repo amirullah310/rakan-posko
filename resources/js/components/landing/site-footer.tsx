@@ -3,8 +3,6 @@ import AppLogoIcon from '@/components/app-logo-icon';
 import { about, map, poskoApp } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
-import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
-import anyamGeometris from '../../../images/pola/anyam-geometris.svg';
 
 const LINKS = [
     { label: 'Peta posko', href: map().url },
@@ -14,25 +12,11 @@ const LINKS = [
     { label: 'Tentang & standar kebutuhan', href: about().url },
 ];
 
-/** Penutup halaman depan: kaki bukit & pola anyaman dari paket aset + tautan utama. */
+/** Penutup semua halaman publik: blok teal polos berisi logo, arti nama, dan tautan utama. */
 export function SiteFooter({ name }: { name: string }) {
     return (
         <footer>
-            <img
-                src={kakiBukit}
-                alt=""
-                aria-hidden
-                width={1200}
-                height={160}
-                loading="lazy"
-                className="-mb-px h-20 w-full object-cover object-bottom sm:h-32"
-            />
-            <div className="relative isolate bg-[#266e70] text-white dark:bg-[#123d45]">
-                <div
-                    aria-hidden
-                    className="absolute inset-0 -z-10 opacity-15"
-                    style={{ backgroundImage: `url(${anyamGeometris})` }}
-                />
+            <div className="relative isolate mt-16 bg-[#266e70] text-white dark:bg-[#123d45]">
                 <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr]">
                     <div className="flex flex-col gap-4">
                         <span className="flex items-center gap-2.5">

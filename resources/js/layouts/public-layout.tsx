@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { LayoutDashboard, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { SiteFooter } from '@/components/landing/site-footer';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import { about, dashboard, home, login, map } from '@/routes';
@@ -120,6 +121,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             </header>
 
             <main className="flex flex-1 flex-col">{children}</main>
+            {/* Footer yang sama di semua halaman publik */}
+            <SiteFooter name={name} />
         </div>
     );
 }
