@@ -50,11 +50,11 @@ Target tanggal mengikuti rencana kerja: fondasi s.d. 7 Des · alur utama end-to-
 ## M3 — Rapikan & kumpulkan (22–28 Des)
 
 - [x] **T3.1** (A1) Command `demo:reset`. Seed final (nama/koordinat asli dari tim jika ada). *(Tim tidak punya data asli → seed tetap fiktif & diberi label.)*
-- [ ] **T3.2** (Semua) Bug bash: jalankan checklist manual PRD §17.4. Lighthouse PWA installable lulus.
+- [ ] **T3.2** (Semua) Bug bash: jalankan checklist manual PRD §17.4. Lighthouse PWA installable lulus. *(3 Des: diemulasikan di headless Edge — 3 data offline terkirim, peta berubah 1,0 s, peta < 10 s, installability tanpa error. Sisa: ulangi di HP Android sungguhan setelah T0.6.)*
 - [ ] **T3.3** **24 Des — FEATURE FREEZE.** Setelah ini hanya perbaikan bug.
-- [ ] **T3.4** (A1) README final (lihat template `README.md`): deskripsi, fitur, tech stack, arsitektur, instalasi lokal langkah demi langkah, akun demo, cara menjalankan test, struktur folder, tim.
-- [ ] **T3.5** (A3) Screenshot semua halaman untuk proposal Bab 5; rekam video demo (YouTube, unlisted/publik).
-- [ ] **T3.6** (A1) Verifikasi clone bersih → ikuti README → jalan. Semua test hijau. `npm run build` sukses.
+- [x] **T3.4** (A1) README final (lihat template `README.md`): deskripsi, fitur, tech stack, arsitektur, instalasi lokal langkah demi langkah, akun demo, cara menjalankan test, struktur folder, tim.
+- [ ] **T3.5** (A3) Screenshot semua halaman untuk proposal Bab 5; rekam video demo (YouTube, unlisted/publik). *(Screenshot selesai: `docs/screenshots/` (15 gambar). Sisa: video demo oleh tim.)*
+- [x] **T3.6** (A1) Verifikasi clone bersih → ikuti README → jalan. Semua test hijau. `npm run build` sukses.
 - [ ] **T3.7** (A1) Tag `v1.0-submission`, push. Submit karya. **Tidak ada commit setelah 28 Des.**
 
 ## P1 — Hanya jika M0–M2 selesai sebelum 21 Des
