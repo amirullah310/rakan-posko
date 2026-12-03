@@ -100,7 +100,7 @@ export default function Landing({
 
             <Hero />
 
-            <div className="relative z-10 mx-auto -mt-16 w-full max-w-6xl px-3 sm:-mt-24 sm:px-6">
+            <div className="relative z-10 mx-auto mt-12 w-full max-w-6xl px-3 sm:mt-16 sm:px-6">
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
