@@ -31,7 +31,7 @@ import laporanTanpaSinyal from '../../../images/ilustrasi/laporan-tanpa-sinyal.w
 import layananInklusif from '../../../images/ilustrasi/layanan-inklusif.webp';
 import poskoKeliling from '../../../images/ilustrasi/posko-keliling.webp';
 import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
-import serahTerimaPosko from '../../../images/latar/serah-terima-posko.webp';
+import gampongPagi from '../../../images/latar/gampong-pagi.webp';
 import garisPerjalanan from '../../../images/ornamen/garis-perjalanan.svg';
 import bulirPadi from '../../../images/pola/bulir-padi.svg';
 
@@ -100,7 +100,7 @@ export default function Landing({
 
             <Hero />
 
-            <div className="relative z-10 mx-auto -mt-12 w-full max-w-6xl px-3 sm:-mt-16 sm:px-6">
+            <div className="relative z-10 mx-auto -mt-28 w-full max-w-6xl px-3 sm:-mt-40 sm:px-6">
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
@@ -179,43 +179,43 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate -mt-16 h-[calc(100svh+3rem)] min-h-[41rem] overflow-hidden sm:-mt-[4.25rem] sm:h-[calc(100svh+4rem)] sm:min-h-[44rem]"
+            className="relative isolate -mt-16 overflow-hidden sm:-mt-[4.25rem]"
         >
             <img
-                src={serahTerimaPosko}
-                alt="Lukisan relawan menyerahkan kardus bantuan di depan tenda posko dan rumah panggung Aceh, dengan sungai dan perbukitan di belakangnya"
+                src={gampongPagi}
+                alt="Lukisan gampong di Aceh pada pagi hari: sawah hijau, sungai yang tenang, dan rumah panggung di bawah pohon kelapa"
                 width={1774}
                 height={887}
                 fetchPriority="high"
-                className="absolute inset-0 -z-10 size-full object-cover object-[58%_bottom] lg:object-bottom"
+                className="absolute inset-0 -z-10 size-full object-cover object-[22%_center] sm:object-[30%_center] lg:object-center"
             />
 
-            {/* Tanpa lapisan: judul putih diletakkan di langit biru yang
-                kosong di bagian atas lukisan, sehingga gambar tetap jernih. */}
-            <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-24 text-center text-white sm:pt-28 lg:pt-[max(7rem,12svh)]">
+            {/* Tanpa lapisan putih: teks diletakkan di langit pagi yang terang
+                di kiri atas lukisan, sehingga gambar tetap jernih. */}
+            <div className="mx-auto flex min-h-[42rem] max-w-6xl flex-col items-start px-5 pt-28 pb-52 text-[#10364a] sm:min-h-[50rem] sm:px-6 sm:pt-40 sm:pb-64">
                 <h1
                     id="hero-title"
-                    className="font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[4.75rem]"
+                    className="max-w-3xl font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"
                 >
                     Setiap posko terlihat, setiap bantuan{' '}
-                    <em className="text-[#ffd494] italic">sampai.</em>
+                    <em className="text-[#0f766e] italic">sampai.</em>
                 </h1>
-                <p className="mt-5 max-w-2xl text-base font-medium text-pretty text-white/90 sm:text-lg">
+                <p className="mt-6 max-w-xl text-base font-medium text-pretty text-[#10364a] sm:text-lg">
                     Rakan Posko menghubungkan petugas posko pengungsian,
                     relawan, dan koordinator dalam satu peta kebutuhan, dan
                     tetap bekerja saat sinyal putus.
                 </p>
-                <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Link
                         href={map()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#0c5f59] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#0f766e]/25 transition-colors hover:bg-[#0c5f59]"
                     >
                         Lihat peta posko
                         <ArrowRight aria-hidden className="size-4" />
                     </Link>
                     <Link
                         href={needsIndex()}
-                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#10364a] transition-colors hover:bg-[#eef6f2] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center rounded-xl border border-[#10364a]/15 bg-white px-6 py-3.5 font-semibold transition-colors hover:bg-[#eef6f2]"
                     >
                         Bantu penuhi kebutuhan
                     </Link>
