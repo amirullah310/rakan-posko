@@ -40,6 +40,7 @@ final class PledgeResource extends JsonResource
             'cancel_reason' => $this->cancel_reason,
             'item' => [
                 'id' => $this->item->id,
+                'code' => $this->item->code,
                 'name' => $this->item->name,
                 'unit' => $this->item->unit,
             ],

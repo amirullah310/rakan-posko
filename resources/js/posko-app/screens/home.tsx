@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ICONS } from '../icons';
 import { POSKO_STATUS } from '@/lib/status';
 import type { ApiPosko, ApiUser } from '../api';
 import { getMeta } from '../db';
@@ -107,7 +108,21 @@ export function HomeScreen({
                         : 'border-gray-200'
                 }`}
             >
-                <div>
+                <img
+                    src={
+                        sync.running
+                            ? ICONS.sinkronisasi
+                            : pendingCount > 0
+                              ? ICONS.menungguSinyal
+                              : ICONS.tersinkron
+                    }
+                    alt=""
+                    aria-hidden
+                    width={40}
+                    height={40}
+                    className="size-10 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
                     <p
                         className="text-lg font-bold"
                         data-testid="pending-count"
@@ -142,9 +157,19 @@ export function HomeScreen({
                 <button
                     type="button"
                     onClick={() => navigate('failed')}
-                    className="flex min-h-14 items-center justify-between rounded-2xl border-2 border-status-merah bg-red-50 p-4 text-left font-bold text-red-800"
+                    className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-status-merah bg-red-50 p-4 text-left font-bold text-red-800"
                 >
-                    {failedCount} data perlu diperbaiki
+                    <img
+                        src={ICONS.perluDiperbaiki}
+                        alt=""
+                        aria-hidden
+                        width={32}
+                        height={32}
+                        className="size-8 shrink-0"
+                    />
+                    <span className="flex-1">
+                        {failedCount} data perlu diperbaiki
+                    </span>
                     <span aria-hidden>→</span>
                 </button>
             ) : null}
@@ -152,16 +177,19 @@ export function HomeScreen({
             <nav className="mt-2 flex flex-col gap-3">
                 <BigAction
                     label="Lapor Pengungsi"
+                    icon={ICONS.komposisiPengungsi}
                     description="Jumlah pengungsi per kategori"
                     onClick={() => navigate('report')}
                 />
                 <BigAction
                     label="Catat Stok"
+                    icon={ICONS.stokGudang}
                     description="Barang masuk atau keluar"
                     onClick={() => navigate('stock')}
                 />
                 <BigAction
                     label="Bantuan Masuk"
+                    icon={ICONS.dikirim}
                     description={
                         incomingCount > 0
                             ? `${incomingCount} bantuan sedang menuju posko`
@@ -176,10 +204,12 @@ export function HomeScreen({
 
 function BigAction({
     label,
+    icon,
     description,
     onClick,
 }: {
     label: string;
+    icon: string;
     description: string;
     onClick: () => void;
 }) {
@@ -187,10 +217,20 @@ function BigAction({
         <button
             type="button"
             onClick={onClick}
-            className="flex min-h-20 flex-col items-start justify-center rounded-2xl bg-primary px-5 py-4 text-left text-white shadow active:opacity-90"
+            className="flex min-h-20 items-center gap-4 rounded-2xl bg-primary px-4 py-4 text-left text-white shadow active:opacity-90"
         >
-            <span className="text-xl font-bold">{label}</span>
-            <span className="text-sm opacity-90">{description}</span>
+            <img
+                src={icon}
+                alt=""
+                aria-hidden
+                width={48}
+                height={48}
+                className="size-12 shrink-0 rounded-xl bg-white p-1.5"
+            />
+            <span className="flex flex-col">
+                <span className="text-xl font-bold">{label}</span>
+                <span className="text-sm opacity-90">{description}</span>
+            </span>
         </button>
     );
 }

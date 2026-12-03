@@ -1,7 +1,8 @@
 import { POSKO_STATUS, POSKO_STATUS_ORDER } from '@/lib/status';
 import { cn } from '@/lib/utils';
+import { MARKER_IMAGES } from './marker-icons';
 
-/** Legenda warna marker (PRD F3.1 AC2). Warna selalu disertai label. */
+/** Legenda penanda peta (PRD F3.1 AC2). Warna selalu disertai simbol & label. */
 export function StatusLegend({ className }: { className?: string }) {
     return (
         <ul
@@ -13,10 +14,13 @@ export function StatusLegend({ className }: { className?: string }) {
         >
             {POSKO_STATUS_ORDER.map((status) => (
                 <li key={status} className="flex items-center gap-1.5">
-                    <span
+                    <img
+                        src={MARKER_IMAGES[status]}
+                        alt=""
                         aria-hidden
-                        className="size-3 rounded-full border-2 border-white ring-1 ring-gray-400"
-                        style={{ backgroundColor: POSKO_STATUS[status].color }}
+                        width={14}
+                        height={18}
+                        className="h-[18px] w-[14px]"
                     />
                     {POSKO_STATUS[status].label}
                 </li>

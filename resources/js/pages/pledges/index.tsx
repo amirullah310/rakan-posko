@@ -1,5 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { HandHeart } from 'lucide-react';
+import pengirimanRelawan from '../../../images/ilustrasi/pengiriman-relawan.webp';
+import { ItemIcon } from '@/components/item-icon';
 import { useState } from 'react';
 import { PledgeStepper } from '@/components/pledge/pledge-stepper';
 import { PledgeStatusBadge } from '@/components/posko/status-badge';
@@ -52,7 +53,14 @@ export default function PledgesIndex({ pledges }: { pledges: Pledge[] }) {
 function EmptyState() {
     return (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-10 text-center">
-            <HandHeart aria-hidden className="size-10 text-primary" />
+            <img
+                src={pengirimanRelawan}
+                alt=""
+                aria-hidden
+                width={960}
+                height={480}
+                className="w-full max-w-sm"
+            />
             <p className="font-medium">Belum ada klaim bantuan.</p>
             <p className="text-sm text-muted-foreground">
                 Pilih posko di peta untuk melihat barang yang masih kurang.
@@ -91,20 +99,23 @@ function PledgeCard({ pledge }: { pledge: Pledge }) {
     return (
         <li className="flex flex-col gap-3 rounded-lg border p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                    <p className="text-lg font-semibold">
-                        {formatQty(pledge.qty, pledge.item.unit)}{' '}
-                        {pledge.item.name}
-                    </p>
-                    <Link
-                        href={poskoShow(pledge.posko.id)}
-                        className="text-sm text-primary underline-offset-2 hover:underline"
-                    >
-                        {pledge.posko.name}
-                    </Link>
-                    <p className="text-xs text-muted-foreground">
-                        {pledge.posko.kecamatan}, {pledge.posko.kabupaten}
-                    </p>
+                <div className="flex min-w-0 items-start gap-3">
+                    <ItemIcon code={pledge.item.code} className="size-11" />
+                    <div className="min-w-0">
+                        <p className="text-lg font-semibold">
+                            {formatQty(pledge.qty, pledge.item.unit)}{' '}
+                            {pledge.item.name}
+                        </p>
+                        <Link
+                            href={poskoShow(pledge.posko.id)}
+                            className="text-sm text-primary underline-offset-2 hover:underline"
+                        >
+                            {pledge.posko.name}
+                        </Link>
+                        <p className="text-xs text-muted-foreground">
+                            {pledge.posko.kecamatan}, {pledge.posko.kabupaten}
+                        </p>
+                    </div>
                 </div>
                 <PledgeStatusBadge status={pledge.status} size="sm" />
             </div>

@@ -1,4 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
+import inventarisLogistik from '../../../images/ilustrasi/inventaris-logistik.webp';
+import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
+import { ItemIcon } from '@/components/item-icon';
 import { X } from 'lucide-react';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
@@ -61,12 +64,22 @@ export default function NeedsIndex({
             <Head title="Kebutuhan Posko" />
 
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
-                <header>
-                    <h1 className="text-2xl font-bold">Kebutuhan posko</h1>
-                    <p className="text-sm text-muted-foreground">
-                        Barang yang masih kurang untuk 3 hari ke depan. Posko
-                        kritis dan barang prioritas tinggi di atas.
-                    </p>
+                <header className="flex items-center gap-4">
+                    <div>
+                        <h1 className="text-2xl font-bold">Kebutuhan posko</h1>
+                        <p className="text-sm text-muted-foreground">
+                            Barang yang masih kurang untuk 3 hari ke depan.
+                            Posko kritis dan barang prioritas tinggi di atas.
+                        </p>
+                    </div>
+                    <img
+                        src={inventarisLogistik}
+                        alt=""
+                        aria-hidden
+                        width={640}
+                        height={640}
+                        className="ml-auto hidden size-24 shrink-0 sm:block"
+                    />
                 </header>
 
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -129,9 +142,17 @@ export default function NeedsIndex({
                 </p>
 
                 {needs.length === 0 ? (
-                    <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground">
-                        Tidak ada kebutuhan yang kurang untuk filter ini.
-                    </p>
+                    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center text-muted-foreground">
+                        <img
+                            src={serahTerima}
+                            alt=""
+                            aria-hidden
+                            width={960}
+                            height={720}
+                            className="w-full max-w-60"
+                        />
+                        <p>Tidak ada kebutuhan yang kurang untuk filter ini.</p>
+                    </div>
                 ) : (
                     <ul className="grid gap-3 md:grid-cols-2">
                         {needs.map((need) => (
@@ -152,11 +173,16 @@ function NeedCard({ need, canClaim }: { need: NeedRow; canClaim: boolean }) {
     return (
         <li className="flex flex-col gap-3 rounded-lg border p-4">
             <div className="flex items-start justify-between gap-2">
-                <div>
-                    <p className="text-lg font-semibold">{need.item.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                        {PRIORITY_LABEL[need.item.priority]}
-                    </p>
+                <div className="flex items-start gap-3">
+                    <ItemIcon code={need.item.code} className="size-11" />
+                    <div>
+                        <p className="text-lg font-semibold">
+                            {need.item.name}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                            {PRIORITY_LABEL[need.item.priority]}
+                        </p>
+                    </div>
                 </div>
                 <div className="text-right">
                     <p className="text-xs text-muted-foreground">Kurang</p>

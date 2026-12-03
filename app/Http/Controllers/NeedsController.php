@@ -28,7 +28,7 @@ final class NeedsController extends Controller
             ],
             'options' => [
                 'kabupatens' => $needs->kabupatens(),
-                'items' => Item::query()->orderBy('sort_order')->get(['id', 'name', 'unit']),
+                'items' => Item::query()->orderBy('sort_order')->get(['id', 'code', 'name', 'unit']),
             ],
             'canClaim' => $request->user()?->can('create', Pledge::class) ?? false,
         ]);

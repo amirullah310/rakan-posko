@@ -195,6 +195,8 @@ it('allows a negative koreksi movement', function () {
 });
 
 it('does not move last_report_at backwards when an old report arrives late', function () {
+    // jam dibekukan: tanpa ini test bisa gagal bila detik berganti di tengah test
+    $this->freezeTime();
     $newer = reportPayload($this->posko->id, ['recorded_at' => now()->subHour()->toIso8601ZuluString(), 'dewasa' => 10]);
     $older = reportPayload($this->posko->id, ['recorded_at' => now()->subHours(5)->toIso8601ZuluString(), 'dewasa' => 99]);
 

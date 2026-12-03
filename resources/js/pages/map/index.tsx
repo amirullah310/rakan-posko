@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import koordinasiPeta from '../../../images/ilustrasi/koordinasi-peta.webp';
 import { ChevronUp, Info, MapPinPlus, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
@@ -118,13 +119,23 @@ function MapIntro() {
             className="relative border-b bg-primary px-4 py-3 pr-12 text-primary-foreground"
         >
             <div className="mx-auto flex max-w-7xl flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-                <p className="text-sm leading-snug">
-                    <strong>Peta kebutuhan posko pengungsian.</strong>{' '}
-                    <span className="opacity-90">
-                        Warna menunjukkan posko yang paling kekurangan. Pilih
-                        posko, lalu bantu penuhi barang yang kurang.
-                    </span>
-                </p>
+                <div className="flex items-center gap-3">
+                    <img
+                        src={koordinasiPeta}
+                        alt=""
+                        aria-hidden
+                        width={96}
+                        height={64}
+                        className="hidden h-14 w-21 shrink-0 rounded-md bg-primary-foreground/90 object-cover sm:block"
+                    />
+                    <p className="text-sm leading-snug">
+                        <strong>Peta kebutuhan posko pengungsian.</strong>{' '}
+                        <span className="opacity-90">
+                            Warna menunjukkan posko yang paling kekurangan.
+                            Pilih posko, lalu bantu penuhi barang yang kurang.
+                        </span>
+                    </p>
+                </div>
                 <div className="flex shrink-0 gap-2 text-sm font-medium">
                     <Link
                         href={needsIndex()}

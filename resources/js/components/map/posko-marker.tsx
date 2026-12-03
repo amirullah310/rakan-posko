@@ -1,7 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { CircleMarker, Popup } from 'react-leaflet';
+import { Marker, Popup } from 'react-leaflet';
 import { formatNumber } from '@/lib/format';
 import { POSKO_STATUS } from '@/lib/status';
+import { markerIcon } from './marker-icons';
 import { show } from '@/routes/poskos';
 import type { MapPosko } from '@/types/domain';
 
@@ -12,22 +13,19 @@ interface PoskoMarkerProps {
 }
 
 /**
- * Marker lingkaran berwarna status (PRD F3.1 AC2). CircleMarker dipakai
- * (bukan ikon gambar) agar warna bisa berubah tanpa memuat aset tambahan.
+ * Penanda posko berwarna status + simbol (PRD F3.1 AC2). Ikon disimpan di
+ * cache per status, jadi polling hanya mengganti ikon tanpa membuat ulang marker.
  */
 export function PoskoMarker({ posko, selected, onSelect }: PoskoMarkerProps) {
     const meta = POSKO_STATUS[posko.status];
 
     return (
-        <CircleMarker
-            center={[posko.lat, posko.lng]}
-            radius={selected ? 13 : 10}
-            pathOptions={{
-                color: selected ? '#111827' : '#ffffff',
-                weight: selected ? 3 : 2,
-                fillColor: meta.color,
-                fillOpacity: 0.95,
-            }}
+        <Marker
+            position={[posko.lat, posko.lng]}
+            icon={markerIcon(posko.status, selected)}
+            zIndexOffset={selected ? 1000 : 0}
+            title={`${posko.name}: ${meta.label}`}
+            alt={`${posko.name}: ${meta.label}`}
             eventHandlers={{ click: () => onSelect(posko.id) }}
         >
             <Popup>
@@ -45,6 +43,6 @@ export function PoskoMarker({ posko, selected, onSelect }: PoskoMarkerProps) {
                     Lihat detail →
                 </Link>
             </Popup>
-        </CircleMarker>
+        </Marker>
     );
 }

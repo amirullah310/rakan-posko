@@ -2,6 +2,8 @@ interface Props {
     id: string;
     label: string;
     hint?: string;
+    /** Ikon dekoratif (URL), mis. ikon kategori pengungsi. */
+    icon?: string;
     value: number;
     onChange: (value: number) => void;
     error?: string;
@@ -16,6 +18,7 @@ export function BigNumberInput({
     id,
     label,
     hint,
+    icon,
     value,
     onChange,
     error,
@@ -26,11 +29,27 @@ export function BigNumberInput({
     return (
         <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between gap-3">
-                <label htmlFor={id} className="flex flex-col">
-                    <span className="text-lg font-semibold">{label}</span>
-                    {hint ? (
-                        <span className="text-sm text-gray-600">{hint}</span>
+                <label htmlFor={id} className="flex min-w-0 items-center gap-2">
+                    {icon ? (
+                        <img
+                            src={icon}
+                            alt=""
+                            aria-hidden
+                            width={32}
+                            height={32}
+                            className="size-8 shrink-0"
+                        />
                     ) : null}
+                    <span className="flex min-w-0 flex-col">
+                        <span className="text-lg leading-tight font-semibold">
+                            {label}
+                        </span>
+                        {hint ? (
+                            <span className="text-sm text-gray-600">
+                                {hint}
+                            </span>
+                        ) : null}
+                    </span>
                 </label>
                 <div className="flex items-center gap-2">
                     <button

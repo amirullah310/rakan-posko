@@ -1,4 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
+import poskoKeliling from '../../../images/ilustrasi/posko-keliling.webp';
 import { Info } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import InputError from '@/components/input-error';
@@ -89,6 +90,14 @@ export default function PoskoCreate({ needsPhone }: Props) {
                 noValidate
             >
                 <header className="flex flex-col gap-2">
+                    <img
+                        src={poskoKeliling}
+                        alt=""
+                        aria-hidden
+                        width={960}
+                        height={960}
+                        className="mx-auto w-40 sm:w-48"
+                    />
                     <h1 className="text-2xl font-bold">Daftarkan posko</h1>
                     <p className="text-muted-foreground">
                         Untuk posko pengungsian yang belum ada di peta. Setelah

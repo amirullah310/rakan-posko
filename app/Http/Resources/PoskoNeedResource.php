@@ -22,6 +22,7 @@ final class PoskoNeedResource extends JsonResource
     {
         return [
             'item_id' => $this->item_id,
+            'item_code' => $this->item->code,
             'item_name' => $this->item->name,
             'unit' => $this->item->unit,
             'priority' => $this->item->priority->value,

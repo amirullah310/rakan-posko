@@ -1,16 +1,8 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
-import {
-    AlertTriangle,
-    ClipboardCheck,
-    HandHeart,
-    Home,
-    PackageCheck,
-    Phone,
-    Users,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { AlertTriangle, ClipboardCheck, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { PoskoMap } from '@/components/map/posko-map';
+import { MARKER_IMAGES } from '@/components/map/marker-icons';
 import { StatusLegend } from '@/components/map/status-legend';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { usePolling } from '@/hooks/use-polling';
@@ -24,6 +16,10 @@ import {
 } from '@/routes/coordinator';
 import { show as poskoShow } from '@/routes/poskos';
 import type { MapResponse, PoskoStatus } from '@/types/domain';
+import diklaimIcon from '../../../images/ikon/operasional/diklaim.svg';
+import diterimaIcon from '../../../images/ikon/operasional/diterima.svg';
+import komposisiPengungsi from '../../../images/ikon/operasional/komposisi-pengungsi.svg';
+import poskoIcon from '../../../images/ikon/operasional/posko.svg';
 
 interface Summary {
     poskos: number;
@@ -97,37 +93,37 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
 
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
                     <StatTile
-                        icon={Home}
+                        icon={poskoIcon}
                         label="Posko terverifikasi"
                         value={summary.poskos}
                     />
                     <StatTile
-                        icon={Users}
+                        icon={komposisiPengungsi}
                         label="Total pengungsi"
                         value={summary.refugees}
                         detail={refugeeBreakdown || undefined}
                     />
                     <StatTile
-                        icon={POSKO_STATUS.merah.icon}
+                        icon={MARKER_IMAGES.merah}
                         label={`Posko ${POSKO_STATUS.merah.label.toLowerCase()}`}
                         value={summary.red}
                         status="merah"
                     />
                     <StatTile
-                        icon={POSKO_STATUS.tidak_melapor.icon}
+                        icon={MARKER_IMAGES.tidak_melapor}
                         label="Posko tidak melapor"
                         value={summary.stale}
                         status="tidak_melapor"
                         detail="> 24 jam tanpa laporan"
                     />
                     <StatTile
-                        icon={HandHeart}
+                        icon={diklaimIcon}
                         label="Klaim aktif"
                         value={summary.active_pledges}
                         detail="diklaim + dikirim"
                     />
                     <StatTile
-                        icon={PackageCheck}
+                        icon={diterimaIcon}
                         label="Bantuan diterima"
                         value={summary.received_last_24h}
                         detail="24 jam terakhir"
@@ -184,13 +180,14 @@ CoordinatorDashboard.layout = {
 };
 
 function StatTile({
-    icon: Icon,
+    icon,
     label,
     value,
     detail,
     status,
 }: {
-    icon: LucideIcon;
+    /** Ikon dari paket aset visual tim (URL gambar). */
+    icon: string;
     label: string;
     value: number;
     detail?: string;
@@ -210,7 +207,14 @@ function StatTile({
             )}
         >
             <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Icon aria-hidden className="size-4 shrink-0" />
+                <img
+                    src={icon}
+                    alt=""
+                    aria-hidden
+                    width={24}
+                    height={24}
+                    className="size-6 shrink-0 object-contain"
+                />
                 {label}
             </dt>
             <dd className="text-3xl leading-tight font-semibold tabular-nums">

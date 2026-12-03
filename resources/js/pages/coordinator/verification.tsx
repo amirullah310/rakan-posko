@@ -1,5 +1,6 @@
 import { Head, router } from '@inertiajs/react';
-import { CheckCircle2, ExternalLink, MapPin, Phone } from 'lucide-react';
+import verifikasiIcon from '../../../images/ikon/operasional/verifikasi.svg';
+import { ExternalLink, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatNumber, formatRelative } from '@/lib/format';
@@ -37,9 +38,13 @@ export default function Verification({ pending }: { pending: PendingPosko[] }) {
 
                 {pending.length === 0 ? (
                     <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-center">
-                        <CheckCircle2
+                        <img
+                            src={verifikasiIcon}
+                            alt=""
                             aria-hidden
-                            className="size-8 text-green-700"
+                            width={32}
+                            height={32}
+                            className="size-12"
                         />
                         <p className="font-medium">
                             Tidak ada posko yang menunggu verifikasi.

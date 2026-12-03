@@ -37,6 +37,7 @@ export interface Item {
 }
 
 export interface TopShortage {
+    item_code: string;
     item_name: string;
     unit: string;
     shortage_qty: number;
@@ -86,6 +87,7 @@ export interface PoskoReport extends RefugeeCounts {
 /** PoskoNeedResource */
 export interface PoskoNeed {
     item_id: number;
+    item_code: string;
     item_name: string;
     unit: string;
     priority: ItemPriority;
@@ -122,7 +124,7 @@ export interface Pledge {
     received_at: string | null;
     cancelled_at: string | null;
     cancel_reason: string | null;
-    item: { id: number; name: string; unit: string };
+    item: { id: number; code: string; name: string; unit: string };
     posko: { id: number; name: string; kecamatan: string; kabupaten: string };
     volunteer_name?: string;
     allowed_transitions: PledgeStatus[];
@@ -142,12 +144,18 @@ export interface NeedRow {
         kabupaten: string;
         status: PoskoStatus;
     };
-    item: { id: number; name: string; unit: string; priority: ItemPriority };
+    item: {
+        id: number;
+        code: string;
+        name: string;
+        unit: string;
+        priority: ItemPriority;
+    };
 }
 
 /** Target klaim: cukup informasi untuk form klaim. */
 export interface ClaimTarget {
     posko: { id: number; name: string };
-    item: { id: number; name: string; unit: string };
+    item: { id: number; code: string; name: string; unit: string };
     shortage_qty: number;
 }

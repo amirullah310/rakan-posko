@@ -4,6 +4,7 @@ import { Screen, StickyAction } from '../components/screen';
 import { useToast } from '../components/toast';
 import { db } from '../db';
 import { latestReport } from '../local-data';
+import { DISABILITY_ICON } from '@/lib/refugees';
 import { fieldErrors, REFUGEE_FIELDS, reportSchema } from '../schemas';
 import type { ReportInput } from '../schemas';
 import { syncNow } from '../sync';
@@ -132,6 +133,7 @@ export function ReportFormScreen({
                         id={`report-${field.key}`}
                         label={field.label}
                         hint={field.hint}
+                        icon={field.icon}
                         value={values[field.key]}
                         onChange={set(field.key)}
                         error={errors[field.key]}
@@ -144,6 +146,7 @@ export function ReportFormScreen({
                     id="report-disabilitas"
                     label="Penyandang disabilitas"
                     hint="Sudah termasuk di kategori di atas"
+                    icon={DISABILITY_ICON}
                     value={values.disabilitas}
                     onChange={set('disabilitas')}
                     error={errors.disabilitas}

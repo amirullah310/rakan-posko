@@ -35,6 +35,7 @@ final class NeedRowResource extends JsonResource
             ],
             'item' => [
                 'id' => $this->item->id,
+                'code' => $this->item->code,
                 'name' => $this->item->name,
                 'unit' => $this->item->unit,
                 'priority' => $this->item->priority->value,

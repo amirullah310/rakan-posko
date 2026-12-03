@@ -1,4 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { ICONS } from '../icons';
+import { itemIcon } from '@/lib/item-icons';
 import { useState } from 'react';
 import { Screen, StickyAction } from '../components/screen';
 import { useToast } from '../components/toast';
@@ -41,6 +43,7 @@ export function StockFormScreen({ poskoId, initial, replaces, onDone }: Props) {
 
     const sorted = [...items].sort((a, b) => a.sort_order - b.sort_order);
     const selected = sorted.find((item) => item.id === itemId);
+    const selectedIcon = itemIcon(selected?.code);
     const current = Math.max(0, stock.get(itemId) ?? 0);
 
     async function save(): Promise<void> {
@@ -96,13 +99,25 @@ export function StockFormScreen({ poskoId, initial, replaces, onDone }: Props) {
                         type="button"
                         aria-pressed={type === option}
                         onClick={() => setType(option)}
-                        className={`h-14 rounded-xl border-2 text-lg font-bold ${
+                        className={`flex h-14 items-center justify-center gap-2 rounded-xl border-2 text-lg font-bold ${
                             type === option
                                 ? 'border-primary bg-primary text-white'
                                 : 'border-gray-300 text-gray-800'
                         }`}
                     >
-                        {option === 'masuk' ? '⬇ Masuk' : '⬆ Keluar'}
+                        <img
+                            src={
+                                option === 'masuk'
+                                    ? ICONS.stokMasuk
+                                    : ICONS.stokKeluar
+                            }
+                            alt=""
+                            aria-hidden
+                            width={32}
+                            height={32}
+                            className="size-8 rounded-lg bg-white p-0.5"
+                        />
+                        {option === 'masuk' ? 'Masuk' : 'Keluar'}
                     </button>
                 ))}
             </fieldset>
@@ -127,7 +142,17 @@ export function StockFormScreen({ poskoId, initial, replaces, onDone }: Props) {
                     </span>
                 ) : null}
                 {selected ? (
-                    <span className="text-sm text-gray-700">
+                    <span className="flex items-center gap-2 text-sm text-gray-700">
+                        {selectedIcon ? (
+                            <img
+                                src={selectedIcon}
+                                alt=""
+                                aria-hidden
+                                width={32}
+                                height={32}
+                                className="size-8"
+                            />
+                        ) : null}
                         Stok di HP saat ini:{' '}
                         <strong>
                             {formatQty(current)} {selected.unit}

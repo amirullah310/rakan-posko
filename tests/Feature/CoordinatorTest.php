@@ -171,7 +171,7 @@ describe('posko history (F5.3)', function () {
             ->assertInertia(fn (Assert $page) => $page
                 ->has('history.reports', 10)
                 ->has('history.stock', 20)
-                ->has('history.stock.0', fn (Assert $row) => $row->hasAll(['uuid', 'type', 'qty', 'item_name', 'unit', 'note', 'from_pledge', 'recorded_at'])));
+                ->has('history.stock.0', fn (Assert $row) => $row->hasAll(['uuid', 'type', 'qty', 'item_code', 'item_name', 'unit', 'note', 'from_pledge', 'recorded_at'])));
 
         $this->actingAs(User::factory()->create())
             ->get(route('poskos.show', $posko))

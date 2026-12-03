@@ -24,6 +24,7 @@ final class StockMovementResource extends JsonResource
             'uuid' => $this->uuid,
             'type' => $this->type->value,
             'qty' => $this->qty,
+            'item_code' => $this->item->code,
             'item_name' => $this->item->name,
             'unit' => $this->item->unit,
             'note' => $this->note,

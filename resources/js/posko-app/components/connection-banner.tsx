@@ -1,3 +1,5 @@
+import { ICONS } from '../icons';
+
 interface Props {
     online: boolean;
 }
@@ -16,7 +18,14 @@ export function ConnectionBanner({ online }: Props) {
                 online ? 'bg-green-700' : 'bg-gray-600'
             }`}
         >
-            <span aria-hidden>{online ? '●' : '○'}</span>
+            <img
+                src={online ? ICONS.online : ICONS.offline}
+                alt=""
+                aria-hidden
+                width={24}
+                height={24}
+                className="size-6 rounded-full bg-white p-0.5"
+            />
             {online ? 'Online' : 'Offline — data disimpan di HP'}
         </div>
     );

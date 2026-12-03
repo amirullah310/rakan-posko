@@ -1,16 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    ArrowRight,
-    Calculator,
-    HandHeart,
-    Info,
-    Map,
-    PackageCheck,
-    Smartphone,
-    WifiOff,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight, Info } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ItemIcon } from '@/components/item-icon';
+import { MARKER_IMAGES } from '@/components/map/marker-icons';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber } from '@/lib/format';
 import { POSKO_STATUS } from '@/lib/status';
@@ -19,9 +11,19 @@ import { home } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
 import type { ItemPriority, PoskoStatus } from '@/types/domain';
+import diklaim from '../../../images/ikon/operasional/diklaim.svg';
+import diterima from '../../../images/ikon/operasional/diterima.svg';
+import kebutuhan from '../../../images/ikon/operasional/kebutuhan.svg';
+import laporanHarian from '../../../images/ikon/operasional/laporan-harian.svg';
+import laporanTanpaSinyal from '../../../images/ilustrasi/laporan-tanpa-sinyal.webp';
+import layananInklusif from '../../../images/ilustrasi/layanan-inklusif.webp';
+import pengirimanRelawan from '../../../images/ilustrasi/pengiriman-relawan.webp';
+import poskoTepiSungai from '../../../images/latar/posko-tepi-sungai.webp';
+import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
 
 interface ItemStandard {
     id: number;
+    code: string;
     name: string;
     unit: string;
     rate: number;
@@ -37,7 +39,8 @@ const PROBLEMS: {
     problem: string;
     detail: string;
     solution: string;
-    icon: LucideIcon;
+    /** Ilustrasi dari paket aset visual tim. */
+    image: string;
 }[] = [
     {
         code: 'Masalah 1',
@@ -45,7 +48,7 @@ const PROBLEMS: {
         detail: 'Bantuan menumpuk di titik yang mudah dijangkau, sementara posko lain kekurangan.',
         solution:
             'Peta publik menampilkan kekurangan setiap posko. Bantuan yang sudah diklaim relawan langsung dikurangkan, sehingga posko yang sama tidak dibanjiri kiriman.',
-        icon: Map,
+        image: pengirimanRelawan,
     },
     {
         code: 'Masalah 2',
@@ -53,7 +56,7 @@ const PROBLEMS: {
         detail: 'Pendataan per kepala keluarga tidak memperlihatkan berapa bayi, balita, ibu hamil, dan lansia di posko.',
         solution:
             'Petugas melaporkan jumlah pengungsi per kategori. Kebutuhan seperti popok dan makanan pendamping ASI dihitung dari jumlah bayi dan balita, bukan ditebak.',
-        icon: Calculator,
+        image: layananInklusif,
     },
     {
         code: 'Masalah 3',
@@ -61,30 +64,30 @@ const PROBLEMS: {
         detail: 'Saat banjir, listrik dan jaringan seluler bisa putus berhari-hari. Formulir online tidak bisa dikirim.',
         solution:
             'Aplikasi posko tetap bisa dipakai tanpa sinyal. Laporan disimpan di HP dan terkirim otomatis begitu sinyal kembali, tanpa data ganda.',
-        icon: WifiOff,
+        image: laporanTanpaSinyal,
     },
 ];
 
-const STEPS: { title: string; text: string; icon: LucideIcon }[] = [
+const STEPS: { title: string; text: string; icon: string }[] = [
     {
         title: 'Petugas melapor dari HP',
         text: 'Jumlah pengungsi dan stok barang, tetap bisa walau tanpa sinyal.',
-        icon: Smartphone,
+        icon: laporanHarian,
     },
     {
         title: 'Server menghitung kekurangan',
         text: 'Kebutuhan 3 hari dikurangi stok dan bantuan yang sedang dikirim. Posko diberi status.',
-        icon: Calculator,
+        icon: kebutuhan,
     },
     {
         title: 'Relawan mengklaim barang',
         text: 'Relawan memilih barang yang kurang dan mencatat kirimannya. Kekurangan langsung berkurang.',
-        icon: HandHeart,
+        icon: diklaim,
     },
     {
         title: 'Posko mengonfirmasi',
         text: 'Petugas menandai bantuan diterima. Stok bertambah dan status posko diperbarui.',
-        icon: PackageCheck,
+        icon: diterima,
     },
 ];
 
@@ -110,6 +113,13 @@ export default function About({ items }: { items: ItemStandard[] }) {
 
             <div className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-8">
                 <header className="flex flex-col gap-4">
+                    <img
+                        src={poskoTepiSungai}
+                        alt="Ilustrasi posko bantuan di tepi sungai: relawan menerima kardus bantuan di depan tenda, dengan rumah panggung Aceh di belakangnya"
+                        width={1600}
+                        height={800}
+                        className="aspect-[2/1] w-full rounded-xl object-cover object-right sm:aspect-[5/2]"
+                    />
                     <p className="text-sm font-medium text-primary">
                         Tentang aplikasi
                     </p>
@@ -136,8 +146,17 @@ export default function About({ items }: { items: ItemStandard[] }) {
                         {PROBLEMS.map((p) => (
                             <li
                                 key={p.code}
-                                className="flex flex-col gap-3 rounded-lg border p-4"
+                                className="flex flex-col gap-3 overflow-hidden rounded-lg border p-4 pt-0"
                             >
+                                <img
+                                    src={p.image}
+                                    alt=""
+                                    aria-hidden
+                                    width={960}
+                                    height={640}
+                                    loading="lazy"
+                                    className="-mx-4 aspect-[3/2] w-[calc(100%+2rem)] max-w-none bg-[#eef3e8] object-contain"
+                                />
                                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                                     {p.code}
                                 </p>
@@ -145,11 +164,7 @@ export default function About({ items }: { items: ItemStandard[] }) {
                                 <p className="text-sm text-muted-foreground">
                                     {p.detail}
                                 </p>
-                                <div className="mt-auto flex gap-2 border-t pt-3 text-sm">
-                                    <p.icon
-                                        aria-hidden
-                                        className="mt-0.5 size-4 shrink-0 text-primary"
-                                    />
+                                <div className="mt-auto border-t pt-3 text-sm">
                                     <p>
                                         <span className="font-semibold">
                                             Solusi:{' '}
@@ -173,7 +188,14 @@ export default function About({ items }: { items: ItemStandard[] }) {
                                     <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
                                         {i + 1}
                                     </span>
-                                    <step.icon aria-hidden className="size-4" />
+                                    <img
+                                        src={step.icon}
+                                        alt=""
+                                        aria-hidden
+                                        width={32}
+                                        height={32}
+                                        className="size-8"
+                                    />
                                 </span>
                                 <h3 className="font-semibold">{step.title}</h3>
                                 <p className="text-sm text-muted-foreground">
@@ -191,7 +213,15 @@ export default function About({ items }: { items: ItemStandard[] }) {
                                 key={status}
                                 className="flex flex-col gap-1 p-3 sm:flex-row sm:items-center sm:gap-4"
                             >
-                                <span className="sm:w-48 sm:shrink-0">
+                                <span className="flex items-center gap-2 sm:w-56 sm:shrink-0">
+                                    <img
+                                        src={MARKER_IMAGES[status]}
+                                        alt=""
+                                        aria-hidden
+                                        width={24}
+                                        height={30}
+                                        className="h-[30px] w-6"
+                                    />
                                     <StatusBadge status={status} />
                                 </span>
                                 <span className="text-sm">
@@ -242,6 +272,14 @@ export default function About({ items }: { items: ItemStandard[] }) {
                     <CtaLink href={poskoCreate().url}>Daftarkan posko</CtaLink>
                 </nav>
             </div>
+            <img
+                src={kakiBukit}
+                alt=""
+                aria-hidden
+                width={1200}
+                height={160}
+                className="mt-4 h-16 w-full object-cover object-bottom sm:h-24"
+            />
         </>
     );
 }
@@ -280,7 +318,10 @@ function ItemStandards({ items }: { items: ItemStandard[] }) {
                     className="flex flex-col gap-1 rounded-lg border p-3"
                 >
                     <div className="flex items-start justify-between gap-2">
-                        <span className="font-semibold">{item.name}</span>
+                        <span className="flex items-center gap-2 font-semibold">
+                            <ItemIcon code={item.code} className="size-8" />
+                            {item.name}
+                        </span>
                         <span className="text-xs whitespace-nowrap text-muted-foreground">
                             {PRIORITY_LABEL[item.priority]}
                         </span>

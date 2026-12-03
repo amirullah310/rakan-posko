@@ -1,4 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { itemIcon } from '@/lib/item-icons';
+import { ICONS } from '../icons';
 import { useState } from 'react';
 import { Screen } from '../components/screen';
 import { useToast } from '../components/toast';
@@ -41,9 +43,17 @@ export function IncomingAidScreen({ onBack }: Props) {
             </p>
 
             {pledges.length === 0 ? (
-                <p className="rounded-2xl border-2 border-dashed border-gray-300 p-4 text-gray-700">
+                <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-gray-300 p-6 text-center text-gray-700">
+                    <img
+                        src={ICONS.dikirim}
+                        alt=""
+                        aria-hidden
+                        width={48}
+                        height={48}
+                        className="size-12"
+                    />
                     Belum ada bantuan dalam perjalanan.
-                </p>
+                </div>
             ) : null}
 
             {pledges.map((pledge) => (
@@ -73,11 +83,24 @@ function PledgeCard({
 }) {
     const [open, setOpen] = useState(false);
     const unit = item?.unit ?? '';
+    const icon = itemIcon(item?.code);
 
     return (
         <article className="flex flex-col gap-2 rounded-2xl border-2 border-gray-200 p-4">
-            <h2 className="text-lg font-bold">
-                {formatQty(pledge.qty)} {unit} {item?.name}
+            <h2 className="flex items-center gap-3 text-lg font-bold">
+                {icon ? (
+                    <img
+                        src={icon}
+                        alt=""
+                        aria-hidden
+                        width={40}
+                        height={40}
+                        className="size-10 shrink-0 rounded-lg bg-teal-50 p-1"
+                    />
+                ) : null}
+                <span>
+                    {formatQty(pledge.qty)} {unit} {item?.name}
+                </span>
             </h2>
             <p className="text-gray-700">Dari {pledge.volunteer_name}</p>
             <p className="text-sm text-gray-700">
@@ -94,7 +117,15 @@ function PledgeCard({
                     className="rounded-xl bg-green-50 px-3 py-2 font-semibold text-green-800"
                     role="status"
                 >
-                    ✓ Diterima {formatQty(confirmation.received_qty)} {unit}
+                    <img
+                        src={ICONS.diterima}
+                        alt=""
+                        aria-hidden
+                        width={24}
+                        height={24}
+                        className="mr-1 inline size-6 align-[-6px]"
+                    />
+                    Diterima {formatQty(confirmation.received_qty)} {unit}
                     {confirmation.state === 'pending'
                         ? ' — menunggu sinyal'
                         : ' — terkirim'}

@@ -38,6 +38,7 @@ final class MapPoskoResource extends JsonResource
             'top_shortages' => $this->whenLoaded('needs', fn () => $this->needs
                 ->take(MapQuery::TOP_SHORTAGES)
                 ->map(fn (PoskoNeed $need): array => [
+                    'item_code' => $need->item->code,
                     'item_name' => $need->item->name,
                     'unit' => $need->item->unit,
                     'shortage_qty' => $need->shortage_qty,

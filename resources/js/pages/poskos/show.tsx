@@ -1,4 +1,5 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
+import riwayatIcon from '../../../images/ikon/operasional/riwayat.svg';
 import type { ReactNode } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from 'lucide-react';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
@@ -10,7 +11,8 @@ import {
     formatQty,
     formatRelative,
 } from '@/lib/format';
-import { REFUGEE_FIELDS } from '@/lib/refugees';
+import { ItemIcon } from '@/components/item-icon';
+import { DISABILITY_ICON, REFUGEE_FIELDS } from '@/lib/refugees';
 import { cn } from '@/lib/utils';
 import { home } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
@@ -133,11 +135,13 @@ export default function PoskoShow({
                                 <RefugeeCell
                                     key={field.key}
                                     label={field.label}
+                                    icon={field.icon}
                                     value={report[field.key]}
                                 />
                             ))}
                             <RefugeeCell
                                 label="Disabilitas*"
+                                icon={DISABILITY_ICON}
                                 value={report.disabilitas}
                             />
                         </dl>
@@ -220,14 +224,26 @@ export default function PoskoShow({
                                         )}
                                     >
                                         <td className="px-3 py-2">
-                                            <p className="font-medium">
-                                                {need.item_name}
-                                            </p>
-                                            <p className="text-xs text-muted-foreground">
-                                                {PRIORITY_LABEL[need.priority]}
-                                                {need.coverage_days !== null &&
-                                                    ` · cukup ${formatDays(need.coverage_days)}`}
-                                            </p>
+                                            <div className="flex items-center gap-2.5">
+                                                <ItemIcon
+                                                    code={need.item_code}
+                                                />
+                                                <div>
+                                                    <p className="font-medium">
+                                                        {need.item_name}
+                                                    </p>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {
+                                                            PRIORITY_LABEL[
+                                                                need.priority
+                                                            ]
+                                                        }
+                                                        {need.coverage_days !==
+                                                            null &&
+                                                            ` · cukup ${formatDays(need.coverage_days)}`}
+                                                    </p>
+                                                </div>
+                                            </div>
                                         </td>
                                         <td className="px-3 py-2 text-right">
                                             {formatQty(
@@ -283,9 +299,25 @@ export default function PoskoShow({
     );
 }
 
-function RefugeeCell({ label, value }: { label: string; value: number }) {
+function RefugeeCell({
+    label,
+    icon,
+    value,
+}: {
+    label: string;
+    icon: string;
+    value: number;
+}) {
     return (
-        <div className="rounded-md border px-2 py-2 text-center">
+        <div className="flex flex-col items-center rounded-md border px-2 py-2 text-center">
+            <img
+                src={icon}
+                alt=""
+                aria-hidden
+                width={32}
+                height={32}
+                className="mb-1 size-8"
+            />
             <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="text-lg font-bold">{formatNumber(value)}</dd>
         </div>
@@ -334,6 +366,7 @@ function HelpButton({
                 posko: { id: posko.id, name: posko.name },
                 item: {
                     id: need.item_id,
+                    code: need.item_code,
                     name: need.item_name,
                     unit: need.unit,
                 },
@@ -353,11 +386,14 @@ function NeedCard({ need, action }: { need: PoskoNeed; action: ReactNode }) {
             )}
         >
             <div className="flex items-start justify-between gap-2">
-                <div>
-                    <p className="font-medium">{need.item_name}</p>
-                    <p className="text-xs text-muted-foreground">
-                        {PRIORITY_LABEL[need.priority]}
-                    </p>
+                <div className="flex items-start gap-2.5">
+                    <ItemIcon code={need.item_code} />
+                    <div>
+                        <p className="font-medium">{need.item_name}</p>
+                        <p className="text-xs text-muted-foreground">
+                            {PRIORITY_LABEL[need.priority]}
+                        </p>
+                    </div>
                 </div>
                 <div className="text-right">
                     <p className="text-xs text-muted-foreground">Kurang</p>
@@ -387,6 +423,7 @@ interface StockRow {
     uuid: string;
     type: 'masuk' | 'keluar' | 'koreksi';
     qty: number;
+    item_code: string;
     item_name: string;
     unit: string;
     note: string | null;
@@ -409,7 +446,18 @@ const STOCK_TYPE_LABEL: Record<StockRow['type'], string> = {
 function HistorySection({ history }: { history: PoskoHistory }) {
     return (
         <section aria-labelledby="history" className="flex flex-col gap-4">
-            <h2 id="history" className="text-lg font-semibold">
+            <h2
+                id="history"
+                className="flex items-center gap-2 text-lg font-semibold"
+            >
+                <img
+                    src={riwayatIcon}
+                    alt=""
+                    aria-hidden
+                    width={28}
+                    height={28}
+                    className="size-7"
+                />
                 Riwayat (khusus koordinator)
             </h2>
 
@@ -461,16 +509,24 @@ function HistorySection({ history }: { history: PoskoHistory }) {
                                     key={row.uuid}
                                     className="flex items-start justify-between gap-2 px-3 py-2"
                                 >
-                                    <div>
-                                        <p className="font-medium">
-                                            {row.item_name}
-                                        </p>
-                                        <p className="text-xs text-muted-foreground">
-                                            {formatDateTime(row.recorded_at)}
-                                            {row.from_pledge &&
-                                                ' · dari klaim relawan'}
-                                            {row.note && ` · ${row.note}`}
-                                        </p>
+                                    <div className="flex items-start gap-2.5">
+                                        <ItemIcon
+                                            code={row.item_code}
+                                            className="size-8"
+                                        />
+                                        <div>
+                                            <p className="font-medium">
+                                                {row.item_name}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {formatDateTime(
+                                                    row.recorded_at,
+                                                )}
+                                                {row.from_pledge &&
+                                                    ' · dari klaim relawan'}
+                                                {row.note && ` · ${row.note}`}
+                                            </p>
+                                        </div>
                                     </div>
                                     <p className="text-right whitespace-nowrap">
                                         <span className="text-xs text-muted-foreground">

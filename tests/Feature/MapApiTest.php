@@ -32,7 +32,7 @@ it('returns the documented JSON structure with a short public cache', function (
             'data' => [[
                 'id', 'name', 'kabupaten', 'kecamatan', 'gampong', 'lat', 'lng', 'status',
                 'status_reason', 'total_refugees', 'last_report_at', 'needs_score',
-                'top_shortages' => [['item_name', 'unit', 'shortage_qty']],
+                'top_shortages' => [['item_code', 'item_name', 'unit', 'shortage_qty']],
             ]],
         ])
         ->assertJsonPath('summary.poskos', 12)

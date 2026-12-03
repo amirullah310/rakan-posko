@@ -22,7 +22,7 @@ it('shows a verified posko with refugees and the full needs table to guests', fu
             ->has('posko.needs', 12)
             ->has('posko.needs.0', fn (Assert $need) => $need
                 ->hasAll([
-                    'item_id', 'item_name', 'unit', 'priority', 'consumption', 'required_qty',
+                    'item_id', 'item_code', 'item_name', 'unit', 'priority', 'consumption', 'required_qty',
                     'available_qty', 'in_transit_qty', 'shortage_qty', 'coverage_days',
                 ]))
             // kontak petugas tidak untuk publik

@@ -147,3 +147,8 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Penanda posko terpilih di peta Leaflet (lihat components/map/marker-icons.ts). */
+.posko-marker-selected {
+    filter: drop-shadow(0 3px 4px rgb(16 54 74 / 0.45));
+}
