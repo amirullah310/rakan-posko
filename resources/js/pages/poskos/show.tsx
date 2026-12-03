@@ -341,7 +341,7 @@ function RefugeeCell({
 function Shortage({ need }: { need: PoskoNeed }) {
     if (need.shortage_qty <= 0) {
         return (
-            <span className="inline-flex items-center gap-1 font-medium text-green-800 dark:text-green-400">
+            <span className="inline-flex items-center gap-1 font-medium text-[#065e4d] dark:text-[#5fd3bd]">
                 <CheckCircle2 aria-hidden className="size-4" />
                 Cukup
             </span>

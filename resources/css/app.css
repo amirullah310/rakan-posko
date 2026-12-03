@@ -66,8 +66,8 @@
     /* Token status posko (PRD §15.2). Warna selalu disertai label + ikon. */
     --color-status-merah: #dc2626;
     --color-status-kuning: #d97706;
-    --color-status-hijau: #16a34a;
-    --color-status-abu: #6b7280;
+    --color-status-hijau: #087a69;
+    --color-status-abu: #6b7394;
 }
 
 :root {

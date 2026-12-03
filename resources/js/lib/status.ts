@@ -47,21 +47,21 @@ export const POSKO_STATUS: Record<PoskoStatus, StatusMeta> = {
     hijau: {
         label: 'Cukup',
         description: 'Kebutuhan utama tercukupi 3 hari',
-        color: '#16a34a',
-        badgeClass: 'border border-status-hijau bg-green-50 text-green-800',
+        color: '#087a69',
+        badgeClass: 'border border-status-hijau bg-[#e3f3ef] text-[#065e4d]',
         icon: CheckCircle2,
     },
     tidak_melapor: {
         label: 'Tidak melapor',
         description: 'Tidak ada laporan lebih dari 24 jam',
-        color: '#6b7280',
-        badgeClass: 'border border-status-abu bg-gray-100 text-gray-800',
+        color: '#6b7394',
+        badgeClass: 'border border-status-abu bg-[#eef1f8] text-[#2a3358]',
         icon: CircleSlash,
     },
     belum_terverifikasi: {
         label: 'Belum terverifikasi',
         description: 'Menunggu verifikasi koordinator',
-        color: '#6b7280',
+        color: '#6b7394',
         badgeClass:
             'border border-dashed border-status-abu bg-white text-gray-700',
         icon: CircleDashed,
@@ -94,15 +94,15 @@ export const PLEDGE_STATUS: Record<PledgeStatus, StatusMeta> = {
     diterima: {
         label: 'Diterima',
         description: 'Bantuan sudah diterima posko',
-        color: '#16a34a',
-        badgeClass: 'border border-status-hijau bg-green-50 text-green-800',
+        color: '#087a69',
+        badgeClass: 'border border-status-hijau bg-[#e3f3ef] text-[#065e4d]',
         icon: CheckCircle2,
     },
     batal: {
         label: 'Batal',
         description: 'Klaim dibatalkan',
-        color: '#6b7280',
-        badgeClass: 'border border-status-abu bg-gray-100 text-gray-800',
+        color: '#6b7394',
+        badgeClass: 'border border-status-abu bg-[#eef1f8] text-[#2a3358]',
         icon: XCircle,
     },
 };

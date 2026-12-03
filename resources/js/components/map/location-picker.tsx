@@ -82,7 +82,7 @@ export function LocationPicker({ value, onChange }: Props) {
                                 pathOptions={{
                                     color: '#ffffff',
                                     weight: 3,
-                                    fillColor: '#1d4ed8',
+                                    fillColor: '#234fd5',
                                     fillOpacity: 1,
                                 }}
                             />

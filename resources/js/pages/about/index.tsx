@@ -18,7 +18,7 @@ import laporanHarian from '../../../images/gotong-royong/ikon/koordinasi/catat-w
 import laporanTanpaSinyal from '../../../images/gotong-royong/adegan/isi-daya.webp';
 import layananInklusif from '../../../images/gotong-royong/adegan/bagi-selimut.webp';
 import pengirimanRelawan from '../../../images/gotong-royong/adegan/angkut-gerobak.webp';
-import poskoTepiSungai from '../../../images/latar/serah-terima-posko.webp';
+import terasMeunasah from '../../../images/gotong-royong/panorama/teras-meunasah.webp';
 import kakiBukit from '../../../images/gotong-royong/pembatas/pesisir.svg';
 
 interface ItemStandard {
@@ -110,11 +110,11 @@ export default function About({ items }: { items: ItemStandard[] }) {
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6">
                 <header className="flex flex-col gap-4">
                     <img
-                        src={poskoTepiSungai}
-                        alt="Lukisan relawan menyerahkan kardus bantuan di depan tenda posko dan rumah panggung Aceh"
+                        src={terasMeunasah}
+                        alt="Lukisan meunasah gampong dengan terpal bantuan dan peti logistik, warga berjalan di pematang sawah"
                         width={1774}
                         height={887}
-                        className="aspect-[2/1] w-full rounded-2xl object-cover object-bottom sm:aspect-[3/1]"
+                        className="aspect-[2/1] w-full rounded-2xl object-cover object-[center_70%] sm:aspect-[3/1]"
                     />
                     <h1 className="font-display text-5xl leading-none sm:text-6xl">
                         Rakan Posko

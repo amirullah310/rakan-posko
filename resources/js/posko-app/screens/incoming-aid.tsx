@@ -114,7 +114,7 @@ function PledgeCard({
 
             {confirmation ? (
                 <p
-                    className="rounded-xl bg-green-50 px-3 py-2 font-semibold text-green-800"
+                    className="rounded-xl bg-[#e3f3ef] px-3 py-2 font-semibold text-[#065e4d]"
                     role="status"
                 >
                     <img
