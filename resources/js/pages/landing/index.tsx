@@ -101,7 +101,7 @@ export default function Landing({
                 <ProblemSection />
             </div>
 
-            <div className="bg-[#fff7e2] dark:bg-[#1a2450]">
+            <div className="border-y bg-background">
                 <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
                     <HowItWorks />
                 </div>
@@ -217,7 +217,7 @@ function Hero() {
                     </Link>
                     <Link
                         href={needsIndex()}
-                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#19284f] transition-colors hover:bg-[#fff7e2] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#19284f] transition-colors hover:bg-[#e9effd] sm:px-6 sm:py-3.5"
                     >
                         Bantu penuhi kebutuhan
                     </Link>
@@ -265,7 +265,7 @@ function ProblemSection() {
                             aria-hidden
                             width={56}
                             height={56}
-                            className="row-span-2 size-14 rounded-2xl bg-[#fff7e2] p-2"
+                            className="row-span-2 size-14 rounded-2xl bg-[#e9effd] p-2"
                         />
                         <h3 className="text-xl font-semibold text-balance">
                             {p.title}
@@ -313,7 +313,7 @@ function HowItWorks() {
                                     aria-hidden
                                     width={32}
                                     height={32}
-                                    className="size-11 rounded-xl bg-[#fff7e2] p-1.5"
+                                    className="size-11 rounded-xl bg-[#e9effd] p-1.5"
                                 />
                                 <span className="font-display text-3xl text-muted-foreground/60">
                                     {i + 1}
@@ -409,7 +409,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                                     aria-hidden
                                     width={40}
                                     height={40}
-                                    className="size-10 rounded-xl bg-[#fff7e2] p-1.5"
+                                    className="size-10 rounded-xl bg-[#e9effd] p-1.5"
                                 />
                                 {role.who}
                             </h3>

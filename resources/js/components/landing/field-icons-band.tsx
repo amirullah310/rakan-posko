@@ -61,7 +61,7 @@ export function FieldIconsBand() {
                                             aria-hidden
                                             width={40}
                                             height={40}
-                                            className="size-10 rounded-full bg-[#fff7e2] p-1.5"
+                                            className="size-10 rounded-full bg-[#e9effd] p-1.5"
                                         />
                                         <span className="text-sm font-medium whitespace-nowrap">
                                             {icon.label}

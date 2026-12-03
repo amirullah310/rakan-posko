@@ -104,7 +104,7 @@ export function OfflineBand() {
 
                         <Link
                             href={poskoApp()}
-                            className="w-fit rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#19284f] transition-colors hover:bg-[#fff7e2]"
+                            className="w-fit rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#19284f] transition-colors hover:bg-[#e9effd]"
                         >
                             Buka aplikasi posko
                         </Link>

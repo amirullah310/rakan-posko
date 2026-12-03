@@ -52,7 +52,7 @@ export function JoinBand({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                     {canRegisterPosko && (
                         <Link
                             href={poskoCreate()}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#19284f]/15 bg-white px-6 py-3.5 font-semibold transition-colors hover:bg-[#fff7e2]"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#19284f]/15 bg-white px-6 py-3.5 font-semibold transition-colors hover:bg-[#e9effd]"
                         >
                             <MapPinPlus aria-hidden className="size-4" />
                             Daftarkan posko
