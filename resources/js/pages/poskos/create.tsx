@@ -1,5 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import poskoKeliling from '../../../images/ilustrasi/posko-keliling.webp';
+import poskoKeliling from '../../../images/gotong-royong/vinyet/daftar-posko.webp';
 import { Info } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import InputError from '@/components/input-error';
@@ -94,9 +94,9 @@ export default function PoskoCreate({ needsPhone }: Props) {
                         src={poskoKeliling}
                         alt=""
                         aria-hidden
-                        width={960}
-                        height={960}
-                        className="mx-auto w-40 sm:w-48"
+                        width={720}
+                        height={480}
+                        className="mx-auto w-56 sm:w-64"
                     />
                     <h1 className="font-display text-4xl leading-tight sm:text-5xl">
                         Daftarkan posko

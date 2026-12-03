@@ -8,7 +8,6 @@ import { OfflineBand } from '@/components/landing/offline-band';
 import { Em, SectionHeading } from '@/components/landing/section-heading';
 import { JoinBand } from '@/components/landing/join-band';
 import { SiteFooter } from '@/components/landing/site-footer';
-import { PatternBand } from '@/components/pattern-band';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatNumber, formatQty } from '@/lib/format';
@@ -16,24 +15,18 @@ import { about, login, map, poskoApp } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate, show as poskoShow } from '@/routes/poskos';
 import type { MapPosko, NeedRow } from '@/types/domain';
-import diklaim from '../../../images/ikon/operasional/diklaim.svg';
-import diterima from '../../../images/ikon/operasional/diterima.svg';
-import kebutuhan from '../../../images/ikon/operasional/kebutuhan.svg';
-import jembatan from '../../../images/ikon/lapangan/jembatan.svg';
-import radio from '../../../images/ikon/lapangan/radio.svg';
-import komposisiPengungsi from '../../../images/ikon/operasional/komposisi-pengungsi.svg';
-import koordinator from '../../../images/ikon/operasional/koordinator.svg';
-import laporanHarian from '../../../images/ikon/operasional/laporan-harian.svg';
-import petugas from '../../../images/ikon/operasional/petugas.svg';
-import relawan from '../../../images/ikon/operasional/relawan.svg';
-import koordinasiPeta from '../../../images/ilustrasi/koordinasi-peta.webp';
-import laporanTanpaSinyal from '../../../images/ilustrasi/laporan-tanpa-sinyal.webp';
-import layananInklusif from '../../../images/ilustrasi/layanan-inklusif.webp';
-import poskoKeliling from '../../../images/ilustrasi/posko-keliling.webp';
-import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
-import serahTerimaPosko from '../../../images/latar/serah-terima-posko.webp';
+import { FieldIconsBand } from '@/components/landing/field-icons-band';
+import { Sticker } from '@/components/landing/sticker';
+import { fieldIcon } from '@/lib/gotong-royong';
+import angkutGerobak from '../../../images/gotong-royong/adegan/angkut-gerobak.webp';
+import pasangTenda from '../../../images/gotong-royong/adegan/pasang-tenda.webp';
+import periksaBeras from '../../../images/gotong-royong/adegan/periksa-beras.webp';
+import timbangPrioritas from '../../../images/gotong-royong/adegan/timbang-prioritas.webp';
+import dermagaPagi from '../../../images/gotong-royong/panorama/dermaga-pagi.webp';
+import termosNasi from '../../../images/gotong-royong/stiker/termos-nasi.webp';
+import tikarTergulung from '../../../images/gotong-royong/stiker/tikar-tergulung.webp';
+import menungguKabar from '../../../images/gotong-royong/vinyet/menunggu-kabar.webp';
 import garisPerjalanan from '../../../images/ornamen/garis-perjalanan.svg';
-import bulirPadi from '../../../images/pola/bulir-padi.svg';
 
 interface Props {
     stats: LandingStats;
@@ -45,17 +38,17 @@ interface Props {
 
 const PROBLEMS = [
     {
-        icon: jembatan,
+        icon: fieldIcon('jalan-alternatif'),
         title: 'Bantuan menumpuk di tempat yang mudah dijangkau',
         text: 'Posko di tepi jalan besar kebanjiran kiriman, posko di ujung gampong kekurangan. Peta Rakan Posko menampilkan kekurangan setiap posko, dan barang yang sudah diklaim relawan langsung dikurangkan.',
     },
     {
-        icon: komposisiPengungsi,
+        icon: fieldIcon('akses-ramp'),
         title: 'Kebutuhan kelompok rentan tidak terhitung',
         text: 'Pendataan per kepala keluarga tidak memperlihatkan berapa bayi, balita, ibu hamil, dan lansia. Di sini petugas melapor per kelompok, sehingga popok dan MPASI dihitung, bukan ditebak.',
     },
     {
-        icon: radio,
+        icon: fieldIcon('baterai-portabel'),
         title: 'Formulir online berhenti saat sinyal mati',
         text: 'Aplikasi petugas posko menyimpan laporan di HP dan mengirimnya otomatis begitu sinyal kembali, tanpa data ganda.',
     },
@@ -63,22 +56,22 @@ const PROBLEMS = [
 
 const STEPS = [
     {
-        icon: laporanHarian,
+        icon: fieldIcon('catat-waktu'),
         title: 'Petugas melapor',
         text: 'Jumlah pengungsi per kelompok & stok barang, dari HP.',
     },
     {
-        icon: kebutuhan,
+        icon: fieldIcon('rekap-per-posko'),
         title: 'Kekurangan dihitung',
         text: 'Kebutuhan 3 hari dikurangi stok dan kiriman di jalan.',
     },
     {
-        icon: diklaim,
+        icon: fieldIcon('label-muatan'),
         title: 'Relawan mengklaim',
         text: 'Pilih barang yang kurang; kekurangan langsung berkurang.',
     },
     {
-        icon: diterima,
+        icon: fieldIcon('buku-serah-terima'),
         title: 'Posko mengonfirmasi',
         text: 'Barang diterima, stok bertambah, status diperbarui.',
     },
@@ -108,13 +101,17 @@ export default function Landing({
                 <ProblemSection />
             </div>
 
-            <PatternBand pattern={bulirPadi}>
-                <HowItWorks />
-            </PatternBand>
+            <div className="bg-[#fff4d6] dark:bg-[#1a2450]">
+                <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+                    <HowItWorks />
+                </div>
+            </div>
 
             <div className="mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
                 <RolesSection canRegisterPosko={canRegisterPosko} />
             </div>
+
+            <FieldIconsBand />
 
             <OfflineBand />
 
@@ -157,13 +154,13 @@ export default function Landing({
                             }
                         />
                         <img
-                            src={layananInklusif}
+                            src={menungguKabar}
                             alt=""
                             aria-hidden
-                            width={960}
-                            height={960}
+                            width={609}
+                            height={600}
                             loading="lazy"
-                            className="hidden w-full max-w-xs lg:block"
+                            className="hidden w-full max-w-64 lg:block"
                         />
                     </div>
                     <Faq />
@@ -182,40 +179,41 @@ function Hero() {
             className="relative isolate -mt-16 h-[calc(100svh+3rem)] min-h-[41rem] overflow-hidden sm:-mt-[4.25rem] sm:h-[calc(100svh+4rem)] sm:min-h-[44rem]"
         >
             <img
-                src={serahTerimaPosko}
-                alt="Lukisan relawan menyerahkan kardus bantuan di depan tenda posko dan rumah panggung Aceh, dengan sungai dan perbukitan di belakangnya"
+                src={dermagaPagi}
+                alt="Lukisan relawan berompi pelampung menyerahkan kardus bantuan dari perahu ke warga di dermaga kayu sebuah gampong di tepi sungai"
                 width={1774}
                 height={887}
                 fetchPriority="high"
-                className="absolute inset-0 -z-10 size-full object-cover object-[58%_bottom] lg:object-bottom"
+                className="absolute inset-0 -z-10 size-full object-cover object-[72%_bottom] lg:object-bottom"
             />
 
-            {/* Tanpa lapisan: judul putih diletakkan di langit biru yang
-                kosong di bagian atas lukisan, sehingga gambar tetap jernih. */}
-            <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-24 text-center text-white sm:pt-28 lg:pt-[max(7rem,12svh)]">
+            {/* Tanpa lapisan: judul putih di langit kobalt kosong di kiri atas
+                lukisan (memang disiapkan untuk judul). Bayangan teks tipis
+                hanya menjaga keterbacaan di atas bukit. */}
+            <div className="mx-auto flex max-w-6xl flex-col items-start px-5 pt-24 text-white [text-shadow:0_2px_18px_rgb(16_24_80/0.35)] sm:px-6 sm:pt-28 lg:pt-[max(6.5rem,11svh)]">
                 <h1
                     id="hero-title"
-                    className="font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[4.75rem]"
+                    className="max-w-2xl font-display text-[2.9rem] leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]"
                 >
                     Setiap posko terlihat, setiap bantuan{' '}
-                    <em className="text-[#ffd494] italic">sampai.</em>
+                    <em className="text-[#ffd44b] italic">sampai.</em>
                 </h1>
-                <p className="mt-5 max-w-2xl text-base font-medium text-pretty text-white/90 sm:text-lg">
+                <p className="mt-5 max-w-lg text-base font-medium text-pretty text-white sm:text-lg">
                     Rakan Posko menghubungkan petugas posko pengungsian,
                     relawan, dan koordinator dalam satu peta kebutuhan, dan
                     tetap bekerja saat sinyal putus.
                 </p>
-                <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <div className="mt-7 flex flex-wrap gap-3 [text-shadow:none]">
                     <Link
                         href={map()}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#0c5f59] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087f68] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#066a57] sm:px-6 sm:py-3.5"
                     >
                         Lihat peta posko
                         <ArrowRight aria-hidden className="size-4" />
                     </Link>
                     <Link
                         href={needsIndex()}
-                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#10364a] transition-colors hover:bg-[#eef6f2] sm:px-6 sm:py-3.5"
+                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-[#1c2650] transition-colors hover:bg-[#e9effd] sm:px-6 sm:py-3.5"
                     >
                         Bantu penuhi kebutuhan
                     </Link>
@@ -243,13 +241,12 @@ function ProblemSection() {
                     description="Tiga masalah yang terlihat di lapangan, dan jawaban Rakan Posko untuk masing-masing."
                 />
                 <img
-                    src={poskoKeliling}
-                    alt=""
-                    aria-hidden
+                    src={periksaBeras}
+                    alt="Relawan menimbang karung beras di gudang posko"
                     width={960}
-                    height={960}
+                    height={720}
                     loading="lazy"
-                    className="mt-8 hidden w-full max-w-sm lg:block"
+                    className="mt-8 hidden aspect-[4/3] w-full max-w-md rounded-2xl object-cover lg:block"
                 />
             </div>
             <ol className="flex flex-col">
@@ -264,7 +261,7 @@ function ProblemSection() {
                             aria-hidden
                             width={56}
                             height={56}
-                            className="row-span-2 size-14 rounded-2xl bg-[#e2f3f0] p-2"
+                            className="row-span-2 size-14 rounded-2xl bg-[#e9effd] p-2"
                         />
                         <h3 className="text-xl font-semibold text-balance">
                             {p.title}
@@ -312,7 +309,7 @@ function HowItWorks() {
                                     aria-hidden
                                     width={32}
                                     height={32}
-                                    className="size-11 rounded-xl bg-[#e2f3f0] p-1.5"
+                                    className="size-11 rounded-xl bg-[#e9effd] p-1.5"
                                 />
                                 <span className="font-display text-3xl text-muted-foreground/60">
                                     {i + 1}
@@ -335,24 +332,27 @@ function HowItWorks() {
 function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
     const roles = [
         {
-            image: laporanTanpaSinyal,
-            icon: petugas,
+            image: pasangTenda,
+            alt: 'Tiga warga mendirikan tenda posko bersama',
+            icon: fieldIcon('kanopi'),
             who: 'Petugas posko',
             text: 'Lapor jumlah pengungsi, catat stok, dan konfirmasi bantuan yang datang, dari satu aplikasi di HP.',
             cta: 'Buka aplikasi posko',
             href: poskoApp().url,
         },
         {
-            image: serahTerima,
-            icon: relawan,
+            image: angkutGerobak,
+            alt: 'Relawan mendorong gerobak berisi bantuan melewati jembatan kayu',
+            icon: fieldIcon('rompi-relawan'),
             who: 'Relawan & donatur',
             text: 'Lihat barang yang benar-benar kurang, klaim yang bisa Anda kirim, lalu pantau sampai posko menerimanya.',
             cta: 'Lihat kebutuhan',
             href: needsIndex().url,
         },
         {
-            image: koordinasiPeta,
-            icon: koordinator,
+            image: timbangPrioritas,
+            alt: 'Perwakilan warga membahas prioritas kebutuhan di balai pada malam hari',
+            icon: fieldIcon('radius-layanan'),
             who: 'Koordinator wilayah',
             text: 'Pantau posko kritis dan yang lama tidak melapor, hubungi petugasnya, dan verifikasi posko baru.',
             cta: 'Masuk sebagai koordinator',
@@ -387,15 +387,14 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                         key={role.who}
                         className="group flex flex-col overflow-hidden rounded-2xl border bg-card"
                     >
-                        <div className="bg-[#eef3e8] px-6 pt-6 dark:bg-[#17374a]">
+                        <div className="overflow-hidden">
                             <img
                                 src={role.image}
-                                alt=""
-                                aria-hidden
+                                alt={role.alt}
                                 width={960}
                                 height={720}
                                 loading="lazy"
-                                className="mx-auto aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                             />
                         </div>
                         <div className="flex flex-1 flex-col gap-3 p-6">
@@ -406,7 +405,7 @@ function RolesSection({ canRegisterPosko }: { canRegisterPosko: boolean }) {
                                     aria-hidden
                                     width={40}
                                     height={40}
-                                    className="size-10 rounded-xl bg-[#e2f3f0] p-1.5"
+                                    className="size-10 rounded-xl bg-[#e9effd] p-1.5"
                                 />
                                 {role.who}
                             </h3>
@@ -442,8 +441,20 @@ function UrgentNeeds({
     return (
         <section
             aria-labelledby="urgent-title"
-            className="flex flex-col gap-10"
+            className="relative isolate flex flex-col gap-10"
         >
+            <Sticker
+                src={termosNasi}
+                width={420}
+                height={398}
+                className="-top-16 right-[34%] w-28 rotate-6"
+            />
+            <Sticker
+                src={tikarTergulung}
+                width={420}
+                height={280}
+                className="-bottom-14 -left-12 w-40 -rotate-6"
+            />
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading
                     id="urgent-title"

@@ -3,8 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { home, map } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
-import bukitSeusaiHujan from '../../../images/latar/bukit-seusai-hujan.webp';
-import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
+import bukitSeusaiHujan from '../../../images/gotong-royong/panorama/jalan-pulih.webp';
+import kakiBukit from '../../../images/gotong-royong/pembatas/pematang.svg';
 
 /**
  * Layout halaman masuk/daftar: logo + nama aplikasi, kartu form, jalan pulang
@@ -27,11 +27,11 @@ export default function AuthSimpleLayout({
                 <img
                     src={bukitSeusaiHujan}
                     alt=""
-                    width={1024}
-                    height={1536}
+                    width={800}
+                    height={1200}
                     className="absolute inset-0 size-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#10364a]/85 to-transparent p-8 pt-24 text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1c2650]/85 to-transparent p-8 pt-24 text-white">
                     <p className="max-w-sm text-xl leading-snug font-semibold">
                         Kawan posko pengungsian: lapor tanpa sinyal, bantuan
                         sampai ke yang paling membutuhkan.

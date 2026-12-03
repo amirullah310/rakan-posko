@@ -71,84 +71,98 @@
 }
 
 :root {
-    /* Latar putih bersih; biru petrol & teal posko dari paket aset visual tim. */
+    /* Palet "Gotong Royong": navy tinta, hijau hutan hujan, ultramarine,
+       aqua sungai, lime, oranye, dan kuning emas (paket aset tim). */
     --background: #ffffff;
-    --foreground: #10364a;
+    --foreground: #1c2650;
     --card: #ffffff;
-    --card-foreground: #10364a;
+    --card-foreground: #1c2650;
     --popover: #ffffff;
-    --popover-foreground: #10364a;
-    --primary: #0f766e;
+    --popover-foreground: #1c2650;
+    --primary: #087f68;
     --primary-foreground: #ffffff;
-    --secondary: #f3f5f5;
-    --secondary-foreground: #10364a;
-    --muted: #f3f5f5;
-    --muted-foreground: #56696f;
-    --accent: #edf2f1;
-    --accent-foreground: #10364a;
+    --secondary: #f2f5fd;
+    --secondary-foreground: #1c2650;
+    --muted: #f2f5fd;
+    --muted-foreground: #525a7a;
+    --accent: #e9effd;
+    --accent-foreground: #1c2650;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: #e4e8e8;
-    --input: #d3dada;
-    --ring: #0f766e;
-    --chart-1: #0f766e;
-    --chart-2: #86d8e3;
-    --chart-3: #10364a;
-    --chart-4: #f4a45f;
-    --chart-5: #62a977;
+    --border: #e1e6f2;
+    --input: #cdd4e6;
+    --ring: #214eea;
+    --chart-1: #087f68;
+    --chart-2: #19c4ce;
+    --chart-3: #214eea;
+    --chart-4: #ff7040;
+    --chart-5: #b7e23a;
     --radius: 0.75rem;
-    --sidebar: #f8faf9;
-    --sidebar-foreground: #10364a;
-    --sidebar-primary: #0f766e;
+    --sidebar: #f6f8fe;
+    --sidebar-foreground: #1c2650;
+    --sidebar-primary: #087f68;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #edf2f1;
-    --sidebar-accent-foreground: #10364a;
-    --sidebar-border: #e3ddcb;
-    --sidebar-ring: #0f766e;
+    --sidebar-accent: #e9effd;
+    --sidebar-accent-foreground: #1c2650;
+    --sidebar-border: #e1e6f2;
+    --sidebar-ring: #214eea;
 
-    /* Aksen hangat (atap tenda di logo), hanya untuk dekorasi kecil. */
-    --brand-sand: #f9f3dc;
-    --brand-orange: #f4a45f;
-    --brand-navy: #10364a;
+    /* Warna seri untuk dekorasi (latar pita, aksen ilustrasi). */
+    --brand-ultramarine: #214eea;
+    --brand-aqua: #19c4ce;
+    --brand-lime: #b7e23a;
+    --brand-orange: #ff7040;
+    --brand-gold: #ffd44b;
+    --brand-navy: #1c2650;
 }
 
 .dark {
-    --background: #0b2230;
-    --foreground: #f3efe2;
-    --card: #10293a;
-    --card-foreground: #f3efe2;
-    --popover: #10293a;
-    --popover-foreground: #f3efe2;
-    --primary: #2dd4bf;
-    --primary-foreground: #042f2e;
-    --secondary: #17374a;
-    --secondary-foreground: #f3efe2;
-    --muted: #15324a;
-    --muted-foreground: #a7b9bd;
-    --accent: #1a3c50;
-    --accent-foreground: #f3efe2;
+    --background: #121a3a;
+    --foreground: #f4f6fd;
+    --card: #1a2450;
+    --card-foreground: #f4f6fd;
+    --popover: #1a2450;
+    --popover-foreground: #f4f6fd;
+    --primary: #19c4ce;
+    --primary-foreground: #0d1430;
+    --secondary: #212c5c;
+    --secondary-foreground: #f4f6fd;
+    --muted: #1f2a58;
+    --muted-foreground: #aab3d4;
+    --accent: #26336a;
+    --accent-foreground: #f4f6fd;
     --destructive: oklch(0.396 0.141 25.723);
     --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: #21465a;
-    --input: #2a5368;
-    --ring: #2dd4bf;
-    --chart-1: #2dd4bf;
-    --chart-2: #86d8e3;
-    --chart-3: #f3efe2;
-    --chart-4: #f4a45f;
-    --chart-5: #62a977;
-    --sidebar: #0d2634;
-    --sidebar-foreground: #f3efe2;
-    --sidebar-primary: #2dd4bf;
-    --sidebar-primary-foreground: #042f2e;
-    --sidebar-accent: #17374a;
-    --sidebar-accent-foreground: #f3efe2;
-    --sidebar-border: #21465a;
-    --sidebar-ring: #2dd4bf;
+    --border: #2c3870;
+    --input: #36437e;
+    --ring: #19c4ce;
+    --chart-1: #19c4ce;
+    --chart-2: #b7e23a;
+    --chart-3: #f4f6fd;
+    --chart-4: #ff7040;
+    --chart-5: #ffd44b;
+    --sidebar: #161f46;
+    --sidebar-foreground: #f4f6fd;
+    --sidebar-primary: #19c4ce;
+    --sidebar-primary-foreground: #0d1430;
+    --sidebar-accent: #212c5c;
+    --sidebar-accent-foreground: #f4f6fd;
+    --sidebar-border: #2c3870;
+    --sidebar-ring: #19c4ce;
 
-    --brand-sand: #17374a;
-    --brand-orange: #f4a45f;
-    --brand-navy: #f3efe2;
+    --brand-ultramarine: #6f8df5;
+    --brand-aqua: #19c4ce;
+    --brand-lime: #b7e23a;
+    --brand-orange: #ff7040;
+    --brand-gold: #ffd44b;
+    --brand-navy: #f4f6fd;
+}
+
+/* Pita ikon lapangan di halaman depan (dua salinan → geser -100% salinan). */
+@keyframes marquee {
+    to {
+        transform: translateX(-100%);
+    }
 }
 
 @layer base {

@@ -1,10 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
-import inventarisLogistik from '../../../images/ilustrasi/inventaris-logistik.webp';
-import arusSungai from '../../../images/pola/arus-sungai.svg';
-import serahTerima from '../../../images/ilustrasi/serah-terima-bantuan.webp';
+import inventarisLogistik from '../../../images/gotong-royong/vinyet/pilih-posko.webp';
+import bagiSelimut from '../../../images/gotong-royong/adegan/bagi-selimut.webp';
+import serahTerima from '../../../images/gotong-royong/vinyet/stok-bertambah.webp';
 import { ItemIcon } from '@/components/item-icon';
 import { X } from 'lucide-react';
-import { PatternBand } from '@/components/pattern-band';
+import { PageBanner } from '@/components/page-banner';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
 import { StatusBadge } from '@/components/posko/status-badge';
 import { formatQty } from '@/lib/format';
@@ -65,10 +65,12 @@ export default function NeedsIndex({
         <>
             <Head title="Kebutuhan Posko" />
 
-            <PatternBand
-                pattern={arusSungai}
+            <PageBanner
+                image={bagiSelimut}
+                alt="Relawan dan warga memilah selimut di balai gampong"
+                position="center 45%"
                 underHeader
-                innerClassName="max-w-5xl"
+                className="max-w-5xl"
             >
                 <header className="flex items-center gap-4">
                     <div>
@@ -84,12 +86,12 @@ export default function NeedsIndex({
                         src={inventarisLogistik}
                         alt=""
                         aria-hidden
-                        width={640}
-                        height={640}
-                        className="ml-auto hidden size-32 shrink-0 sm:block"
+                        width={720}
+                        height={369}
+                        className="ml-auto hidden h-28 w-auto shrink-0 sm:block"
                     />
                 </header>
-            </PatternBand>
+            </PageBanner>
 
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -157,8 +159,8 @@ export default function NeedsIndex({
                             src={serahTerima}
                             alt=""
                             aria-hidden
-                            width={960}
-                            height={720}
+                            width={720}
+                            height={480}
                             className="w-full max-w-60"
                         />
                         <p>Tidak ada kebutuhan yang kurang untuk filter ini.</p>

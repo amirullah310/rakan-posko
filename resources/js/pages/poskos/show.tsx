@@ -1,7 +1,7 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
-import riwayatIcon from '../../../images/ikon/operasional/riwayat.svg';
-import perkemahan from '../../../images/pola/perkemahan.svg';
-import { PatternBand } from '@/components/pattern-band';
+import riwayatIcon from '../../../images/gotong-royong/ikon/koordinasi/catat-waktu.svg';
+import pasangTenda from '../../../images/gotong-royong/adegan/pasang-tenda.webp';
+import { PageBanner } from '@/components/page-banner';
 import type { ReactNode } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from 'lucide-react';
 import { ClaimDialog } from '@/components/pledge/claim-dialog';
@@ -52,10 +52,12 @@ export default function PoskoShow({
         <>
             <Head title={posko.name} />
 
-            <PatternBand
-                pattern={perkemahan}
+            <PageBanner
+                image={pasangTenda}
+                alt="Warga mendirikan tenda posko bersama"
+                position="center 35%"
                 underHeader
-                innerClassName="flex max-w-5xl flex-col gap-6"
+                className="max-w-5xl [&>div]:flex [&>div]:flex-col [&>div]:gap-5"
             >
                 <Link
                     href={map()}
@@ -126,7 +128,7 @@ export default function PoskoShow({
                         </p>
                     )}
                 </header>
-            </PatternBand>
+            </PageBanner>
 
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:py-8">
                 {/* Komposisi pengungsi */}

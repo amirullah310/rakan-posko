@@ -3,8 +3,7 @@ import AppLogoIcon from '@/components/app-logo-icon';
 import { about, map, poskoApp } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
-import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
-import anyamGeometris from '../../../images/pola/anyam-geometris.svg';
+import kanopiHutan from '../../../images/gotong-royong/pembatas/kanopi-hutan.svg';
 
 const LINKS = [
     { label: 'Peta posko', href: map().url },
@@ -14,12 +13,19 @@ const LINKS = [
     { label: 'Tentang & standar kebutuhan', href: about().url },
 ];
 
-/** Penutup halaman depan: kaki bukit & pola anyaman dari paket aset + tautan utama. */
-export function SiteFooter({ name }: { name: string }) {
+/** Penutup halaman: pembatas kanopi hutan (seri Gotong Royong) + tautan utama. */
+export function SiteFooter({
+    name,
+    divider = kanopiHutan,
+}: {
+    name: string;
+    /** Pembatas di atas footer (default kanopi hutan; halaman lain boleh beda). */
+    divider?: string;
+}) {
     return (
         <footer>
             <img
-                src={kakiBukit}
+                src={divider}
                 alt=""
                 aria-hidden
                 width={1200}
@@ -27,19 +33,14 @@ export function SiteFooter({ name }: { name: string }) {
                 loading="lazy"
                 className="-mb-px h-20 w-full object-cover object-bottom sm:h-32"
             />
-            <div className="relative isolate bg-[#266e70] text-white dark:bg-[#123d45]">
-                <div
-                    aria-hidden
-                    className="absolute inset-0 -z-10 opacity-15"
-                    style={{ backgroundImage: `url(${anyamGeometris})` }}
-                />
+            <div className="relative isolate bg-[#19284f] text-white">
                 <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr]">
                     <div className="flex flex-col gap-4">
                         <span className="flex items-center gap-2.5">
-                            <span className="flex size-10 items-center justify-center rounded-xl bg-white text-[#0f766e]">
+                            <span className="flex size-10 items-center justify-center rounded-xl bg-white text-[#087f68]">
                                 <AppLogoIcon
                                     className="size-7 fill-current"
-                                    accent="#ed9b56"
+                                    accent="#ff7040"
                                 />
                             </span>
                             <span className="font-display text-3xl">

@@ -17,12 +17,13 @@ import {
 } from '@/routes/coordinator';
 import { show as poskoShow } from '@/routes/poskos';
 import type { MapResponse, PoskoStatus } from '@/types/domain';
-import diklaimIcon from '../../../images/ikon/operasional/diklaim.svg';
-import diterimaIcon from '../../../images/ikon/operasional/diterima.svg';
+import diklaimIcon from '../../../images/gotong-royong/ikon/koordinasi/label-muatan.svg';
+import diterimaIcon from '../../../images/gotong-royong/ikon/koordinasi/buku-serah-terima.svg';
 import komposisiPengungsi from '../../../images/ikon/operasional/komposisi-pengungsi.svg';
-import poskoIcon from '../../../images/ikon/operasional/posko.svg';
-import dokumenRekap from '../../../images/ikon/operasional/dokumen-rekap.svg';
-import konturBukit from '../../../images/pola/kontur-bukit.svg';
+import poskoIcon from '../../../images/gotong-royong/ikon/sarana/kanopi.svg';
+import dokumenRekap from '../../../images/gotong-royong/ikon/koordinasi/rekap-per-posko.svg';
+import timbangPrioritas from '../../../images/gotong-royong/adegan/timbang-prioritas.webp';
+import { PageBanner } from '@/components/page-banner';
 
 interface Summary {
     poskos: number;
@@ -72,53 +73,54 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
             <Head title="Dasbor koordinator" />
 
             <div className="flex flex-1 flex-col gap-6 p-4">
-                <header className="relative isolate flex flex-wrap items-end justify-between gap-3 overflow-hidden rounded-2xl border bg-[#eef6f2] p-5 sm:p-6 dark:bg-[#10293a]">
-                    <div
-                        aria-hidden
-                        className="absolute inset-0 -z-10 opacity-45 dark:opacity-15"
-                        style={{ backgroundImage: `url(${konturBukit})` }}
-                    />
-                    <div>
-                        <h1 className="font-display text-4xl leading-tight sm:text-5xl">
-                            Dasbor koordinator
-                        </h1>
-                        <p className="text-sm text-muted-foreground">
-                            Ringkasan seluruh posko terverifikasi. Diperbarui
-                            otomatis.
-                        </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                        {summary.pending_verification > 0 && (
-                            <Link
-                                href={verification()}
-                                className="inline-flex items-center gap-2 rounded-md border border-status-kuning bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900"
+                <PageBanner
+                    image={timbangPrioritas}
+                    alt="Perwakilan warga membahas prioritas kebutuhan di balai pada malam hari"
+                    position="center 40%"
+                >
+                    <header className="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                                Dasbor koordinator
+                            </h1>
+                            <p className="text-sm text-muted-foreground">
+                                Ringkasan seluruh posko terverifikasi.
+                                Diperbarui otomatis.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            {summary.pending_verification > 0 && (
+                                <Link
+                                    href={verification()}
+                                    className="inline-flex items-center gap-2 rounded-md border border-status-kuning bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900"
+                                >
+                                    <ClipboardCheck
+                                        aria-hidden
+                                        className="size-4"
+                                    />
+                                    {summary.pending_verification} posko
+                                    menunggu verifikasi
+                                </Link>
+                            )}
+                            {/* unduhan berkas: <a> biasa, bukan kunjungan Inertia */}
+                            <a
+                                href={recap().url}
+                                download
+                                className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-accent"
                             >
-                                <ClipboardCheck
+                                <img
+                                    src={dokumenRekap}
+                                    alt=""
                                     aria-hidden
-                                    className="size-4"
+                                    width={20}
+                                    height={20}
+                                    className="size-5"
                                 />
-                                {summary.pending_verification} posko menunggu
-                                verifikasi
-                            </Link>
-                        )}
-                        {/* unduhan berkas: <a> biasa, bukan kunjungan Inertia */}
-                        <a
-                            href={recap().url}
-                            download
-                            className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-accent"
-                        >
-                            <img
-                                src={dokumenRekap}
-                                alt=""
-                                aria-hidden
-                                width={20}
-                                height={20}
-                                className="size-5"
-                            />
-                            Unduh rekap (CSV)
-                        </a>
-                    </div>
-                </header>
+                                Unduh rekap (CSV)
+                            </a>
+                        </div>
+                    </header>
+                </PageBanner>
 
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
                     <StatTile

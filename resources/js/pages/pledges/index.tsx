@@ -1,7 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
-import pengirimanRelawan from '../../../images/ilustrasi/pengiriman-relawan.webp';
-import jalurRelawan from '../../../images/pola/jalur-relawan.svg';
-import { PatternBand } from '@/components/pattern-band';
+import pengirimanRelawan from '../../../images/gotong-royong/vinyet/laporan-siap.webp';
+import angkutGerobak from '../../../images/gotong-royong/adegan/angkut-gerobak.webp';
+import { PageBanner } from '@/components/page-banner';
 import { ItemIcon } from '@/components/item-icon';
 import { useState } from 'react';
 import { PledgeStepper } from '@/components/pledge/pledge-stepper';
@@ -28,10 +28,12 @@ export default function PledgesIndex({ pledges }: { pledges: Pledge[] }) {
         <>
             <Head title="Klaim saya" />
 
-            <PatternBand
-                pattern={jalurRelawan}
+            <PageBanner
+                image={angkutGerobak}
+                alt="Relawan mendorong gerobak berisi bantuan melewati jembatan kayu"
+                position="center 45%"
                 underHeader
-                innerClassName="max-w-3xl"
+                className="max-w-3xl"
             >
                 <header className="flex items-center gap-4">
                     <div>
@@ -48,12 +50,12 @@ export default function PledgesIndex({ pledges }: { pledges: Pledge[] }) {
                         src={pengirimanRelawan}
                         alt=""
                         aria-hidden
-                        width={960}
-                        height={720}
+                        width={720}
+                        height={480}
                         className="ml-auto hidden h-28 w-auto shrink-0 sm:block"
                     />
                 </header>
-            </PatternBand>
+            </PageBanner>
 
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
                 {pledges.length === 0 ? (
@@ -77,7 +79,7 @@ function EmptyState() {
                 src={pengirimanRelawan}
                 alt=""
                 aria-hidden
-                width={960}
+                width={720}
                 height={480}
                 className="w-full max-w-sm"
             />

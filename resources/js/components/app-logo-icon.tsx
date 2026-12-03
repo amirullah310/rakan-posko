@@ -11,7 +11,7 @@ interface AppLogoIconProps extends SVGAttributes<SVGElement> {
  * Favicon & ikon PWA di public/ memakai simbol yang sama.
  */
 export default function AppLogoIcon({
-    accent = '#ffd494',
+    accent = '#ffd44b',
     ...props
 }: AppLogoIconProps) {
     return (

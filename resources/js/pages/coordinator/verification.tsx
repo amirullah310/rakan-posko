@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import verifikasiIcon from '../../../images/ikon/operasional/verifikasi.svg';
+import verifikasiIcon from '../../../images/gotong-royong/ikon/koordinasi/cap-verifikasi.svg';
 import { ExternalLink, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';

@@ -11,15 +11,15 @@ import { map } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import { create as poskoCreate } from '@/routes/poskos';
 import type { ItemPriority, PoskoStatus } from '@/types/domain';
-import diklaim from '../../../images/ikon/operasional/diklaim.svg';
-import diterima from '../../../images/ikon/operasional/diterima.svg';
-import kebutuhan from '../../../images/ikon/operasional/kebutuhan.svg';
-import laporanHarian from '../../../images/ikon/operasional/laporan-harian.svg';
-import laporanTanpaSinyal from '../../../images/ilustrasi/laporan-tanpa-sinyal.webp';
-import layananInklusif from '../../../images/ilustrasi/layanan-inklusif.webp';
-import pengirimanRelawan from '../../../images/ilustrasi/pengiriman-relawan.webp';
-import poskoTepiSungai from '../../../images/latar/posko-tepi-sungai.webp';
-import kakiBukit from '../../../images/ornamen/kaki-bukit.svg';
+import diklaim from '../../../images/gotong-royong/ikon/koordinasi/label-muatan.svg';
+import diterima from '../../../images/gotong-royong/ikon/koordinasi/buku-serah-terima.svg';
+import kebutuhan from '../../../images/gotong-royong/ikon/koordinasi/rekap-per-posko.svg';
+import laporanHarian from '../../../images/gotong-royong/ikon/koordinasi/catat-waktu.svg';
+import laporanTanpaSinyal from '../../../images/gotong-royong/adegan/isi-daya.webp';
+import layananInklusif from '../../../images/gotong-royong/adegan/bagi-selimut.webp';
+import pengirimanRelawan from '../../../images/gotong-royong/adegan/angkut-gerobak.webp';
+import poskoTepiSungai from '../../../images/latar/serah-terima-posko.webp';
+import kakiBukit from '../../../images/gotong-royong/pembatas/pesisir.svg';
 
 interface ItemStandard {
     id: number;
@@ -111,10 +111,10 @@ export default function About({ items }: { items: ItemStandard[] }) {
                 <header className="flex flex-col gap-4">
                     <img
                         src={poskoTepiSungai}
-                        alt="Ilustrasi posko bantuan di tepi sungai: relawan menerima kardus bantuan di depan tenda, dengan rumah panggung Aceh di belakangnya"
-                        width={1600}
-                        height={800}
-                        className="aspect-[2/1] w-full rounded-2xl object-cover object-right sm:aspect-[3/1]"
+                        alt="Lukisan relawan menyerahkan kardus bantuan di depan tenda posko dan rumah panggung Aceh"
+                        width={1774}
+                        height={887}
+                        className="aspect-[2/1] w-full rounded-2xl object-cover object-bottom sm:aspect-[3/1]"
                     />
                     <h1 className="font-display text-5xl leading-none sm:text-6xl">
                         Rakan Posko
@@ -148,7 +148,7 @@ export default function About({ items }: { items: ItemStandard[] }) {
                                     width={960}
                                     height={640}
                                     loading="lazy"
-                                    className="-mx-4 aspect-[3/2] w-[calc(100%+2rem)] max-w-none bg-[#eef3e8] object-contain"
+                                    className="-mx-4 -mt-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none rounded-t-xl object-cover"
                                 />
                                 <h3 className="font-semibold">{p.problem}</h3>
                                 <p className="text-sm text-muted-foreground">

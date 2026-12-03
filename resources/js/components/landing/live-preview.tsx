@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { map } from '@/routes';
 import { show as poskoShow } from '@/routes/poskos';
 import type { MapPosko } from '@/types/domain';
-import ringkasanWilayah from '../../../images/ikon/operasional/ringkasan-wilayah.svg';
+import ringkasanWilayah from '../../../images/gotong-royong/ikon/koordinasi/rekap-per-posko.svg';
 
 export interface LandingStats {
     poskos: number;
@@ -47,7 +47,7 @@ export function LivePreview({
                     aria-hidden
                     width={40}
                     height={40}
-                    className="size-10 rounded-xl bg-[#e2f3f0] p-1.5"
+                    className="size-10 rounded-xl bg-[#e9effd] p-1.5"
                 />
                 <div className="min-w-[11rem] flex-1">
                     <h2 id="preview-title" className="font-semibold">

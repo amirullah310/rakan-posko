@@ -17,7 +17,7 @@ import type {
     MapSummary,
     PoskoStatus,
 } from '@/types/domain';
-import saringPeta from '../../../images/ikon/operasional/saring-peta.svg';
+import saringPeta from '../../../images/gotong-royong/ikon/transportasi/rambu-arah.svg';
 
 /** PRD F3.2 AC1: polling tiap 10 detik. */
 const POLL_INTERVAL_MS = 10_000;
