@@ -23,7 +23,7 @@ describe('access', function () {
         $this->actingAs(User::factory()->create())->get(route($route))->assertForbidden();
         $this->actingAs(User::factory()->petugas()->create())->get(route($route))->assertForbidden();
         $this->actingAs($this->koordinator)->get(route($route))->assertOk();
-    })->with(['coordinator.dashboard', 'coordinator.verification']);
+    })->with(['coordinator.dashboard', 'coordinator.verification', 'coordinator.recap']);
 
     it('forbids non-coordinators from verifying or rejecting', function () {
         $posko = Posko::factory()->unverified()->create();

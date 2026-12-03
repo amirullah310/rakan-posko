@@ -1,5 +1,5 @@
 import { Head, Link, usePoll } from '@inertiajs/react';
-import { AlertTriangle, ClipboardCheck, Phone } from 'lucide-react';
+import { AlertTriangle, ClipboardCheck, Download, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { PoskoMap } from '@/components/map/posko-map';
 import { MARKER_IMAGES } from '@/components/map/marker-icons';
@@ -12,6 +12,7 @@ import { POSKO_STATUS } from '@/lib/status';
 import { cn } from '@/lib/utils';
 import {
     dashboard as coordinatorDashboard,
+    recap,
     verification,
 } from '@/routes/coordinator';
 import { show as poskoShow } from '@/routes/poskos';
@@ -71,7 +72,7 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <header className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                        <h1 className="text-2xl font-bold">
+                        <h1 className="font-display text-4xl leading-tight sm:text-5xl">
                             Dasbor koordinator
                         </h1>
                         <p className="text-sm text-muted-foreground">
@@ -79,16 +80,30 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
                             otomatis.
                         </p>
                     </div>
-                    {summary.pending_verification > 0 && (
-                        <Link
-                            href={verification()}
-                            className="inline-flex items-center gap-2 rounded-md border border-status-kuning bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900"
+                    <div className="flex flex-wrap gap-2">
+                        {summary.pending_verification > 0 && (
+                            <Link
+                                href={verification()}
+                                className="inline-flex items-center gap-2 rounded-md border border-status-kuning bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900"
+                            >
+                                <ClipboardCheck
+                                    aria-hidden
+                                    className="size-4"
+                                />
+                                {summary.pending_verification} posko menunggu
+                                verifikasi
+                            </Link>
+                        )}
+                        {/* unduhan berkas: <a> biasa, bukan kunjungan Inertia */}
+                        <a
+                            href={recap().url}
+                            download
+                            className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-accent"
                         >
-                            <ClipboardCheck aria-hidden className="size-4" />
-                            {summary.pending_verification} posko menunggu
-                            verifikasi
-                        </Link>
-                    )}
+                            <Download aria-hidden className="size-4" />
+                            Unduh rekap (CSV)
+                        </a>
+                    </div>
                 </header>
 
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
@@ -137,7 +152,7 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
                     >
                         <h2
                             id="critical-title"
-                            className="flex items-center gap-2 text-lg font-semibold"
+                            className="flex items-center gap-2 font-display text-3xl"
                         >
                             <AlertTriangle aria-hidden className="size-5" />
                             Posko kritis ({critical.length})
@@ -155,7 +170,7 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
                         aria-labelledby="map-title"
                         className="flex flex-col gap-3 xl:col-span-2"
                     >
-                        <h2 id="map-title" className="text-lg font-semibold">
+                        <h2 id="map-title" className="font-display text-3xl">
                             Peta posko
                         </h2>
                         <div className="relative isolate h-80 overflow-hidden rounded-lg border">
@@ -217,7 +232,7 @@ function StatTile({
                 />
                 {label}
             </dt>
-            <dd className="text-3xl leading-tight font-semibold tabular-nums">
+            <dd className="font-display text-4xl leading-none tabular-nums">
                 {formatNumber(value)}
             </dd>
             {detail && (

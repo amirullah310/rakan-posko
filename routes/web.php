@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Coordinator\DashboardController;
+use App\Http\Controllers\Coordinator\RecapExportController;
 use App\Http\Controllers\Coordinator\VerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LandingController;
@@ -50,6 +51,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('koordinator')->name('coordinator.')->middleware('can:coordinate')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('verifikasi', [VerificationController::class, 'index'])->name('verification');
+        Route::get('rekap.csv', RecapExportController::class)->name('recap');
         Route::patch('poskos/{posko}/verify', [VerificationController::class, 'verify'])->name('poskos.verify');
         Route::patch('poskos/{posko}/reject', [VerificationController::class, 'reject'])->name('poskos.reject');
     });
