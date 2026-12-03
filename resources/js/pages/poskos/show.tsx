@@ -12,9 +12,10 @@ import {
     formatRelative,
 } from '@/lib/format';
 import { ItemIcon } from '@/components/item-icon';
+import { SharePosko } from '@/components/posko/share-posko';
 import { DISABILITY_ICON, REFUGEE_FIELDS } from '@/lib/refugees';
 import { cn } from '@/lib/utils';
-import { home } from '@/routes';
+import { map } from '@/routes';
 import { index as needsIndex } from '@/routes/needs';
 import type {
     ItemPriority,
@@ -51,7 +52,7 @@ export default function PoskoShow({
 
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-4 sm:py-6">
                 <Link
-                    href={home()}
+                    href={map()}
                     className="inline-flex w-fit items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
                     <ArrowLeft aria-hidden className="size-4" />
@@ -68,7 +69,9 @@ export default function PoskoShow({
                 {/* Identitas & status */}
                 <header className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h1 className="text-2xl font-bold">{posko.name}</h1>
+                        <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+                            {posko.name}
+                        </h1>
                         <StatusBadge status={posko.status} />
                     </div>
                     <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
@@ -101,6 +104,7 @@ export default function PoskoShow({
                             {formatRelative(posko.last_report_at)}
                         </span>
                     </p>
+                    {posko.verified && <SharePosko posko={posko} />}
                     {posko.petugas && (
                         <p className="text-sm">
                             Petugas: {posko.petugas.name}
@@ -124,7 +128,7 @@ export default function PoskoShow({
                 >
                     <h2
                         id="refugees"
-                        className="flex items-center gap-2 text-lg font-semibold"
+                        className="flex items-center gap-2 font-display text-3xl"
                     >
                         <Users aria-hidden className="size-5" />
                         Pengungsi: {formatNumber(posko.total_refugees)} jiwa
@@ -163,7 +167,7 @@ export default function PoskoShow({
                     className="flex flex-col gap-3"
                 >
                     <div>
-                        <h2 id="needs" className="text-lg font-semibold">
+                        <h2 id="needs" className="font-display text-3xl">
                             Kebutuhan 3 hari
                         </h2>
                         <p className="text-sm text-muted-foreground">
@@ -448,7 +452,7 @@ function HistorySection({ history }: { history: PoskoHistory }) {
         <section aria-labelledby="history" className="flex flex-col gap-4">
             <h2
                 id="history"
-                className="flex items-center gap-2 text-lg font-semibold"
+                className="flex items-center gap-2 font-display text-3xl"
             >
                 <img
                     src={riwayatIcon}
