@@ -100,7 +100,7 @@ export default function Landing({
 
             <Hero />
 
-            <div className="relative z-10 mx-auto mt-12 w-full max-w-6xl px-3 sm:mt-16 sm:px-6">
+            <div className="relative z-10 mx-auto -mt-12 w-full max-w-6xl px-3 sm:-mt-16 sm:px-6">
                 <LivePreview stats={stats} poskos={poskos} />
             </div>
 
@@ -179,7 +179,7 @@ function Hero() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate -mt-16 h-[100svh] min-h-[38rem] overflow-hidden sm:-mt-[4.25rem] sm:min-h-[40rem]"
+            className="relative isolate -mt-16 h-[calc(100svh+3rem)] min-h-[41rem] overflow-hidden sm:-mt-[4.25rem] sm:h-[calc(100svh+4rem)] sm:min-h-[44rem]"
         >
             <img
                 src={serahTerimaPosko}
