@@ -220,3 +220,7 @@ Catatan keputusan teknis (Architecture Decision Log). Tambahkan entri baru di at
 - **Warna status ikut palet tanpa mengubah maknanya:** hijau "cukup" memakai hijau hutan `#087a69` (bukan lagi warna utama, jadi tidak tertukar dengan tombol) dan abu "tidak melapor" memakai abu kebiruan `#6b7394`; merah dan kuning tetap karena paling mudah dikenali di peta. Penanda peta, lencana, dan aplikasi petugas memakai token yang sama.
 - **Pita ajakan bergabung dihapus** dari beranda: ajakannya sudah ada di tombol hero ("Bantu penuhi kebutuhan") dan bagian kebutuhan mendesak, jadi halaman lebih ringkas. **Footer** dirapikan: blok navy polos tanpa pembatas bergelombang.
 - **Aset seri lama dihapus dari branch ini** (latar, ilustrasi, ornamen, dan ikon yang tidak dipakai lagi); `main` tetap menyimpannya. Halaman Tentang memakai `teras-meunasah`, garis perjalanan di "Cara kerja" diwarnai ulang ke palet.
+
+## 2026-12-14 — Sumber angka beras
+
+Angka beras 0,4 kg per orang per hari kini bersumber resmi: Peraturan Menteri Sosial Nomor 22 Tahun 2019, Pasal 11 (indeks bantuan beras 400 gram per orang per hari selama masa tanggap darurat bencana). `source_note` di `ItemSeeder` dan tabel PRD §11.6 diperbarui. Angka barang lain selain air bersih (Sphere) dan beras tetap ditandai ASUMSI karena belum ada sumber resmi yang sesuai.

@@ -13,7 +13,7 @@ use Illuminate\Database\Seeder;
 /**
  * Katalog barang awal (PRD §11.6).
  *
- * PERHATIAN: angka `rate` selain air bersih (Sphere) adalah ASUMSI dan wajib
+ * PERHATIAN: angka `rate` selain air bersih (Sphere) dan beras (Permensos 22/2019) adalah ASUMSI dan wajib
  * divalidasi tim sebelum proposal final. Setiap item menyimpan `source_note`.
  *
  * Susu formula sengaja TIDAK dimasukkan: pedoman pemberian makan bayi dalam
@@ -47,7 +47,7 @@ final class ItemSeeder extends Seeder
                 'code' => 'BERAS', 'name' => 'Beras', 'unit' => 'kg',
                 'basis' => ItemBasis::NonBayi, 'consumption' => ItemConsumption::Harian, 'rate' => 0.4,
                 'priority' => ItemPriority::Tinggi,
-                'source_note' => 'ASUMSI — verifikasi dengan standar bantuan BNPB/Dinsos',
+                'source_note' => 'Permensos No. 22 Tahun 2019 Pasal 11: indeks bantuan beras 400 g/orang/hari',
             ],
             [
                 'code' => 'LAUK_SIAP_SAJI', 'name' => 'Lauk siap saji', 'unit' => 'bungkus',

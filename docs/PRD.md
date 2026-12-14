@@ -635,7 +635,7 @@ needs_score = Σ untuk item priority tinggi: min(100, round(shortage/required ×
 | code | name | unit | basis | consumption | rate | priority | source_note |
 |---|---|---|---|---|---|---|---|
 | `AIR_BERSIH` | Air bersih | liter | semua | harian | 15 | tinggi | Standar minimum Sphere: 15 L/orang/hari (minum, masak, kebersihan) |
-| `BERAS` | Beras | kg | non_bayi | harian | 0.4 | tinggi | ASUMSI — verifikasi dengan standar bantuan BNPB/Dinsos |
+| `BERAS` | Beras | kg | non_bayi | harian | 0.4 | tinggi | Permensos No. 22 Tahun 2019 Pasal 11: indeks bantuan beras 400 g/orang/hari |
 | `LAUK_SIAP_SAJI` | Lauk siap saji | bungkus | non_bayi | harian | 2 | sedang | ASUMSI |
 | `MPASI` | Makanan pendamping ASI | bungkus | balita | harian | 3 | tinggi | ASUMSI |
 | `POPOK` | Popok sekali pakai | pcs | bayi_balita | harian | 5 | tinggi | ASUMSI |
