@@ -4,7 +4,7 @@
 
 > Karya Tim **KomitPNL** (Politeknik Negeri Lhokseumawe) untuk IT Competition 2026, cabang Web Development, subtema Pelayanan Publik.
 
-🔗 **Live demo:** [diisi] · 🎬 **Video demo:** [diisi] · 📄 **Proposal:** [diisi]
+🎬 **Video demo:** _(tautan YouTube menyusul)_ · 💻 Aplikasi tidak di-hosting; jalankan secara lokal lewat [Instalasi Lokal](#instalasi-lokal).
 
 > ⚠️ **Semua data di aplikasi ini adalah data contoh fiktif.** Nama posko dan gampong ("Gampong Contoh 1", dst.), titik lokasi, jumlah pengungsi, stok, klaim, dan akun dibuat untuk demonstrasi. Nama kabupaten/kecamatan memakai wilayah sebenarnya di sekitar Lhokseumawe dan Aceh Utara agar mudah dibayangkan, tetapi titiknya hanya perkiraan kasar.
 
@@ -193,11 +193,11 @@ docs/                                  # PRD, keputusan teknis, catatan belajar
 
 ## Tim KomitPNL
 
-| Nama | Peran |
+| Nama | Posisi |
 |---|---|
-| [Nama] | Backend & Lead |
-| [Nama] | Offline & PWA |
-| [Nama] | UI, Peta & Konten |
+| Amirullah | Ketua |
+| Muhammad Aziz | Anggota |
+| Muhammad Alfisyahrin Muzhaffar | Anggota |
 
 Politeknik Negeri Lhokseumawe · 2026
 
