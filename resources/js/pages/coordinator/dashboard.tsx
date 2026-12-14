@@ -166,16 +166,24 @@ export default function CoordinatorDashboard({ summary, critical }: Props) {
                         aria-labelledby="critical-title"
                         className="flex flex-col gap-3 xl:col-span-3"
                     >
-                        <h2
-                            id="critical-title"
-                            className="flex items-center gap-2 font-display text-3xl"
-                        >
-                            <AlertTriangle aria-hidden className="size-5" />
-                            Posko kritis ({critical.length})
-                        </h2>
+                        {/* Tabel = merah + tidak melapor (PRD F5.1 AC2); kartu "Posko kritis" di atas hanya merah. */}
+                        <div>
+                            <h2
+                                id="critical-title"
+                                className="flex items-center gap-2 font-display text-3xl"
+                            >
+                                <AlertTriangle aria-hidden className="size-5" />
+                                Perlu ditindak ({critical.length})
+                            </h2>
+                            <p className="text-sm text-muted-foreground">
+                                {summary.red} posko kritis · {summary.stale}{' '}
+                                posko tidak melapor
+                            </p>
+                        </div>
                         {critical.length === 0 ? (
                             <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground">
-                                Tidak ada posko kritis saat ini.
+                                Tidak ada posko kritis atau yang berhenti
+                                melapor saat ini.
                             </p>
                         ) : (
                             <CriticalList critical={critical} />
