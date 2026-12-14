@@ -29,6 +29,17 @@ it('flags numbers that are still assumptions', function () {
     $this->get(route('about'))
         ->assertInertia(fn (Assert $page) => $page->where(
             'items',
-            fn ($items) => collect($items)->firstWhere('name', 'Beras')['is_assumption'] === true,
+            fn ($items) => collect($items)->firstWhere('name', 'Popok sekali pakai')['is_assumption'] === true,
+        ));
+});
+
+it('does not flag numbers backed by an official source', function () {
+    $this->seed(ItemSeeder::class);
+
+    // Beras bersumber Permensos No. 22 Tahun 2019 Pasal 11 (400 g/orang/hari).
+    $this->get(route('about'))
+        ->assertInertia(fn (Assert $page) => $page->where(
+            'items',
+            fn ($items) => collect($items)->firstWhere('name', 'Beras')['is_assumption'] === false,
         ));
 });
