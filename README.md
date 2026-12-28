@@ -4,7 +4,7 @@
 
 > Karya Tim **KomitPNL** (Politeknik Negeri Lhokseumawe) untuk IT Competition 2026, cabang Web Development, subtema Pelayanan Publik.
 
-🎬 **Video demo:** _(tautan YouTube menyusul)_ · 💻 Aplikasi tidak di-hosting; jalankan secara lokal lewat [Instalasi Lokal](#instalasi-lokal).
+🎬 **Video demo:** [youtu.be/rgpfuuc283U](https://youtu.be/rgpfuuc283U) · 💻 Aplikasi tidak di-hosting; jalankan secara lokal lewat [Instalasi Lokal](#instalasi-lokal).
 
 > ⚠️ **Semua data di aplikasi ini adalah data contoh fiktif.** Nama posko dan gampong ("Gampong Contoh 1", dst.), titik lokasi, jumlah pengungsi, stok, klaim, dan akun dibuat untuk demonstrasi. Nama kabupaten/kecamatan memakai wilayah sebenarnya di sekitar Lhokseumawe dan Aceh Utara agar mudah dibayangkan, tetapi titiknya hanya perkiraan kasar.
 
